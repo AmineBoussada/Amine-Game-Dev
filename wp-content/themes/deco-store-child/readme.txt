@@ -3,7 +3,7 @@ Contributors: decostore
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,9 @@ Bundled fonts, licensed under the SIL Open Font License 1.1:
 * Noto Kufi Arabic, (C) 2019-2022 Google LLC. (assets/fonts/LICENSE-Noto-Kufi-Arabic.txt)
 
 == Changelog ==
+
+= 0.3.3 =
+* Dark-mode browser-tab icon: Customizer > Site Identity > "site icon in dark mode". The theme builds one SVG icon holding both versions that switches with the visitor's dark mode (Chrome, Edge, Firefox; Safari keeps the normal icon).
 
 = 0.3.2 =
 * Blank index.php in every folder (no folder listing on servers that list folders).
