@@ -1,12 +1,15 @@
-# Déco Store — brand files (logo supplied by the owner, 2026-11-29)
+# Déco Store — brand files
 
-- `deco-store-logo.png`: header logo, transparent background, 160 px high (the theme shows it at up to 80 px, sharp on retina screens). *Apparence > Personnaliser > Identité du site > Logo.*
-- `deco-store-icon-512.png`: leaf mark only, 512 × 512, transparent: browser tab / home-screen icon. *Identité du site > Icône du site.*
-- `deco-store-logo-full.png`: full-resolution transparent logo (print, social media).
+Logo supplied by the owner on 2026-11-29 (the "D" with a gold leaf, "Déco Store" below). The earlier logo (leaves only) is kept in `ancien-logo/`.
 
-White backgrounds were made transparent; colours and shapes are unchanged, except an acute accent added on the "e" ("Déco"), at the owner's request, in the letters' colour and stroke width. For use on light backgrounds; a light version is needed on the dark teal.
+White backgrounds were made transparent (shapes kept fully opaque, edges anti-aliased); colours and shapes are unchanged. The source is a JPEG of 818 px: enough for the web, not for large print. Ask the designer for the vector file (SVG, AI or PDF) for printing.
 
-## Gold version (dark backgrounds)
-Requested by the owner (2026-11-29): the whole logo in gold for dark backgrounds. The teal parts are recoloured with the logo's own gold range, keeping their shading; the gold parts are unchanged.
-- Dark-mode browser icon: upload `deco-store-icon-512-gold.png` in *Apparence > Personnaliser > Identité du site > أيقونة الموقع في الوضع الداكن* (theme 0.3.3+).
-- `deco-store-logo-gold.png` (header size), `deco-store-logo-full-gold.png` (full resolution), `deco-store-icon-512-gold.png` (icon).
+| File | Use |
+|---|---|
+| `deco-store-logo-horizontal.png` | **Header logo (recommended)**: symbol left, name right, 120 px high, readable on phones. *Appearance > Customize > Site Identity > Logo.* |
+| `deco-store-logo.png` | Stacked logo as supplied, 160 px high (social media, square spaces). |
+| `deco-store-logo-full.png` | Stacked logo, full resolution. |
+| `deco-store-icon-512.png` | Symbol only, 512 × 512: *Site Identity > Site icon.* |
+| `*-gold.png` | All-gold versions for dark backgrounds. `deco-store-icon-512-gold.png` → *Site Identity > site icon in dark mode* (theme 0.3.3+). |
+
+The horizontal lockup is a re-arrangement of the supplied symbol and wordmark (same shapes and colours), made for the header.
