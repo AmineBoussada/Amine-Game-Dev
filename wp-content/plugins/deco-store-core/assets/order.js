@@ -149,7 +149,15 @@
 			} );
 		}
 
-		form.addEventListener( 'change', function () {
+		form.addEventListener( 'change', function ( ev ) {
+			var t2 = ev.target;
+			if ( t2 && 'ds_offer' === t2.name && t2.getAttribute( 'data-qty' ) ) {
+				var need = parseInt( t2.getAttribute( 'data-qty' ), 10 );
+				var qtyInput = form.querySelector( '[name="ds_qty"]' ) || form.querySelector( '.ds-field[data-maps-to="quantity"] input' );
+				if ( qtyInput && ( parseInt( qtyInput.value, 10 ) || 1 ) < need ) {
+					qtyInput.value = String( need ); // The offer needs this quantity to apply.
+				}
+			}
 			clearTimeout( timer );
 			timer = setTimeout( refresh, 250 );
 		} );
@@ -245,6 +253,9 @@
 		}
 
 		form.addEventListener( 'ds-form:valid', function ( ev ) {
+			if ( form.hasAttribute( 'data-preview' ) ) {
+				return; // Preview: forms.js shows its note, nothing is sent.
+			}
 			ev.preventDefault();
 			if ( busy ) {
 				return;

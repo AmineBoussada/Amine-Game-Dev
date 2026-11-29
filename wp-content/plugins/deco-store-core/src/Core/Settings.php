@@ -63,6 +63,9 @@ class Settings {
 			'forms'   => array(
 				'phone_rule' => 'enum:phone_rule',
 			),
+			'landing' => array(
+				'landing_all_products' => 'bool',
+			),
 			'offers'  => array(
 				'max_gifts_per_order' => 'int:0:10',
 				'min_price_percent'   => 'int:0:100',
@@ -86,6 +89,8 @@ class Settings {
 			// Offers: one gift per order unless the owner decides otherwise; no price floor unless set.
 			'max_gifts_per_order'      => 1,
 			'min_price_percent'        => 0,
+			// Owner decision: every product uses the landing page (each product can opt out).
+			'landing_all_products'     => true,
 			// Orders: owner text shown after ordering (empty = neutral default text).
 			'confirmation_message'     => '',
 			// A form left open longer than this must be reloaded before ordering.

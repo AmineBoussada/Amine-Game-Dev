@@ -215,7 +215,7 @@
 	margin-block-start: 20px;
 }
 
-.ds-submit {
+.ds-form-front .ds-submit {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -232,8 +232,8 @@
 	cursor: pointer;
 }
 
-.ds-submit:hover,
-.ds-submit:focus-visible {
+.ds-form-front .ds-submit:hover,
+.ds-form-front .ds-submit:focus-visible {
 	background: var(--tsf-brand-d);
 	border-color: var(--tsf-brand-d);
 }
@@ -340,7 +340,7 @@
 	overflow: hidden;
 }
 
-.ds-submit[aria-busy="true"] {
+.ds-form-front .ds-submit[aria-busy="true"] {
 	opacity: 0.7;
 	cursor: progress;
 }
@@ -422,4 +422,88 @@
 	background: var(--ds-brand, #014749);
 	color: #fff;
 	text-decoration: none;
+}
+
+/* Offer cards (order widget) */
+.ds-offer-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 10px;
+	margin-block-start: 8px;
+}
+
+.ds-offer-card {
+	position: relative;
+	display: grid;
+	gap: 2px;
+	padding: 12px;
+	border: 1.5px solid var(--tsf-line);
+	border-radius: 12px;
+	cursor: pointer;
+	text-align: start;
+	background: #fff;
+}
+
+.ds-offer-card:has(input:checked) {
+	border-color: var(--tsf-brand);
+	background: var(--tsf-tint);
+}
+
+.ds-offer-card input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.ds-offer-card:has(input:focus-visible) {
+	outline: 2px solid var(--tsf-brand);
+	outline-offset: 2px;
+}
+
+.ds-offer-card__label {
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.ds-offer-card__saving {
+	color: var(--tsf-ok);
+	font-weight: 600;
+}
+
+.ds-offer-card__flag {
+	position: absolute;
+	inset-block-start: -10px;
+	inset-inline-end: 10px;
+	padding: 0 8px;
+	border-radius: 99px;
+	background: var(--ds-cornfield, #c88928);
+	color: var(--tsf-ink);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.ds-order__offers {
+	border: 0;
+	padding: 0;
+}
+
+.ds-order__product {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-block: 10px;
+	border-block: 1px solid var(--tsf-line);
+}
+
+.ds-order__thumb {
+	width: 64px;
+	height: 64px;
+	border-radius: 10px;
+	object-fit: cover;
+	background: var(--tsf-surface);
+}
+
+.ds-order__name {
+	font-weight: 700;
+	line-height: 1.4;
 }

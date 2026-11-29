@@ -30,6 +30,7 @@ class SettingsPage {
 			'orders'  => __( 'الطلبات', 'deco-store-core' ),
 			'forms'   => __( 'النماذج', 'deco-store-core' ),
 			'offers'  => __( 'العروض', 'deco-store-core' ),
+			'landing' => __( 'صفحات الهبوط', 'deco-store-core' ),
 		);
 	}
 
@@ -79,6 +80,8 @@ class SettingsPage {
 						self::render_forms_tab( $values );
 					} elseif ( 'offers' === $tab ) {
 						self::render_offers_tab( $values );
+					} elseif ( 'landing' === $tab ) {
+						self::render_landing_tab( $values );
 					} else {
 						self::render_general_tab( $values );
 					}
@@ -148,6 +151,28 @@ class SettingsPage {
 					</label>
 					<p class="description"><?php esc_html_e( 'يقبل الأرقام التي تبدأ بـ 05 أو 06 أو 07 (10 أرقام). تُحوَّل البادئات +213 و00213 و213 إلى الصيغة المحلية 0… تلقائياً. لا يقبل الهاتف الثابت. تحقق من أنها تناسب عملاءك قبل التفعيل.', 'deco-store-core' ); ?></p>
 				</fieldset>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Landing pages tab.
+	 *
+	 * @param array $values Current settings.
+	 * @return void
+	 */
+	private static function render_landing_tab( array $values ) {
+		$name = Settings::OPTION;
+		?>
+		<tr>
+			<th scope="row"><?php esc_html_e( 'صفحة الهبوط', 'deco-store-core' ); ?></th>
+			<td>
+				<label>
+					<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[landing_all_products]" value="1" <?php checked( ! empty( $values['landing_all_products'] ) ); ?>>
+					<?php esc_html_e( 'استخدام صفحة الهبوط لكل المنتجات', 'deco-store-core' ); ?>
+				</label>
+				<p class="description"><?php esc_html_e( 'يمكن لكل منتج أن يخالف هذا الاختيار من صفحة تعديله (صندوق Déco Store — صفحة الهبوط). المنتج بدون إعداد يستخدم القالب «صفحة طويلة» ببيانات ووكومرس فقط، ولا يُضاف أي نص تسويقي من عندنا.', 'deco-store-core' ); ?></p>
 			</td>
 		</tr>
 		<?php

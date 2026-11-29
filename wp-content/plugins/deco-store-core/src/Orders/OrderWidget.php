@@ -57,10 +57,20 @@ class OrderWidget {
 	 * Render.
 	 *
 	 * @param int $product_id Product id.
-	 * @param int $form_id    Form id (0 = default form).
+	 * @param int   $form_id    Form id (0 = default form).
+	 * @param array $args       preselect (offer id), preview (bool: nothing is sent), cards (from DisplayProvider), product_line (bool).
 	 * @return string
 	 */
-	public static function render( $product_id, $form_id = 0 ) {
+	public static function render( $product_id, $form_id = 0, array $args = array() ) {
+		$args    = array_merge(
+			array(
+				'preselect'    => 0,
+				'preview'      => false,
+				'cards'        => null,
+				'product_line' => false,
+			),
+			$args
+		);
 		$product = wc_get_product( (int) $product_id );
 		$form    = FormRepository::get( $form_id ? (int) $form_id : FormRepository::default_id() );
 		if ( ! $product || ! $form || $product->is_type( 'variation' ) ) {
@@ -105,14 +115,30 @@ class OrderWidget {
 			$top .= '<div class="ds-field ds-order__qty"><label for="' . esc_attr( $uid ) . '-qty">' . esc_html__( 'الكمية', 'deco-store-core' ) . '</label>';
 			$top .= '<input type="number" id="' . esc_attr( $uid ) . '-qty" name="ds_qty" value="1" min="1" max="' . esc_attr( (string) $max ) . '" step="1" inputmode="numeric"></div>';
 		}
-		$offers = Checkout::selectable_offers( $product );
-		if ( $offers ) {
-			$top .= '<fieldset class="ds-order__offers"><legend>' . esc_html__( 'اختر العرض', 'deco-store-core' ) . '</legend>';
-			$top .= '<label class="ds-choice"><input type="radio" name="ds_offer" value="0" checked> ' . esc_html__( 'بدون عرض', 'deco-store-core' ) . '</label>';
-			foreach ( $offers as $o ) {
-				$top .= '<label class="ds-choice"><input type="radio" name="ds_offer" value="' . esc_attr( (string) $o['id'] ) . '"> ' . esc_html( $o['label'] ) . '</label>';
+		$cards = null === $args['cards'] ? \DecoStore\Offers\DisplayProvider::cards( $product ) : $args['cards'];
+		if ( $cards ) {
+			$ids       = array_column( $cards, 'id' );
+			$preselect = in_array( (int) $args['preselect'], $ids, true ) ? (int) $args['preselect'] : 0;
+			$top      .= '<fieldset class="ds-order__offers"><legend>' . esc_html__( 'اختر العرض', 'deco-store-core' ) . '</legend><div class="ds-offer-cards">';
+			$top      .= '<label class="ds-offer-card"><input type="radio" name="ds_offer" value="0"' . ( 0 === $preselect ? ' checked' : '' ) . '><span class="ds-offer-card__label">' . esc_html__( 'بدون عرض', 'deco-store-core' ) . '</span></label>';
+			foreach ( $cards as $card ) {
+				$top .= '<label class="ds-offer-card' . ( $card['best'] ? ' is-best' : '' ) . '">';
+				$top .= '<input type="radio" name="ds_offer" value="' . esc_attr( (string) $card['id'] ) . '" data-qty="' . esc_attr( (string) $card['qty'] ) . '"' . ( $card['id'] === $preselect ? ' checked' : '' ) . '>';
+				if ( $card['best'] ) {
+					$top .= '<span class="ds-offer-card__flag">' . esc_html__( 'الأكثر توفيراً', 'deco-store-core' ) . '</span>';
+				}
+				$top .= '<span class="ds-offer-card__label">' . esc_html( $card['label'] ) . '</span>';
+				if ( '' !== $card['saving'] ) {
+					/* translators: %s: amount saved. */
+					$top .= '<small class="ds-offer-card__saving">' . esc_html( sprintf( __( 'وفّر %s', 'deco-store-core' ), $card['saving'] ) ) . '</small>';
+				}
+				$top .= '</label>';
 			}
-			$top .= '</fieldset>';
+			$top .= '</div></fieldset>';
+		}
+		if ( $args['product_line'] ) {
+			$image = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'thumbnail', false, array( 'class' => 'ds-order__thumb', 'alt' => '', 'loading' => 'lazy' ) ) : '';
+			$top   = '<div class="ds-order__product">' . $image . '<span class="ds-order__name">' . esc_html( wp_strip_all_tags( $product->get_name() ) ) . '</span></div>' . $top;
 		}
 		$summary  = '<div class="ds-order__summary" aria-live="polite" aria-atomic="true"><p class="ds-order__summary-empty">' . esc_html( self::price_line( $product ) ) . '</p></div>';
 		$summary .= '<div class="ds-order__message" role="alert" hidden></div>';
@@ -123,7 +149,7 @@ class OrderWidget {
 		$html .= FormRenderer::render(
 			$form,
 			array(
-				'preview'       => false,
+				'preview'       => (bool) $args['preview'],
 				'before_submit' => '<div class="ds-order__top">' . $top . '</div>' . $summary,
 				'attrs'         => array(
 					'data-ds-order'   => '1',
