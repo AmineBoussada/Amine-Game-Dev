@@ -3,7 +3,7 @@ Contributors: decostore
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,9 @@ Bundled fonts, licensed under the SIL Open Font License 1.1:
 * Noto Kufi Arabic, (C) 2019-2022 Google LLC. (assets/fonts/LICENSE-Noto-Kufi-Arabic.txt)
 
 == Changelog ==
+
+= 0.3.2 =
+* Blank index.php in every folder (no folder listing on servers that list folders).
 
 = 0.3.1 =
 * The "site is not RTL" admin notice checks the site language, so a staff member using the admin in French no longer sees it.

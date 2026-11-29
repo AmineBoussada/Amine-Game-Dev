@@ -126,9 +126,9 @@ function moves( $product_id ) {
 }
 
 // ---- 1. Migration.
-check( 4 === (int) get_option( Migrator::OPTION ) && Schema::tables_exist(), 'migration 4: purchase and ledger tables exist' );
+check( 4 <= (int) get_option( Migrator::OPTION ) && Schema::tables_exist(), 'migration 4 (or later): purchase and ledger tables exist' );
 Migrator::run( 3 );
-check( Schema::tables_exist() && 4 === (int) get_option( Migrator::OPTION ), 'migration 4 re-run is harmless (idempotent)' );
+check( Schema::tables_exist() && 4 <= (int) get_option( Migrator::OPTION ), 'migration 4 re-run is harmless (idempotent)' );
 check( post_type_exists( SupplierRepository::POST_TYPE ) && ! get_post_type_object( SupplierRepository::POST_TYPE )->public && ! get_post_type_object( SupplierRepository::POST_TYPE )->show_in_rest, 'supplier post type is private and not in REST' );
 $sup_count = count( SupplierRepository::all() );
 Migrator::migrate_4();

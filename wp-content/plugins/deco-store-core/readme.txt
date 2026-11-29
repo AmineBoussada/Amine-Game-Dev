@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.8.1
+Stable tag: 0.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.9.0 =
+* Hardening & performance (Phase 9): client address source setting for rate limits behind Cloudflare or a host proxy; rate limits on the token and quote endpoints; WordPress privacy exporter/eraser for Déco Store order data and suggested privacy-policy text; blank index.php in every folder. Landing pages no longer load jQuery, WooCommerce single-product scripts, block or Elementor styles (LCP 3.6 s → 1.6 s on a throttled phone); page images loaded in one query; small options autoloaded (migration 5). Verified on MariaDB 10.11.
 
 = 0.8.1 =
 * French administration: complete French translation of every Déco Store screen (languages/deco-store-core-fr_FR.po/.mo). Each staff member picks French or Arabic in their WordPress profile; customers always see the Arabic storefront. The "site is not RTL" checks now look at the site language, not the staff member's admin language. List separators follow the admin language.

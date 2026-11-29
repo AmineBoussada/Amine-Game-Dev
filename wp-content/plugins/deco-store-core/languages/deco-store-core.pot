@@ -102,6 +102,10 @@ msgstr ""
 msgid "+%d بلا سعر شراء"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:305
+msgid "Cloudflare (CF-Connecting-IP)"
+msgstr ""
+
 #: src/Admin/Menu.php:41 src/Admin/Menu.php:42
 msgid "Déco Store"
 msgstr ""
@@ -132,6 +136,10 @@ msgstr ""
 
 #: src/Admin/FormsPage.php:351
 msgid "Déco Store — النماذج"
+msgstr ""
+
+#: src/Orders/Privacy.php:48 src/Orders/Privacy.php:62 src/Orders/Privacy.php:129
+msgid "Déco Store — بيانات الطلب الإضافية"
 msgstr ""
 
 #: src/Admin/DashboardPage.php:54
@@ -580,7 +588,7 @@ msgstr ""
 msgid "اسم الولاية ناقص"
 msgstr ""
 
-#: src/Admin/ProductLandingBox.php:404 src/Landing/ViewModel.php:39
+#: src/Admin/ProductLandingBox.php:404 src/Landing/ViewModel.php:67
 msgid "اطلب الآن"
 msgstr ""
 
@@ -596,7 +604,7 @@ msgstr ""
 msgid "اكتب اسماً للنموذج الجديد."
 msgstr ""
 
-#: src/Landing/ViewModel.php:93
+#: src/Landing/ViewModel.php:121
 msgid "الأبعاد"
 msgstr ""
 
@@ -685,6 +693,10 @@ msgstr ""
 msgid "الإيرادات في اليوم"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:304
+msgid "الاتصال المباشر (افتراضي، بدون وسيط)"
+msgstr ""
+
 #: src/Admin/OffersPage.php:453
 msgid "الاثنين"
 msgstr ""
@@ -721,7 +733,7 @@ msgstr ""
 msgid "البلديات"
 msgstr ""
 
-#: src/Forms/DefaultForm.php:62 src/Forms/FieldTypes.php:163 src/Admin/DeliveryPage.php:756 src/Admin/FormsPage.php:274
+#: src/Forms/DefaultForm.php:62 src/Forms/FieldTypes.php:163 src/Admin/DeliveryPage.php:756 src/Admin/FormsPage.php:274 src/Orders/Privacy.php:115
 msgid "البلدية"
 msgstr ""
 
@@ -975,7 +987,7 @@ msgstr ""
 msgid "الطريقة"
 msgstr ""
 
-#: src/Admin/DashboardPage.php:184 src/Admin/InventoryPage.php:685
+#: src/Admin/DashboardPage.php:184 src/Admin/InventoryPage.php:685 src/Orders/Privacy.php:134
 msgid "الطلب"
 msgstr ""
 
@@ -1450,7 +1462,7 @@ msgstr ""
 msgid "الواجهة (العنوان والصورة)"
 msgstr ""
 
-#: src/Landing/ViewModel.php:87
+#: src/Landing/ViewModel.php:115
 msgid "الوزن"
 msgstr ""
 
@@ -1540,6 +1552,10 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:295
 msgid "بعدها تُجدَّد الصفحة تلقائياً عند الضغط على زر الطلب."
+msgstr ""
+
+#: src/Orders/Privacy.php:177
+msgid "بقيت بيانات Déco Store الإضافية في الطلبات لأن خيار ووكومرس «إزالة البيانات الشخصية من الطلبات عند الطلب» غير مفعّل."
 msgstr ""
 
 #: src/Admin/OffersPage.php:591
@@ -2638,6 +2654,10 @@ msgstr ""
 msgid "عمود واحد بعرض الهاتف، نموذج الطلب في الأعلى ثم أقسام الإقناع. الأنسب للإعلانات."
 msgstr ""
 
+#: src/Orders/Privacy.php:196
+msgid "عند الطلب من صفحة المنتج نحفظ مع الطلب: الاسم والهاتف والولاية والبلدية وطريقة التوصيل والعنوان وأي إجابة إضافية في نموذج الطلب. يُحفظ عنوان الشبكة فقط بصيغة مشفّرة لا يمكن عكسها، للحماية من الطلبات الآلية."
+msgstr ""
+
 #: src/Admin/SettingsPage.php:229
 msgid "عند تحقق شروط أكثر من هدية يُطبَّق الأعلى أولوية حتى هذا الحد. اكتب 0 لإيقاف الهدايا."
 msgstr ""
@@ -2704,6 +2724,10 @@ msgstr ""
 
 #: src/Admin/StatusChecks.php:93
 msgid "غير مفعّل (التخزين التقليدي)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:314
+msgid "غيّره فقط إذا كان الموقع خلف Cloudflare أو وسيط لدى الاستضافة؛ وإلا يُعتبر كل الزبائن عنواناً واحداً. لا تختر وسيطاً غير موجود فعلاً: يمكن عندها تزوير العنوان."
 msgstr ""
 
 #: src/Admin/FormsPage.php:286
@@ -3193,6 +3217,10 @@ msgstr ""
 msgid "مصدر القائمة (مثلاً: المرجع الرسمي الذي اعتمدته)"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:299
+msgid "مصدر عنوان الزبون (للحماية من الإرسال الآلي)"
+msgstr ""
+
 #: src/Admin/InventoryPage.php:717
 msgid "مطابقة السجل مع مخزون WooCommerce"
 msgstr ""
@@ -3285,7 +3313,7 @@ msgstr ""
 msgid "مكان النموذج = مكان قسم «نموذج الطلب» في القائمة أعلاه. الأسعار تُحسب دائماً في الخادم."
 msgstr ""
 
-#: src/Forms/DefaultForm.php:72 src/Forms/FieldTypes.php:165 src/Admin/FormsPage.php:278 src/Orders/OrderFactory.php:135
+#: src/Forms/DefaultForm.php:72 src/Forms/FieldTypes.php:165 src/Admin/FormsPage.php:278 src/Orders/OrderFactory.php:135 src/Orders/Privacy.php:116
 msgid "مكتب الاستلام"
 msgstr ""
 
@@ -3561,6 +3589,14 @@ msgstr ""
 
 #: src/Delivery/DeliveryService.php:128
 msgid "هذه المنطقة غير مفعّلة."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:307
+msgid "وسيط الاستضافة (X-Forwarded-For، آخر عنوان)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:306
+msgid "وسيط الاستضافة (X-Real-IP)"
 msgstr ""
 
 #: src/Admin/ProductLandingBox.php:282

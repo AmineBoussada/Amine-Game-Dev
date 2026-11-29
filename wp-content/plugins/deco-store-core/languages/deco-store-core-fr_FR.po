@@ -90,6 +90,10 @@ msgstr "+ Nouveau fournisseur"
 msgid "+%d بلا سعر شراء"
 msgstr "+%d sans prix d'achat"
 
+#: src/Admin/SettingsPage.php:305
+msgid "Cloudflare (CF-Connecting-IP)"
+msgstr "Cloudflare (CF-Connecting-IP)"
+
 #: src/Admin/Menu.php:41 src/Admin/Menu.php:42
 msgid "Déco Store"
 msgstr "Déco Store"
@@ -121,6 +125,10 @@ msgstr "Déco Store — Fournisseurs et achats"
 #: src/Admin/FormsPage.php:351
 msgid "Déco Store — النماذج"
 msgstr "Déco Store — Formulaires"
+
+#: src/Orders/Privacy.php:48 src/Orders/Privacy.php:62 src/Orders/Privacy.php:129
+msgid "Déco Store — بيانات الطلب الإضافية"
+msgstr "Déco Store — données supplémentaires de commande"
 
 #: src/Admin/DashboardPage.php:54
 msgid "Déco Store — لوحة التحكم"
@@ -566,7 +574,7 @@ msgstr "Le nom du formulaire est obligatoire."
 msgid "اسم الولاية ناقص"
 msgstr "Nom de la wilaya manquant"
 
-#: src/Admin/ProductLandingBox.php:404 src/Landing/ViewModel.php:39
+#: src/Admin/ProductLandingBox.php:404 src/Landing/ViewModel.php:67
 msgid "اطلب الآن"
 msgstr "Commander"
 
@@ -582,7 +590,7 @@ msgstr "Par défaut"
 msgid "اكتب اسماً للنموذج الجديد."
 msgstr "Donnez un nom au nouveau formulaire."
 
-#: src/Landing/ViewModel.php:93
+#: src/Landing/ViewModel.php:121
 msgid "الأبعاد"
 msgstr "Dimensions"
 
@@ -669,6 +677,10 @@ msgstr "Revenus (livraison comprise)"
 #: src/Admin/ReportsPage.php:379
 msgid "الإيرادات في اليوم"
 msgstr "Revenus par jour"
+
+#: src/Admin/SettingsPage.php:304
+msgid "الاتصال المباشر (افتراضي، بدون وسيط)"
+msgstr "Connexion directe (par défaut, sans intermédiaire)"
 
 #: src/Admin/OffersPage.php:453
 msgid "الاثنين"
@@ -958,7 +970,7 @@ msgstr "Un clic sur l'image mène au formulaire de commande"
 msgid "الطريقة"
 msgstr "Mode"
 
-#: src/Admin/DashboardPage.php:184 src/Admin/InventoryPage.php:685
+#: src/Admin/DashboardPage.php:184 src/Admin/InventoryPage.php:685 src/Orders/Privacy.php:134
 msgid "الطلب"
 msgstr "Commande"
 
@@ -1430,7 +1442,7 @@ msgstr "Cadeau en rupture de stock"
 msgid "الواجهة (العنوان والصورة)"
 msgstr "En-tête (titre et image)"
 
-#: src/Landing/ViewModel.php:87
+#: src/Landing/ViewModel.php:115
 msgid "الوزن"
 msgstr "Poids"
 
@@ -1521,6 +1533,10 @@ msgstr "Après"
 #: src/Admin/SettingsPage.php:295
 msgid "بعدها تُجدَّد الصفحة تلقائياً عند الضغط على زر الطلب."
 msgstr "Ensuite la page est actualisée automatiquement lors du clic sur le bouton de commande."
+
+#: src/Orders/Privacy.php:177
+msgid "بقيت بيانات Déco Store الإضافية في الطلبات لأن خيار ووكومرس «إزالة البيانات الشخصية من الطلبات عند الطلب» غير مفعّل."
+msgstr "Les données supplémentaires Déco Store ont été conservées dans les commandes, car l'option WooCommerce « Supprimer les données personnelles des commandes sur demande » est désactivée."
 
 #: src/Admin/OffersPage.php:591
 msgid "بلا اختيار = كل الولايات. اضغط Ctrl للاختيار المتعدد."
@@ -2602,6 +2618,10 @@ msgstr "Nouvel achat"
 msgid "عمود واحد بعرض الهاتف، نموذج الطلب في الأعلى ثم أقسام الإقناع. الأنسب للإعلانات."
 msgstr "Une colonne à la largeur d'un téléphone, formulaire de commande en haut puis sections de persuasion. Idéal pour les publicités."
 
+#: src/Orders/Privacy.php:196
+msgid "عند الطلب من صفحة المنتج نحفظ مع الطلب: الاسم والهاتف والولاية والبلدية وطريقة التوصيل والعنوان وأي إجابة إضافية في نموذج الطلب. يُحفظ عنوان الشبكة فقط بصيغة مشفّرة لا يمكن عكسها، للحماية من الطلبات الآلية."
+msgstr "Lors d'une commande depuis la page produit, nous enregistrons avec la commande : le nom, le téléphone, la wilaya, la commune, le mode de livraison, l'adresse et toute réponse supplémentaire du formulaire. L'adresse réseau n'est conservée que sous une forme chiffrée irréversible, pour se protéger des commandes automatisées."
+
 #: src/Admin/SettingsPage.php:229
 msgid "عند تحقق شروط أكثر من هدية يُطبَّق الأعلى أولوية حتى هذا الحد. اكتب 0 لإيقاف الهدايا."
 msgstr "Si plusieurs cadeaux remplissent leurs conditions, les plus prioritaires s'appliquent jusqu'à cette limite. Saisissez 0 pour désactiver les cadeaux."
@@ -2669,6 +2689,10 @@ msgstr "Non desservie"
 #: src/Admin/StatusChecks.php:93
 msgid "غير مفعّل (التخزين التقليدي)"
 msgstr "Désactivé (stockage classique)"
+
+#: src/Admin/SettingsPage.php:314
+msgid "غيّره فقط إذا كان الموقع خلف Cloudflare أو وسيط لدى الاستضافة؛ وإلا يُعتبر كل الزبائن عنواناً واحداً. لا تختر وسيطاً غير موجود فعلاً: يمكن عندها تزوير العنوان."
+msgstr "À changer uniquement si le site est derrière Cloudflare ou un intermédiaire de l'hébergeur ; sinon tous les clients sont vus comme une seule adresse. Ne choisissez pas un intermédiaire qui n'existe pas réellement : l'adresse pourrait alors être falsifiée."
 
 #: src/Admin/FormsPage.php:286
 msgid "فارغ"
@@ -3154,6 +3178,10 @@ msgstr "Problème"
 msgid "مصدر القائمة (مثلاً: المرجع الرسمي الذي اعتمدته)"
 msgstr "Source de la liste (par exemple : la référence officielle retenue)"
 
+#: src/Admin/SettingsPage.php:299
+msgid "مصدر عنوان الزبون (للحماية من الإرسال الآلي)"
+msgstr "Source de l'adresse du client (protection contre les envois automatisés)"
+
 #: src/Admin/InventoryPage.php:717
 msgid "مطابقة السجل مع مخزون WooCommerce"
 msgstr "Rapprochement du journal avec le stock WooCommerce"
@@ -3521,6 +3549,14 @@ msgstr "Ce produit ne peut pas être commandé pour le moment."
 #: src/Delivery/DeliveryService.php:128
 msgid "هذه المنطقة غير مفعّلة."
 msgstr "Cette zone n'est pas activée."
+
+#: src/Admin/SettingsPage.php:307
+msgid "وسيط الاستضافة (X-Forwarded-For، آخر عنوان)"
+msgstr "Intermédiaire de l'hébergeur (X-Forwarded-For, dernière adresse)"
+
+#: src/Admin/SettingsPage.php:306
+msgid "وسيط الاستضافة (X-Real-IP)"
+msgstr "Intermédiaire de l'hébergeur (X-Real-IP)"
 
 #: src/Admin/ProductLandingBox.php:282
 msgid "وصف الصورة (إلزامي)"
