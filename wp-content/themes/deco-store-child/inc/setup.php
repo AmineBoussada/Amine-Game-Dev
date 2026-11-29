@@ -92,7 +92,7 @@ function ds_child_excerpt_more() {
 add_filter( 'excerpt_more', 'ds_child_excerpt_more' );
 
 /**
- * Warn administrators if the site is not using an RTL locale.
+ * Warn administrators if the site (not the admin user's own language) is not using an RTL locale.
  *
  * The first release is Arabic only; an LTR locale would show Arabic text
  * with a left-to-right layout.
@@ -100,7 +100,9 @@ add_filter( 'excerpt_more', 'ds_child_excerpt_more' );
  * @return void
  */
 function ds_child_rtl_notice() {
-	if ( is_rtl() || ! current_user_can( 'manage_options' ) ) {
+	// The site language matters, not the language a staff member picked for the admin (it may be French).
+	$ds_child_lang = strtok( (string) get_locale(), '_' );
+	if ( in_array( $ds_child_lang, array( 'ar', 'ary', 'arq', 'he', 'fa', 'ur', 'ps', 'ckb', 'ug', 'sd', 'haz', 'dv', 'yi' ), true ) || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	echo '<div class="notice notice-warning"><p>' . esc_html__( 'قالب Déco Store مصمم للغة العربية (RTL). اضبط لغة الموقع على العربية من الإعدادات ← عام.', 'deco-store-child' ) . '</p></div>';

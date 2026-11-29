@@ -258,7 +258,7 @@ class OffersPage {
 					$val     = 'percent' === $t['kind'] ? OfferForm::bp_to_percent( $t['value'] ) . '%' : Money::to_decimal( $t['value'], $d );
 					$parts[] = $t['min_qty'] . '+ → ' . ( 'unit_price' === $t['kind'] ? '= ' : '− ' ) . $val;
 				}
-				return implode( ' ، ', $parts );
+				return implode( wp_get_list_item_separator(), $parts );
 			case 'bundle':
 				return count( $o['items'] ) . ' ' . __( 'منتجات', 'deco-store-core' ) . ' → ' . ( 'percent' === $o['bundle_price']['kind'] ? '−' . OfferForm::bp_to_percent( $o['bundle_price']['value'] ) . '%' : Money::to_decimal( $o['bundle_price']['value'], $d ) );
 			case 'free_gift':

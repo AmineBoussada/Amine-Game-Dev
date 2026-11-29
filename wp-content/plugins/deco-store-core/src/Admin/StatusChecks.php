@@ -150,7 +150,8 @@ class StatusChecks {
 	 */
 	private static function check_rtl() {
 		$label = __( 'اللغة والاتجاه', 'deco-store-core' );
-		if ( is_rtl() ) {
+		// The site language (what customers see), not the language a staff member chose for the admin.
+		if ( in_array( strtok( (string) get_locale(), '_' ), array( 'ar', 'ary', 'arq', 'he', 'fa', 'ur', 'ps', 'ckb', 'ug', 'sd', 'haz', 'dv', 'yi' ), true ) ) {
 			return self::row( 'rtl', $label, self::OK, get_locale() . ' · RTL' );
 		}
 		return self::row( 'rtl', $label, self::WARN, __( 'اللغة الحالية ليست RTL. اضبط لغة الموقع على العربية من الإعدادات ← عام.', 'deco-store-core' ) );

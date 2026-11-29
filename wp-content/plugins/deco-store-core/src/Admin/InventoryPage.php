@@ -182,10 +182,10 @@ class InventoryPage {
 		/* translators: %d: number of items. */
 		Notices::add( 'inventory', 'success', sprintf( __( 'تم حفظ %d عنصر.', 'deco-store-core' ), $saved ) );
 		if ( $conflicts ) {
-			Notices::add( 'inventory', 'warning', __( 'لم يُحفظ المخزون لأنه تغيّر في الأثناء (طلب جديد؟)، راجع القيمة الحالية: ', 'deco-store-core' ) . implode( '، ', $conflicts ) );
+			Notices::add( 'inventory', 'warning', __( 'لم يُحفظ المخزون لأنه تغيّر في الأثناء (طلب جديد؟)، راجع القيمة الحالية: ', 'deco-store-core' ) . implode( wp_get_list_item_separator(), $conflicts ) );
 		}
 		if ( $invalid ) {
-			Notices::add( 'inventory', 'error', __( 'كمية غير صالحة (أرقام صحيحة فقط): ', 'deco-store-core' ) . implode( '، ', $invalid ) );
+			Notices::add( 'inventory', 'error', __( 'كمية غير صالحة (أرقام صحيحة فقط): ', 'deco-store-core' ) . implode( wp_get_list_item_separator(), $invalid ) );
 		}
 	}
 

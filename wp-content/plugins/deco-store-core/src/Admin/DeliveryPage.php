@@ -243,7 +243,7 @@ class DeliveryPage {
 		}
 		if ( $bad ) {
 			/* translators: %s: invalid values. */
-			self::notice( 'error', sprintf( __( 'لم تُحفظ هذه القيم لأنها ليست مبالغ صالحة: %s', 'deco-store-core' ), implode( '، ', array_map( 'sanitize_text_field', array_slice( $bad, 0, 10 ) ) ) ) );
+			self::notice( 'error', sprintf( __( 'لم تُحفظ هذه القيم لأنها ليست مبالغ صالحة: %s', 'deco-store-core' ), implode( wp_get_list_item_separator(), array_map( 'sanitize_text_field', array_slice( $bad, 0, 10 ) ) ) ) );
 		}
 		self::notice( 'success', __( 'تم حفظ الأسعار.', 'deco-store-core' ) );
 	}
@@ -624,7 +624,7 @@ class DeliveryPage {
 		if ( $gaps ) {
 			echo '<div class="notice notice-warning inline"><p><strong>' . esc_html__( 'ولايات مفعّلة بلا سعر:', 'deco-store-core' ) . '</strong></p><ul>';
 			foreach ( $gaps as $method => $names ) {
-				echo '<li>' . esc_html( DeliverySettings::label( $method ) . ': ' . implode( '، ', array_slice( $names, 0, 20 ) ) . ( count( $names ) > 20 ? ' …' : '' ) ) . '</li>';
+				echo '<li>' . esc_html( DeliverySettings::label( $method ) . ': ' . implode( wp_get_list_item_separator(), array_slice( $names, 0, 20 ) ) . ( count( $names ) > 20 ? ' …' : '' ) ) . '</li>';
 			}
 			echo '</ul></div>';
 		}

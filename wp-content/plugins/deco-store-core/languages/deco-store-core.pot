@@ -1,0 +1,3702 @@
+# Déco Store Core — translation template (source language: Arabic).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Domain: deco-store-core\n"
+
+#. translators: 1: number of lines, 2: amount.
+#: src/Admin/ReportsPage.php:578
+msgid "%1$d سطر بلا سعر شراء (مبيعاتها %2$s) لم تدخل في الهامش. أضف سعر الشراء في شاشة المنتج؛ الطلبات القديمة تبقى كما هي."
+msgstr ""
+
+#. translators: 1: wilayas, 2: communes.
+#: src/Admin/DeliveryPage.php:546
+msgid "%1$d ولاية · %2$d بلدية"
+msgstr ""
+
+#. translators: 1: wilayas, 2: communes.
+#: src/Admin/StatusChecks.php:195
+msgid "%1$d ولاية · %2$d بلدية · الأسعار ومنطقة الشحن جاهزة"
+msgstr ""
+
+#. translators: %d: count.
+#: src/Admin/DeliveryPage.php:505
+msgid "%d تحديث"
+msgstr ""
+
+#. translators: %d: number of warnings.
+#: src/Admin/DashboardPage.php:70
+msgid "%d تنبيه"
+msgid_plural "%d تنبيهات"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: count.
+#: src/Admin/DeliveryPage.php:504
+msgid "%d جديد"
+msgstr ""
+
+#. translators: %d: count.
+#: src/Admin/DeliveryPage.php:506
+msgid "%d سطر مرفوض"
+msgstr ""
+
+#. translators: %d: count.
+#: src/Admin/DeliveryPage.php:633
+msgid "%d سعراً خاصاً بالبلديات (تُدار عبر استيراد CSV)."
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/Admin/InventoryPage.php:730
+msgid "%d عنصر بلا أي حركة مسجلة بعد."
+msgstr ""
+
+#. translators: %d: number of problems.
+#: src/Admin/DashboardPage.php:62
+msgid "%d مشكلة"
+msgid_plural "%d مشاكل"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: form name.
+#: src/Forms/FormRepository.php:182
+msgid "%s (نسخة)"
+msgstr ""
+
+#. translators: %s: change in percent.
+#: src/Admin/ReportsPage.php:339
+msgid "%s مقارنة بالفترة السابقة"
+msgstr ""
+
+#. translators: %d: number of lines without a price.
+#: src/Admin/ReportsPage.php:544
+msgid "(%d سطر بلا سعر)"
+msgstr ""
+
+#: src/Admin/FormsPage.php:321
+msgid "(بلا عنوان)"
+msgstr ""
+
+#: src/Offers/OfferRepository.php:160
+msgid "(نسخة)"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:549
+msgid "+ عملية شراء"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:384
+msgid "+ عملية شراء من هذا المورد"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:213
+msgid "+ منتج جديد"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:280 src/Admin/SuppliersPage.php:487
+msgid "+ مورد جديد"
+msgstr ""
+
+#. translators: %d: quantity.
+#: src/Admin/ReportsPage.php:590
+msgid "+%d بلا سعر شراء"
+msgstr ""
+
+#: src/Admin/Menu.php:41 src/Admin/Menu.php:42
+msgid "Déco Store"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:53
+msgid "Déco Store — الإعدادات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:258
+msgid "Déco Store — التقارير"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:361 src/Delivery/ShippingMethod.php:29 src/Delivery/ShippingMethod.php:36
+msgid "Déco Store — التوصيل"
+msgstr ""
+
+#: src/Admin/OffersPage.php:210
+msgid "Déco Store — العروض"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:336
+msgid "Déco Store — المخزون"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:250
+msgid "Déco Store — الموردون والمشتريات"
+msgstr ""
+
+#: src/Admin/FormsPage.php:351
+msgid "Déco Store — النماذج"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:54
+msgid "Déco Store — لوحة التحكم"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:205
+msgid "Elementor"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:208
+msgid "Elementor المجاني مفعّل (للمحتوى والصفحات العامة فقط)."
+msgstr ""
+
+#: src/Admin/StatusChecks.php:209
+msgid "Elementor غير مفعّل. المتجر يعمل بالكامل بدونه."
+msgstr ""
+
+#. translators: 1: PHP version, 2: WordPress version, 3: WooCommerce version.
+#: src/Admin/StatusChecks.php:71
+msgid "PHP %1$s · ووردبريس %2$s · ووكومرس %3$s"
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:65
+msgid "«يُطلب من المورد» يسمح بالطلب حتى دون مخزون ويضع الطلب في قائمة الشراء. «غير متوفر» يمنع الطلب."
+msgstr ""
+
+#: src/Reports/Range.php:30
+msgid "آخر 30 يوماً"
+msgstr ""
+
+#: src/Reports/Range.php:29
+msgid "آخر 7 أيام"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:179
+msgid "آخر الطلبات"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:722
+msgid "آخر رصيد في السجل"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:172
+msgid "آخر عملية شراء مستلمة"
+msgstr ""
+
+#: src/Landing/SectionRenderer.php:168
+msgid "آراء العملاء"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:436
+msgid "أداء العروض"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:37
+msgid "أدخل رقم هاتف صحيحاً."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:75
+msgid "أدوات"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:353 src/Admin/OffersPage.php:348
+msgid "أرشفة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:561
+msgid "أرقام التصنيفات (مفصولة بفاصلة)"
+msgstr ""
+
+#: src/Admin/OffersPage.php:559
+msgid "أرقام المنتجات (مفصولة بفاصلة)"
+msgstr ""
+
+#: src/Delivery/ShippingMethod.php:30
+msgid "أسعار التوصيل حسب الولاية والبلدية من Déco Store ← التوصيل."
+msgstr ""
+
+#: src/Admin/FormsPage.php:119
+msgid "أضف خياراً واحداً على الأقل"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:83
+msgid "أضف سطراً واحداً على الأقل."
+msgstr ""
+
+#: src/Offers/OfferText.php:126
+msgid "أضف شريحة واحدة على الأقل"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:487
+msgid "أضف مورداً أولاً."
+msgstr ""
+
+#: src/Admin/FormsPage.php:313
+msgid "أظهر الحقل إذا"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:467
+msgid "أعمدة إلزامية:"
+msgstr ""
+
+#. translators: %s: column names.
+#: src/Admin/DeliveryPage.php:322
+msgid "أعمدة ناقصة في السطر الأول: %s"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:55
+msgid "أقسام الإعدادات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:265
+msgid "أقسام التقارير"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:369
+msgid "أقسام التوصيل"
+msgstr ""
+
+#: src/Admin/OffersPage.php:216
+msgid "أقسام العروض"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:339
+msgid "أقسام المخزون"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:252
+msgid "أقسام الموردين"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:226
+msgid "أقصى عدد هدايا في الطلب"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:285
+msgid "أقصى محاولات طلب من نفس الشبكة (كل 10 دقائق)"
+msgstr ""
+
+#: src/Admin/OffersPage.php:570
+msgid "أقل كمية"
+msgstr ""
+
+#: src/Admin/OffersPage.php:574
+msgid "أقل مجموع للمنتجات"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:192
+msgid "أنشئ منطقة الشحن من Déco Store ← التوصيل ← الإعدادات."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:477
+msgid "أو الصق المحتوى هنا"
+msgstr ""
+
+#: src/Admin/OffersPage.php:603
+msgid "أيام الأسبوع"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:136
+msgid "إجابات إضافية:"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:635
+msgid "إجراء"
+msgstr ""
+
+#: src/Offers/OfferText.php:132
+msgid "إجراء غير معروف"
+msgstr ""
+
+#: src/Admin/OffersPage.php:546
+msgid "إجراء واحد لكل عرض. لتوصيل مجاني مع خصم أنشئ عرضين."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:571 src/Admin/FormsPage.php:382 src/Admin/OffersPage.php:305
+msgid "إجراءات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:432
+msgid "إجمالي الخصومات الممنوحة"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:281
+msgid "إذا طلب نفس رقم الهاتف نفس المنتج خلال هذه المدة يُسجَّل الطلب مع علامة «طلب مكرر محتمل» لتراجعه. لا يُرفض أي طلب. 0 = إيقاف."
+msgstr ""
+
+#: src/Inventory/Ledger.php:49
+msgid "إرجاع / إلغاء طلب"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:281
+msgid "إزالة الصورة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:456 src/Admin/ProductLandingBox.php:384
+msgid "إضافة"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:531
+msgid "إضافة الكميات المستلمة إلى مخزون WooCommerce"
+msgstr ""
+
+#: src/Admin/FormsPage.php:450
+msgid "إضافة حقل:"
+msgstr ""
+
+#: src/Admin/FormsPage.php:314
+msgid "إضافة شرط"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:279
+msgid "إضافة عنصر"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:382
+msgid "إضافة قسم:"
+msgstr ""
+
+#: src/Offers/OfferText.php:72
+msgid "إضافة هدية"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:293
+msgid "إظهار السعر"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:298
+msgid "إظهار خصائص المنتج من ووكومرس (الأبعاد، المواد…)"
+msgstr ""
+
+#: src/Admin/FormsPage.php:293 src/Admin/ProductLandingBox.php:273
+msgid "إغلاق"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:178 src/Admin/FormsPage.php:304 src/Admin/FormsPage.php:320
+msgid "إلزامي"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:525 src/Admin/SuppliersPage.php:589
+msgid "إلغاء"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:700
+msgid "إلغاء السطور المحددة"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:589
+msgid "إلغاء سطر الشراء هذا؟"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:314 src/Admin/InventoryPage.php:543
+msgid "إلى"
+msgstr ""
+
+#: src/Admin/OffersPage.php:615
+msgid "إلى (غير شاملة)"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:587
+msgid "إلى المخزون"
+msgstr ""
+
+#: src/Admin/FormsPage.php:408
+msgid "إنشاء"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:649
+msgid "إنشاء عملية شراء"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:698
+msgid "إنشاء عملية شراء للسطور المحددة"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:449
+msgid "إنشاء منطقة الشحن"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:140
+msgid "إيرادات اليوم"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:441
+msgid "إيرادات هذه الطلبات"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:570 src/Admin/DeliveryPage.php:717 src/Admin/OffersPage.php:342
+msgid "إيقاف"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:188
+msgid "ابتداءً من"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:437
+msgid "اتركه فارغاً لإيقافه. يُطبَّق على كل الطرق والمناطق المخدومة فقط."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:123
+msgid "احذف إعدادات الإضافة وصلاحياتها نهائياً"
+msgstr ""
+
+#: src/Admin/OffersPage.php:705
+msgid "احسب"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:742
+msgid "اختبر السعر الذي سيظهر للعميل. هذه الصفحة لا تغيّر أي بيانات."
+msgstr ""
+
+#: src/Forms/FormRenderer.php:40 src/Forms/FormRenderer.php:206 src/Orders/OrderWidget.php:103
+msgid "اختر"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:170
+msgid "اختر «اسم المقالة» من الإعدادات ← الروابط الدائمة."
+msgstr ""
+
+#: src/Admin/FormsPage.php:123
+msgid "اختر «حسب شرط» لكن لم تُضَف أي قاعدة"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:122
+msgid "اختر العرض"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:42
+msgid "اختر النوع أولاً."
+msgstr ""
+
+#: src/Forms/FormRenderer.php:230
+msgid "اختر الولاية"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:39 src/Forms/FormRenderer.php:237 src/Forms/FormRenderer.php:240
+msgid "اختر الولاية أولاً"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:758
+msgid "اختر الولاية ثم اضغط «عرض»"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:37
+msgid "اختر الولاية وطريقة التوصيل"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:287
+msgid "اختر صورة"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:32
+msgid "اختر قيمة من القائمة."
+msgstr ""
+
+#: src/Offers/OfferText.php:122
+msgid "اختر منتجاً أو تصنيفاً واحداً على الأقل أو اجعل العرض لكل المنتجات"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:78
+msgid "اختر مورداً نشطاً."
+msgstr ""
+
+#: src/Landing/SectionRenderer.php:218
+msgid "اختر هذا العرض"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:280
+msgid "اختيار صورة"
+msgstr ""
+
+#: src/Forms/FieldTypes.php:158
+msgid "اختيار واحد"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:468
+msgid "اختيارية:"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:365
+msgid "اربط المنتجات من شاشة المنتج، تبويب «المورد والتكلفة»."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:208
+msgid "استخدام صفحة الهبوط لكل المنتجات"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:288
+msgid "استخدام هذه الصورة"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:444
+msgid "استرجاع النسخة المنشورة السابقة"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:351
+msgid "استعادة"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:587
+msgid "استلام"
+msgstr ""
+
+#: src/Inventory/Ledger.php:50
+msgid "استلام مشتريات"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:465
+msgid "استيراد من ملف CSV"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:530
+msgid "استُلمت السلع الآن"
+msgstr ""
+
+#: src/Admin/OffersPage.php:467
+msgid "اسم العرض (يظهر للعميل)"
+msgstr ""
+
+#: src/Offers/OfferText.php:117
+msgid "اسم العرض مطلوب"
+msgstr ""
+
+#: src/Admin/FormsPage.php:271
+msgid "اسم العميل"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:341
+msgid "اسم المكتب ناقص"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:76
+msgid "اسم المورد مطلوب."
+msgstr ""
+
+#: src/Admin/FormsPage.php:406 src/Admin/FormsPage.php:407 src/Admin/FormsPage.php:437
+msgid "اسم النموذج"
+msgstr ""
+
+#: src/Admin/FormsPage.php:110
+msgid "اسم النموذج مطلوب."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:337
+msgid "اسم الولاية ناقص"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:404 src/Landing/ViewModel.php:39
+msgid "اطلب الآن"
+msgstr ""
+
+#: src/Landing/SectionRenderer.php:196
+msgid "اطلب الآن والدفع عند الاستلام"
+msgstr ""
+
+#: src/Admin/FormsPage.php:389
+msgid "افتراضي"
+msgstr ""
+
+#: src/Admin/FormsPage.php:154
+msgid "اكتب اسماً للنموذج الجديد."
+msgstr ""
+
+#: src/Landing/ViewModel.php:93
+msgid "الأبعاد"
+msgstr ""
+
+#: src/Admin/OffersPage.php:452
+msgid "الأحد"
+msgstr ""
+
+#: src/Admin/OffersPage.php:455
+msgid "الأربعاء"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:260 src/Landing/SectionRenderer.php:353
+msgid "الأسئلة الشائعة"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:64
+msgid "الأسعار"
+msgstr ""
+
+#: src/Admin/OffersPage.php:755
+msgid "الأصل"
+msgstr ""
+
+#: src/Admin/OffersPage.php:626
+msgid "الأعلى يفوز. عند التساوي يُختار الأكبر خصماً ثم الأقدم."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:378
+msgid "الأقسام"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:128 src/Landing/SectionRenderer.php:214
+msgid "الأكثر توفيراً"
+msgstr ""
+
+#: src/Admin/OffersPage.php:302 src/Admin/OffersPage.php:624
+msgid "الأولوية"
+msgstr ""
+
+#: src/Offers/OfferText.php:119
+msgid "الأولوية رقم من 0 إلى 1000"
+msgstr ""
+
+#: src/Admin/OffersPage.php:537
+msgid "الإجراء"
+msgstr ""
+
+#: src/Admin/OffersPage.php:535
+msgid "الإجراء (قاعدة مخصصة)"
+msgstr ""
+
+#: src/Admin/OffersPage.php:760
+msgid "الإجمالي"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:41
+msgid "الإجمالي عند الاستلام"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:69
+msgid "الإصدارات"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:98
+msgid "الإضافة غير معلنة كمتوافقة مع HPOS."
+msgstr ""
+
+#. translators: %s: HPOS state.
+#: src/Admin/StatusChecks.php:96
+msgid "الإضافة متوافقة مع HPOS · الحالة: %s"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:62 src/Admin/Menu.php:66 src/Admin/Menu.php:67
+msgid "الإعدادات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:402 src/Admin/ReportsPage.php:472
+msgid "الإيرادات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:361
+msgid "الإيرادات (مع التوصيل)"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:379
+msgid "الإيرادات في اليوم"
+msgstr ""
+
+#: src/Admin/OffersPage.php:453
+msgid "الاثنين"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:175
+msgid "الاستلام من المكتب"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:425 src/Delivery/DeliverySettings.php:45
+msgid "الاستلام من مكتب التوصيل"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:332 src/Admin/FormsPage.php:97
+msgid "الاسم"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:428
+msgid "الاسم الظاهر للعميل"
+msgstr ""
+
+#: src/Forms/DefaultForm.php:41
+msgid "الاسم الكامل"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:334
+msgid "البريد الإلكتروني"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:77
+msgid "البريد الإلكتروني غير صالح."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:553
+msgid "البلديات"
+msgstr ""
+
+#: src/Forms/DefaultForm.php:62 src/Forms/FieldTypes.php:163 src/Admin/DeliveryPage.php:756 src/Admin/FormsPage.php:274
+msgid "البلدية"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:343
+msgid "البلدية غير موجودة"
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:131
+msgid "البلدية لا تتبع هذه الولاية أو المنطقة غير موجودة."
+msgstr ""
+
+#: src/Admin/DashboardPage.php:95
+msgid "البند"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:571 src/Admin/DashboardPage.php:184 src/Admin/InventoryPage.php:551 src/Admin/InventoryPage.php:685
+msgid "التاريخ"
+msgstr ""
+
+#: src/Admin/OffersPage.php:511
+msgid "التسعير"
+msgstr ""
+
+#: src/Admin/OffersPage.php:621
+msgid "التعارض بين العروض"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:551
+msgid "التغيير"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:97
+msgid "التفاصيل"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:200 src/Admin/ReportsPage.php:52 src/Admin/ReportsPage.php:53
+msgid "التقارير"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:587
+msgid "التكلفة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:575
+msgid "التكلفة هي سعر الشراء المحفوظ مع كل سطر وقت الطلب. لا تدخل تكلفة التوصيل في الحساب. الهدايا تظهر بهامش سالب (تكلفتها)."
+msgstr ""
+
+#. translators: 1: product name, 2: status.
+#: src/Inventory/OrderHooks.php:143
+msgid "التموين: %1$s ← %2$s"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:44 src/Admin/DeliveryPage.php:45 src/Admin/DashboardPage.php:203 src/Admin/StatusChecks.php:179 src/Admin/OffersPage.php:748
+msgid "التوصيل"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:425 src/Admin/ReportsPage.php:174 src/Delivery/DeliverySettings.php:41
+msgid "التوصيل إلى المنزل"
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:129
+msgid "التوصيل غير متاح لهذه المنطقة (معطّل صراحةً)."
+msgstr ""
+
+#: src/Orders/Checkout.php:488
+msgid "التوصيل غير متاح لهذه المنطقة بهذه الطريقة. اختر طريقة أو منطقة أخرى."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:84
+msgid "التوصيل والولايات"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:128
+msgid "التوصيل:"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:71 src/Admin/InventoryPage.php:398 src/Admin/InventoryPage.php:452 src/Admin/InventoryPage.php:635
+msgid "التوفر"
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:61 src/Admin/ProductInventoryBox.php:222
+msgid "التوفر (Déco Store)"
+msgstr ""
+
+#: src/Orders/Confirmation.php:128 src/Orders/OrderWidget.php:35
+msgid "التوفير"
+msgstr ""
+
+#: src/Admin/OffersPage.php:454
+msgid "الثلاثاء"
+msgstr ""
+
+#: src/Delivery/ZoneSetup.php:51
+msgid "الجزائر — Déco Store"
+msgstr ""
+
+#: src/Admin/OffersPage.php:457
+msgid "الجمعة"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:305
+msgid "الجواب"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:555 src/Admin/DeliveryPage.php:705 src/Admin/SuppliersPage.php:286 src/Admin/SuppliersPage.php:571 src/Admin/FormsPage.php:381
+msgid "الحالة"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:319
+msgid "الحالة:"
+msgstr ""
+
+#: src/Admin/FormsPage.php:306
+msgid "الحد الأدنى"
+msgstr ""
+
+#: src/Admin/FormsPage.php:118
+msgid "الحد الأدنى أكبر من الحد الأقصى"
+msgstr ""
+
+#: src/Admin/FormsPage.php:307
+msgid "الحد الأقصى"
+msgstr ""
+
+#: src/Admin/OffersPage.php:506
+msgid "الحزمة"
+msgstr ""
+
+#: src/Offers/OfferText.php:129
+msgid "الحزمة تحتاج منتجين على الأقل"
+msgstr ""
+
+#: src/Offers/OfferText.php:87
+msgid "الحزمة ناقصة (منتج غير موجود أو كميته أقل)"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:402
+msgid "الحصة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:317
+msgid "الحقل"
+msgstr ""
+
+#: src/Admin/FormsPage.php:380 src/Admin/FormsPage.php:446
+msgid "الحقول"
+msgstr ""
+
+#: src/Admin/FormsPage.php:128
+msgid "الحقول الأساسية (الاسم، الهاتف، الولاية، طريقة التوصيل) تظهر دائماً"
+msgstr ""
+
+#: src/Admin/OffersPage.php:456
+msgid "الخميس"
+msgstr ""
+
+#: src/Admin/FormsPage.php:308
+msgid "الخيارات: سطر لكل خيار. الصيغة value|العنوان أو العنوان فقط"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:107 src/Orders/OrderFactory.php:161 src/Landing/SectionRenderer.php:148 src/Landing/SectionRenderer.php:333 templates/landing.php:39
+msgid "الدفع عند الاستلام"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:551
+msgid "الرصيد بعد"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:551
+msgid "الرمز"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:166
+msgid "الروابط الدائمة"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:304
+msgid "السؤال"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:510 src/Admin/DeliveryPage.php:781 src/Admin/InventoryPage.php:537 src/Admin/InventoryPage.php:551
+msgid "السبب"
+msgstr ""
+
+#: src/Admin/OffersPage.php:458
+msgid "السبت"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:510
+msgid "السطر"
+msgstr ""
+
+#. translators: %d: line number.
+#: src/Admin/SuppliersPage.php:513
+msgid "السطر %d"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:781 src/Orders/OrderWidget.php:33 src/Orders/OrderWidget.php:188
+msgid "السعر"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:641
+msgid "السعر الافتراضي (كل الولايات بلا سعر خاص)"
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:117
+msgid "السعر الافتراضي لهذه الطريقة"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:336
+msgid "السعر محدد في ووكومرس"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:174
+msgid "الشراء من المورد:"
+msgstr ""
+
+#: src/Admin/OffersPage.php:495
+msgid "الشرائح"
+msgstr ""
+
+#: src/Admin/OffersPage.php:494
+msgid "الشرائح (خصم حسب الكمية)"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:703
+msgid "الشركة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:567
+msgid "الشروط (اختيارية)"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:407
+msgid "الشريط الثابت"
+msgstr ""
+
+#: src/Reports/Range.php:32
+msgid "الشهر الماضي"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:292
+msgid "الصورة (فارغ = صورة المنتج)"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:306
+msgid "الضغط على الصورة ينقل إلى نموذج الطلب"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:781 src/Admin/ReportsPage.php:478
+msgid "الطريقة"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:184 src/Admin/InventoryPage.php:685
+msgid "الطلب"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Admin/InventoryPage.php:515
+msgid "الطلب #%s"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:388
+msgid "الطلب والعروض"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:30 src/Admin/ReportsPage.php:360 src/Admin/ReportsPage.php:387 src/Admin/ReportsPage.php:402 src/Admin/ReportsPage.php:407
+msgid "الطلبات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:482
+msgid "الطلبات المرفوضة عند التسليم تظهر هنا كطلبات ملغاة عندما تُلغى في WooCommerce (لا توجد حالة خاصة بالرفض بعد، القرار Q16)."
+msgstr ""
+
+#: src/Admin/FormsPage.php:310
+msgid "الظهور"
+msgstr ""
+
+#: src/Admin/FormsPage.php:301 src/Admin/OffersPage.php:299 src/Admin/ReportsPage.php:441
+msgid "العرض"
+msgstr ""
+
+#: src/Admin/OffersPage.php:696
+msgid "العرض الذي اختاره العميل"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:45
+msgid "العرض الذي اخترته لم يعد متاحاً. راجع المبلغ ثم اضغط مرة أخرى."
+msgstr ""
+
+#: src/Offers/OfferText.php:101
+msgid "العرض المختار غير صالح لهذا الطلب"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:411
+msgid "العرض المختار مسبقاً"
+msgstr ""
+
+#: src/Admin/OffersPage.php:134 src/Admin/OffersPage.php:150
+msgid "العرض غير موجود."
+msgstr ""
+
+#: src/Admin/DashboardPage.php:202 src/Admin/OffersPage.php:44 src/Admin/OffersPage.php:45 src/Admin/OffersPage.php:218 src/Admin/SettingsPage.php:32
+msgid "العروض"
+msgstr ""
+
+#: src/Admin/OffersPage.php:764
+msgid "العروض المطبّقة"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:121
+msgid "العروض المطبّقة:"
+msgstr ""
+
+#: src/Landing/TemplateRegistry.php:66
+msgid "العروض والتوفير في المقدمة مباشرة تحت الواجهة."
+msgstr ""
+
+#: src/Admin/StatusChecks.php:124
+msgid "العملة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:318
+msgid "العملية"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:295
+msgid "العناصر"
+msgstr ""
+
+#: src/Forms/DefaultForm.php:90 src/Admin/SuppliersPage.php:335 src/Admin/FormsPage.php:275 src/Admin/ProductLandingBox.php:294 src/Admin/ProductLandingBox.php:300
+msgid "العنوان"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:290
+msgid "العنوان (اتركه فارغاً لاسم المنتج)"
+msgstr ""
+
+#: src/Delivery/ShippingMethod.php:34
+msgid "العنوان في لوحة التحكم"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:704
+msgid "العنوان والساعات"
+msgstr ""
+
+#: templates/landing.php:43
+msgid "العودة إلى أعلى الصفحة"
+msgstr ""
+
+#: src/Orders/Confirmation.php:145
+msgid "العودة إلى المتجر"
+msgstr ""
+
+#: src/Admin/OffersPage.php:303 src/Admin/ReportsPage.php:308
+msgid "الفترة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:263
+msgid "الفترة القصوى سنة واحدة؛ قُصِّرت الفترة."
+msgstr ""
+
+#. translators: %d: maximum number of orders.
+#: src/Admin/ReportsPage.php:281
+msgid "الفترة تحتوي على أكثر من %d طلب؛ اختر فترة أقصر للحصول على أرقام كاملة."
+msgstr ""
+
+#. translators: 1: start date, 2: end date, 3: number of days.
+#: src/Admin/ReportsPage.php:271
+msgid "الفترة: من %1$s إلى %2$s (%3$d يوم) — حسب توقيت المتجر"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:722
+msgid "الفرق"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:361 src/Admin/ProductLandingBox.php:364 src/Admin/StatusChecks.php:139
+msgid "القالب"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:92
+msgid "القالب غير معروف."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:402
+msgid "القالب وقت الطلب"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:364
+msgid "القطع المباعة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:506
+msgid "القطع في المخزون الآن"
+msgstr ""
+
+#: src/Admin/FormsPage.php:316 src/Admin/ProductLandingBox.php:301
+msgid "القيمة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:543
+msgid "القيمة (نسبة % أو مبلغ)"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:35
+msgid "القيمة أصغر من المسموح."
+msgstr ""
+
+#: src/Forms/FormRenderer.php:36
+msgid "القيمة أكبر من المسموح."
+msgstr ""
+
+#: src/Forms/FormRenderer.php:31
+msgid "القيمة غير صالحة."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:537
+msgid "الكل"
+msgstr ""
+
+#: src/Forms/FieldTypes.php:161 src/Admin/SuppliersPage.php:504 src/Admin/SuppliersPage.php:523 src/Admin/SuppliersPage.php:571 src/Admin/FormsPage.php:279
+msgid "الكمية"
+msgstr ""
+
+#: src/Offers/OfferText.php:88
+msgid "الكمية أقل من الحد الأدنى"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:586
+msgid "الكمية المستلمة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:538
+msgid "الكمية المطلوبة"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:46
+msgid "الكمية المطلوبة غير متوفرة حالياً."
+msgstr ""
+
+#: src/Offers/OfferText.php:103
+msgid "الكمية غير صالحة"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:685
+msgid "الكمية للشراء"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:81
+msgid "الكمية يجب أن تكون عدداً صحيحاً موجباً."
+msgstr ""
+
+#: src/Admin/StatusChecks.php:157
+msgid "اللغة الحالية ليست RTL. اضبط لغة الموقع على العربية من الإعدادات ← عام."
+msgstr ""
+
+#: src/Admin/StatusChecks.php:152
+msgid "اللغة والاتجاه"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:184
+msgid "المبلغ"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:538
+msgid "المبلغ (السطور ذات السعر)"
+msgstr ""
+
+#: src/Orders/Confirmation.php:140
+msgid "المبلغ عند الاستلام"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:82 src/Admin/ReportsPage.php:587
+msgid "المبيعات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:387
+msgid "المبيعات (بعد الخصم)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:173
+msgid "المتوسط المرجّح لكل المشتريات المستلمة"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:34
+msgid "المجموع"
+msgstr ""
+
+#: src/Offers/OfferText.php:89
+msgid "المجموع أقل من الحد الأدنى"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:777
+msgid "المجموع ليس مبلغاً صالحاً."
+msgstr ""
+
+#: src/Admin/OffersPage.php:219
+msgid "المحاكي"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:85 src/Admin/DashboardPage.php:201 src/Admin/InventoryPage.php:53 src/Admin/InventoryPage.php:54 src/Admin/InventoryPage.php:398
+msgid "المخزون"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:722
+msgid "المخزون الحالي"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:91
+msgid "المخزون نفد أثناء الطلب"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:34
+msgid "المخزون والتكلفة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:85
+msgid "المخزون والمشتريات"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:571 src/Admin/InventoryPage.php:551
+msgid "المرجع"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:502
+msgid "المرجع (رقم الفاتورة…)"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:254
+msgid "المزايا"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:551
+msgid "المستخدم"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:571
+msgid "المستلم"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:538
+msgid "المستلمة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:488
+msgid "المسودة والمؤرشف لا يُطبَّقان أبداً."
+msgstr ""
+
+#: src/Landing/SectionTypes.php:253
+msgid "المشاكل التي يحلها المنتج"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:255
+msgid "المشتريات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:515
+msgid "المشتريات في الفترة"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:118
+msgid "المصدر:"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:447
+msgid "المعاينة تعرض آخر مسودة محفوظة: احفظ أولاً. زر «تحديث» المنتج يحفظ المسودة أيضاً ولا ينشرها."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:701
+msgid "المكتب"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:131
+msgid "المكتب:"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:330
+msgid "الملف أكبر من 2 ميغابايت."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:329
+msgid "الملف فارغ."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:332
+msgid "الملف ليس بترميز UTF-8. احفظه كـ «CSV UTF-8»."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:331
+msgid "الملف يتجاوز 20000 سطر."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:504 src/Admin/SuppliersPage.php:514 src/Admin/SuppliersPage.php:571 src/Admin/ReportsPage.php:387 src/Admin/ReportsPage.php:587
+msgid "المنتج"
+msgstr ""
+
+#: src/Admin/OffersPage.php:723
+msgid "المنتج غير موجود أو غير قابل للشراء أو بلا سعر."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:340
+msgid "المنتج متوفر للطلب"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:384
+msgid "المنتجات الأكثر مبيعاً"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:286 src/Admin/SuppliersPage.php:362
+msgid "المنتجات المرتبطة"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:652 src/Admin/DeliveryPage.php:702
+msgid "المنطقة"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:255 src/Landing/SectionRenderer.php:268
+msgid "المواصفات"
+msgstr ""
+
+#: src/Forms/FieldTypes.php:160
+msgid "الموافقة على الشروط"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:286 src/Admin/SuppliersPage.php:496 src/Admin/SuppliersPage.php:571 src/Admin/ReportsPage.php:538 src/Admin/InventoryPage.php:400
+msgid "المورد"
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:117
+msgid "المورد الافتراضي"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:134 src/Admin/SuppliersPage.php:320
+msgid "المورد غير موجود."
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:90
+msgid "المورد والتكلفة"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:48 src/Admin/SuppliersPage.php:254 src/Admin/DashboardPage.php:205 src/Inventory/SupplierRepository.php:34
+msgid "الموردون"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:47
+msgid "الموردون والمشتريات"
+msgstr ""
+
+#: src/Admin/OffersPage.php:730
+msgid "النتيجة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:587
+msgid "النسبة"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:296 src/Admin/ProductLandingBox.php:297
+msgid "النص"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:34
+msgid "النص أطول من المسموح."
+msgstr ""
+
+#: src/Forms/FormRenderer.php:33
+msgid "النص أقصر من المطلوب."
+msgstr ""
+
+#: src/Admin/FormsPage.php:309
+msgid "النص التوضيحي"
+msgstr ""
+
+#: src/Admin/OffersPage.php:552
+msgid "النطاق"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:558
+msgid "النظام / زائر"
+msgstr ""
+
+#: src/Forms/FormRepository.php:31 src/Admin/FormsPage.php:40 src/Admin/FormsPage.php:41 src/Admin/DashboardPage.php:204 src/Admin/SettingsPage.php:31
+msgid "النماذج"
+msgstr ""
+
+#: src/Admin/FormsPage.php:375
+msgid "النماذج تُستخدم في صفحات الطلب. النموذج الافتراضي يُستخدم عند عدم اختيار غيره. الحقول الأساسية (الاسم، الهاتف، الولاية، طريقة التوصيل) موجودة في كل نموذج."
+msgstr ""
+
+#: src/Admin/FormsPage.php:379
+msgid "النموذج"
+msgstr ""
+
+#: src/Forms/DefaultForm.php:35 src/Admin/ProductLandingBox.php:394
+msgid "النموذج الافتراضي"
+msgstr ""
+
+#: src/Admin/FormsPage.php:192
+msgid "النموذج غير موجود."
+msgstr ""
+
+#: src/Admin/OffersPage.php:300 src/Orders/OrderWidget.php:102
+msgid "النوع"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:286 src/Admin/SuppliersPage.php:333
+msgid "الهاتف"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:88 src/Admin/ReportsPage.php:587
+msgid "الهامش"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:582
+msgid "الهامش حسب المنتج"
+msgstr ""
+
+#: src/Admin/OffersPage.php:522
+msgid "الهدية"
+msgstr ""
+
+#: src/Offers/OfferText.php:94
+msgid "الهدية غير متوفرة في المخزون"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:249
+msgid "الواجهة (العنوان والصورة)"
+msgstr ""
+
+#: src/Landing/ViewModel.php:87
+msgid "الوزن"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:433 src/Landing/SectionRenderer.php:373
+msgid "الوصف"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:261
+msgid "الوصف (من ووكومرس)"
+msgstr ""
+
+#: src/Admin/FormsPage.php:115
+msgid "الوظيفة المختارة لا تناسب هذا النوع"
+msgstr ""
+
+#: src/Admin/FormsPage.php:305
+msgid "الوظيفة في الطلب"
+msgstr ""
+
+#: src/Admin/OffersPage.php:584
+msgid "الولايات"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:63
+msgid "الولايات والبلديات"
+msgstr ""
+
+#: src/Forms/DefaultForm.php:53 src/Forms/FieldTypes.php:162 src/Admin/DeliveryPage.php:552 src/Admin/DeliveryPage.php:747 src/Admin/FormsPage.php:99
+msgid "الولاية"
+msgstr ""
+
+#: src/Offers/OfferText.php:91
+msgid "الولاية غير مشمولة"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:342
+msgid "الولاية غير موجودة (استورد الولايات أولاً)"
+msgstr ""
+
+#: src/Reports/Range.php:28 src/Admin/DashboardPage.php:143 src/Admin/Chart.php:93
+msgid "اليوم"
+msgstr ""
+
+#: src/Offers/OfferText.php:93
+msgid "اليوم غير مشمول"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:47
+msgid "انتهت صلاحية الصفحة. حدّثنا البيانات، اضغط مرة أخرى للتأكيد."
+msgstr ""
+
+#: src/Offers/OfferText.php:85
+msgid "انتهى"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:141
+msgid "بانتظار التأكيد (معلّق)"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:74 src/Admin/InventoryPage.php:297 src/Inventory/ProcurementState.php:45
+msgid "بانتظار الشراء"
+msgstr ""
+
+#: src/Admin/OffersPage.php:617
+msgid "بتوقيت المتجر. اتركهما فارغين لعرض بلا تاريخ."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:389
+msgid "بحث"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:389 src/Admin/InventoryPage.php:389
+msgid "بحث عن منتج"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:123
+msgid "بدون عرض"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:676
+msgid "بدون مورد افتراضي"
+msgstr ""
+
+#: src/Landing/SectionRenderer.php:289
+msgid "بعد"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:295
+msgid "بعدها تُجدَّد الصفحة تلقائياً عند الضغط على زر الطلب."
+msgstr ""
+
+#: src/Admin/OffersPage.php:591
+msgid "بلا اختيار = كل الولايات. اضغط Ctrl للاختيار المتعدد."
+msgstr ""
+
+#: src/Admin/StatusChecks.php:113
+msgid "بوابة الدفع عند الاستلام مفعّلة."
+msgstr ""
+
+#: src/Offers/OfferText.php:102
+msgid "بيانات الطلب غير صالحة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:197
+msgid "بيانات النموذج كبيرة جداً."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:523
+msgid "تأكيد الاستيراد"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:94 src/Forms/DefaultForm.php:36
+msgid "تأكيد الطلب"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:501
+msgid "تاريخ الشراء"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:79
+msgid "تاريخ الشراء غير صالح."
+msgstr ""
+
+#: src/Offers/OfferText.php:121
+msgid "تاريخ النهاية يجب أن يكون بعد البداية"
+msgstr ""
+
+#: src/Offers/OfferText.php:120
+msgid "تاريخ غير صالح"
+msgstr ""
+
+#: src/Offers/OfferText.php:99
+msgid "تجاوز الحد الأقصى للهدايا"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:448
+msgid "تحتاج الطلبات إلى منطقة شحن «الجزائر» في ووكومرس تستخدم طريقة Déco Store."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:685
+msgid "تحديد"
+msgstr ""
+
+#. translators: %s: product name.
+#: src/Admin/InventoryPage.php:691
+msgid "تحديد %s"
+msgstr ""
+
+#: src/Offers/OfferText.php:67
+msgid "تحديد سعر الوحدة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:291 src/Admin/ProductLandingBox.php:271
+msgid "تحريك للأسفل"
+msgstr ""
+
+#: src/Admin/FormsPage.php:290 src/Admin/ProductLandingBox.php:270
+msgid "تحريك للأعلى"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:85
+msgid "تخزين الطلبات (HPOS)"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:733
+msgid "تسجيل الرصيد الحالي كنقطة بداية"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:532
+msgid "تسجيل الشراء"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:113
+msgid "تسجيل رسائل التشخيص (ووكومرس ← الحالة ← السجلات، المصدر deco-store)"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:238 src/Admin/InventoryPage.php:546
+msgid "تصدير CSV"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:544
+msgid "تصفية"
+msgstr ""
+
+#: src/Admin/OffersPage.php:557
+msgid "تصنيفات محددة"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:274
+msgid "تظهر للعميل بعد الطلب (مثلاً متى ستتصل به). اتركها فارغة لنص محايد: «تم تسجيل طلبك بنجاح. الدفع يكون نقداً عند الاستلام.»"
+msgstr ""
+
+#: src/Admin/OffersPage.php:327
+msgid "تعارض محتمل"
+msgstr ""
+
+#: src/Admin/FormsPage.php:292 src/Admin/FormsPage.php:391 src/Admin/ProductLandingBox.php:272 src/Admin/OffersPage.php:340
+msgid "تعديل"
+msgstr ""
+
+#: src/Inventory/Ledger.php:52
+msgid "تعديل من شاشة المنتج"
+msgstr ""
+
+#: src/Inventory/Ledger.php:51
+msgid "تعديل يدوي"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:50
+msgid "تعذّر الاتصال. تحقق من الإنترنت ثم اضغط مرة أخرى (لن يُسجَّل الطلب مرتين)."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:128
+msgid "تعذّر الحفظ."
+msgstr ""
+
+#: src/Admin/FormsPage.php:167 src/Admin/OffersPage.php:125
+msgid "تعذّر النسخ."
+msgstr ""
+
+#: src/Forms/FormRenderer.php:43
+msgid "تعذّر تحميل القائمة. أعد المحاولة."
+msgstr ""
+
+#: src/Admin/OffersPage.php:130
+msgid "تعذّر تغيير الحالة (العرض غير صالح؟ افتحه وصحّحه)."
+msgstr ""
+
+#: src/Orders/OrderWidget.php:52
+msgid "تعذّر قبول الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى."
+msgstr ""
+
+#: src/Admin/StatusChecks.php:109
+msgid "تعذّر قراءة بوابات الدفع."
+msgstr ""
+
+#: src/Admin/StatusChecks.php:87
+msgid "تعذّر قراءة حالة HPOS من ووكومرس."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:99
+msgid "تعذّرت قراءة بيانات الأقسام."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:125
+msgid "تعطيل الإضافة لا يحذف شيئاً. الطلبات تبقى دائماً في ووكومرس."
+msgstr ""
+
+#: src/Admin/FormsPage.php:463
+msgid "تعمل الشروط والقوائم المرتبطة كما ستعمل في الصفحة. لا يُرسَل أي طلب من المعاينة."
+msgstr ""
+
+#: src/Admin/FormsPage.php:394
+msgid "تعيين كافتراضي"
+msgstr ""
+
+#: src/Offers/OfferText.php:98
+msgid "تغلّب عليه عرض أعلى أولوية أو أفضل"
+msgstr ""
+
+#: src/Offers/OfferText.php:97
+msgid "تغلّب عليه عرض حصري"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:373
+msgid "تغيير القالب يعيد ترتيب الأقسام عند الحفظ ولا يحذف أي محتوى."
+msgstr ""
+
+#: src/Orders/OrderWidget.php:44
+msgid "تغيّر المبلغ الإجمالي. راجع المبلغ الجديد ثم اضغط مرة أخرى للتأكيد."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:570 src/Admin/DeliveryPage.php:717 src/Admin/OffersPage.php:344
+msgid "تفعيل"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:718
+msgid "تقرير فقط: لا يُصحَّح شيء تلقائياً. الفرق يعني أن المخزون تغيّر خارج WooCommerce (تعديل مباشر في قاعدة البيانات أو أداة أخرى)."
+msgstr ""
+
+#. translators: %d: number of reviews.
+#: src/Landing/SectionRenderer.php:166
+msgid "تقييم من %d عميل"
+msgid_plural "تقييم من %d عملاء"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Landing/SectionTypes.php:250
+msgid "تقييمات العملاء (من ووكومرس)"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:567
+msgid "تكلفة البضاعة المباعة"
+msgstr ""
+
+#. translators: %d: number of lines.
+#: src/Admin/InventoryPage.php:119
+msgid "تم إلغاء %d من سطور الشراء."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:155
+msgid "تم إلغاء سطر الشراء."
+msgstr ""
+
+#: src/Admin/FormsPage.php:161
+msgid "تم إنشاء النموذج."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:138
+msgid "تم إنشاء منطقة الشحن «الجزائر» في ووكومرس مع طريقة التوصيل."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:150
+msgid "تم إيقاف التوصيل لهذه الولاية."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:124
+msgid "تم استرجاع النسخة السابقة من صفحة الهبوط."
+msgstr ""
+
+#: src/Orders/Confirmation.php:73 src/Orders/Confirmation.php:104
+msgid "تم استلام طلبك"
+msgstr ""
+
+#: src/Inventory/ProcurementState.php:47
+msgid "تم الاستلام"
+msgstr ""
+
+#. translators: 1: created rows, 2: updated rows, 3: skipped rows.
+#: src/Admin/DeliveryPage.php:310
+msgid "تم الاستيراد: %1$d جديد، %2$d محدَّث، %3$d متجاوَز."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:286
+msgid "تم الحذف"
+msgstr ""
+
+#: src/Inventory/ProcurementState.php:46
+msgid "تم الطلب من المورد"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:284
+msgid "تم النقل"
+msgstr ""
+
+#. translators: %d: number of prices.
+#: src/Admin/DeliveryPage.php:242
+msgid "تم تجاهل %d سعر لأن خانة «غير مخدومة» محددة بجانبه. أزل التحديد لتفعيل السعر."
+msgid_plural "تم تجاهل %d أسعار لأن خانة «غير مخدومة» محددة بجانبها. أزل التحديد لتفعيل الأسعار."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/DeliveryPage.php:163
+msgid "تم تحديث المكتب."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:149
+msgid "تم تسجيل الاستلام."
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/Admin/InventoryPage.php:124
+msgid "تم تسجيل الرصيد الحالي كنقطة بداية لـ %d عنصر."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:231
+msgid "تم تسجيل الشراء والاستلام."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:231
+msgid "تم تسجيل الشراء. سجّل الاستلام عند وصول السلع."
+msgstr ""
+
+#: src/Orders/Confirmation.php:93
+msgid "تم تسجيل طلبك بنجاح. الدفع يكون نقداً عند الاستلام."
+msgstr ""
+
+#: src/Admin/FormsPage.php:170
+msgid "تم تعيين النموذج الافتراضي."
+msgstr ""
+
+#: src/Admin/OffersPage.php:130
+msgid "تم تغيير حالة العرض."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:134
+msgid "تم تغيير حالة المورد."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:150
+msgid "تم تفعيل الولاية."
+msgstr ""
+
+#: src/Admin/FormsPage.php:325
+msgid "تم حذف الحقل"
+msgstr ""
+
+#: src/Admin/OffersPage.php:134
+msgid "تم حذف العرض."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:160
+msgid "تم حذف المكتب."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:139
+msgid "تم حذف المورد."
+msgstr ""
+
+#: src/Admin/FormsPage.php:173
+msgid "تم حذف النموذج."
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/Admin/InventoryPage.php:183
+msgid "تم حفظ %d عنصر."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:198
+msgid "تم حفظ إعدادات التوصيل."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:248
+msgid "تم حفظ الأسعار."
+msgstr ""
+
+#: src/Admin/OffersPage.php:179
+msgid "تم حفظ العرض."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:128
+msgid "تم حفظ المورد."
+msgstr ""
+
+#: src/Admin/FormsPage.php:229
+msgid "تم حفظ النموذج."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:175
+msgid "تم حفظ مسودة صفحة الهبوط. لم تُنشر بعد: اضغط «نشر» لتظهر للعملاء."
+msgstr ""
+
+#: src/Admin/OffersPage.php:125
+msgid "تم نسخ العرض كمسودة."
+msgstr ""
+
+#: src/Admin/FormsPage.php:167
+msgid "تم نسخ النموذج."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:173
+msgid "تم نشر صفحة الهبوط."
+msgstr ""
+
+#: src/Admin/FormsPage.php:323
+msgid "تم نقل الحقل"
+msgstr ""
+
+#: src/Admin/FormsPage.php:324
+msgid "تمت إضافة الحقل"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:285
+msgid "تمت الإضافة"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:32
+msgid "تنبيه"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:278
+msgid "تنبيه الطلب المكرر (ساعات)"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:115 src/Admin/OrderAdmin.php:245
+msgid "تنبيه:"
+msgstr ""
+
+#: src/Orders/Checkout.php:616
+msgid "تنبيه: نفد المخزون أثناء إنشاء هذا الطلب (طلبان في نفس اللحظة). تحقق من التوفر قبل الشحن."
+msgstr ""
+
+#: src/Admin/OffersPage.php:189
+msgid "تنبيه: يوجد عرض مفعّل آخر بنفس الأولوية على نفس المنتجات. سيُختار الأكبر خصماً ثم الأقدم، ويُفضَّل تحديد أولوية مختلفة. جرّب «المحاكي»."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:261
+msgid "تواريخ الفترة المخصصة غير صالحة؛ تُعرض آخر 30 يوماً."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:329
+msgid "توجد تعديلات غير منشورة"
+msgstr ""
+
+#: src/Offers/OfferText.php:69
+msgid "توصيل مجاني"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:434
+msgid "توصيل مجاني ابتداءً من"
+msgstr ""
+
+#: src/Admin/OffersPage.php:760
+msgid "توفير"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:412
+msgid "تُحتسب في الأرقام: قيد المعالجة، معلّق، مكتمل. الملغاة والفاشلة والمسترجعة تدخل في نسبة الإلغاء فقط."
+msgstr ""
+
+#: src/Admin/OffersPage.php:531
+msgid "تُضاف بسعر صفر. إن لم تتوفر في المخزون لا يُطبَّق العرض."
+msgstr ""
+
+#: src/Orders/OrderWidget.php:43
+msgid "جارٍ إرسال الطلب…"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:41
+msgid "جارٍ التحميل…"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:181
+msgid "جداول التوصيل غير موجودة. أعد تفعيل الإضافة."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:655
+msgid "جدول غير معروف."
+msgstr ""
+
+#: src/Admin/OffersPage.php:669
+msgid "جرّب أي طلب لترى أي عروض انطبقت ولماذا رُفض غيرها. المحاكي يستعمل نفس المحرك الذي سيحسب الطلبات الحقيقية، ولا يحفظ شيئاً."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:253 src/Admin/SettingsPage.php:256
+msgid "حالة الطلب الجديد"
+msgstr ""
+
+#. translators: %s: order status label.
+#: src/Admin/DashboardPage.php:77
+msgid "حالة الطلب الجديد: %s"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:91
+msgid "حالة النظام"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:55
+msgid "حالة النظام وقائمة الإعداد. لا تغيّر هذه الصفحة أي بيانات."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:233
+msgid "حد أدنى لسعر السطر (٪ من السعر الأصلي)"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:398 src/Admin/InventoryPage.php:635
+msgid "حد التنبيه"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:196
+msgid "حد التوصيل المجاني غير صالح: اكتب مبلغاً أكبر من صفر أو اتركه فارغاً. تم حفظ باقي الإعدادات."
+msgstr ""
+
+#: src/Orders/OrderWidget.php:51
+msgid "حدث خطأ أثناء تسجيل الطلب. أعد المحاولة. رقم المرجع:"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:718 src/Admin/SuppliersPage.php:356 src/Admin/FormsPage.php:294 src/Admin/FormsPage.php:395 src/Admin/ProductLandingBox.php:274
+msgid "حذف"
+msgstr ""
+
+#: src/Admin/FormsPage.php:315
+msgid "حذف الشرط"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:356
+msgid "حذف هذا المورد نهائياً؟"
+msgstr ""
+
+#: src/Offers/OfferText.php:25
+msgid "حزمة منتجات"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:177 src/Admin/SettingsPage.php:180
+msgid "حساب سعر الشراء الحالي"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:354
+msgid "حسب إعداد المتجر"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:466
+msgid "حسب الولاية"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:407
+msgid "حسب حالة الطلب"
+msgstr ""
+
+#: src/Admin/FormsPage.php:312
+msgid "حسب شرط"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:478
+msgid "حسب طريقة التوصيل"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:400
+msgid "حسب قالب صفحة الهبوط"
+msgstr ""
+
+#: src/Admin/OffersPage.php:319
+msgid "حصري"
+msgstr ""
+
+#: src/Admin/OffersPage.php:632
+msgid "حصري: إذا انطبق يُلغي كل العروض الأخرى."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:679
+msgid "حفظ الأسعار"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:441
+msgid "حفظ الإعدادات"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:93 src/Admin/InventoryPage.php:419
+msgid "حفظ التغييرات"
+msgstr ""
+
+#: src/Admin/OffersPage.php:636
+msgid "حفظ العرض"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:347
+msgid "حفظ المورد"
+msgstr ""
+
+#: src/Admin/FormsPage.php:459
+msgid "حفظ النموذج"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:440
+msgid "حفظ كمسودة"
+msgstr ""
+
+#. translators: %s: field name.
+#: src/Admin/FormsPage.php:104
+msgid "حقل «%s» إلزامي في كل نموذج طلب ولا يمكن حذفه."
+msgstr ""
+
+#: src/Admin/FormsPage.php:295
+msgid "حقل أساسي: لا يُحذف ويبقى إلزامياً"
+msgstr ""
+
+#: src/Admin/FormsPage.php:448
+msgid "حقول النموذج"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:288
+msgid "حماية من الإرسال الآلي. عدة أشخاص قد يشتركون في نفس الشبكة (مقهى، شبكة الهاتف)، فلا تجعل الرقم صغيراً جداً."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:236
+msgid "حماية من خطأ في إعداد العروض: لا ينزل سعر أي سطر تحت هذه النسبة مهما كانت الخصومات. اكتب 0 لإيقاف الحماية."
+msgstr ""
+
+#: src/Forms/FieldTypes.php:159
+msgid "خانة اختيار"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:621
+msgid "خانة فارغة = لا سعر على هذا المستوى (يُستخدم السعر الافتراضي إن وُجد). «غير مخدومة» = لا توصيل حتى لو وُجد سعر افتراضي. 0 = توصيل مجاني."
+msgstr ""
+
+#: src/Orders/OrderFactory.php:109
+msgid "خصم"
+msgstr ""
+
+#: src/Offers/OfferText.php:24
+msgid "خصم حسب الكمية"
+msgstr ""
+
+#: src/Admin/OffersPage.php:746 src/Offers/OfferText.php:54
+msgid "خصم على الطلب"
+msgstr ""
+
+#: src/Offers/OfferText.php:68
+msgid "خصم مبلغ ثابت من الطلب"
+msgstr ""
+
+#: src/Offers/OfferText.php:66
+msgid "خصم مبلغ ثابت من سعر الوحدة"
+msgstr ""
+
+#: src/Offers/OfferText.php:71
+msgid "خصم مبلغ من سعر التوصيل"
+msgstr ""
+
+#: src/Offers/OfferText.php:70
+msgid "خصم نسبة من سعر التوصيل"
+msgstr ""
+
+#: src/Offers/OfferText.php:65
+msgid "خصم نسبة من سعر المنتج"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:445
+msgid "خصومات الطلب الواحد تُنسب كاملة لكل عرض طُبِّق عليه، لذا قد يتجاوز مجموع العمود إجمالي الخصومات."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:572
+msgid "خصومات على مستوى الطلب"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:441
+msgid "خصومات هذه الطلبات"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:258
+msgid "خطوات الطلب"
+msgstr ""
+
+#: src/Admin/OffersPage.php:629
+msgid "خيارات"
+msgstr ""
+
+#: src/Admin/FormsPage.php:311
+msgid "دائماً"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:97
+msgid "رابط الفيديو غير مقبول: يوتيوب أو فيميو فقط (https)."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:307
+msgid "رابط يوتيوب أو فيميو"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:444
+msgid "ربط ووكومرس"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:379
+msgid "رتّب الأقسام بالأسهم، وأخفِ ما لا تحتاجه. الأقسام الفارغة لا تظهر للعملاء. لا نضيف أي نص تسويقي من عندنا: اكتب محتواك أو اتركه فارغاً."
+msgstr ""
+
+#: src/Admin/FormsPage.php:447
+msgid "رتّب الحقول بأزرار الأسهم. الحقول الأساسية لا تُحذف. تحقق الخادم من كل نموذج عند الحفظ ولن يُحفظ نموذج غير صالح."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:271
+msgid "رسالة صفحة التأكيد"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:472 src/Admin/ReportsPage.php:478
+msgid "رسوم التوصيل"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:460
+msgid "رسوم التوصيل المحصّلة"
+msgstr ""
+
+#: src/Forms/FieldTypes.php:156
+msgid "رقم"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Orders/Confirmation.php:108
+msgid "رقم الطلب: %s"
+msgstr ""
+
+#: src/Admin/OffersPage.php:674 src/Admin/InventoryPage.php:536
+msgid "رقم المنتج"
+msgstr ""
+
+#: src/Admin/OffersPage.php:676
+msgid "رقم النسخة (إن وجد)"
+msgstr ""
+
+#: src/Admin/OffersPage.php:526
+msgid "رقم النسخة (اختياري)"
+msgstr ""
+
+#: src/Forms/DefaultForm.php:49 src/Admin/FormsPage.php:98
+msgid "رقم الهاتف"
+msgstr ""
+
+#: src/Admin/OffersPage.php:524
+msgid "رقم منتج الهدية"
+msgstr ""
+
+#: src/Forms/FieldTypes.php:155
+msgid "رقم هاتف"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:344
+msgid "رمز البلدية مسجّل في ولاية أخرى"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:338
+msgid "رمز البلدية واسمها يجب أن يُكتبا معاً"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:335
+msgid "رمز بلدية غير صالح"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:334
+msgid "رمز ولاية غير صالح"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:554
+msgid "رمز ووكومرس"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:578
+msgid "رمز ووكومرس يُستخدم فقط في السلة القياسية لووكومرس (DZ-01 إلى DZ-58). صفحات الهبوط تستخدم هذه القائمة مباشرة."
+msgstr ""
+
+#: src/Admin/DashboardPage.php:207
+msgid "روابط سريعة"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:168
+msgid "روابط مقروءة مفعّلة."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:109
+msgid "سجل التشخيص"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:72
+msgid "سجل الحركة"
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:143
+msgid "سجل تغييرات التكلفة"
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:130
+msgid "سري: لا يظهر للزبائن ولا في الواجهة البرمجية. يُحفظ مع كل طلب كما كان وقت الطلب."
+msgstr ""
+
+#: src/Offers/OfferText.php:124
+msgid "سطر شريحة غير صالح. الصيغة: الكمية|percent أو fixed أو price|القيمة"
+msgstr ""
+
+#. translators: %s: currency symbol.
+#: src/Admin/OffersPage.php:500
+msgid "سطر لكل شريحة: الكمية|النوع|القيمة. النوع: percent (نسبة مئوية)، fixed (مبلغ يُخصم من سعر الوحدة بالعملة %s)، price (سعر وحدة جديد). مثال: 2|percent|10 ثم 3|percent|15 ثم 5|price|900. تُطبَّق أعلى شريحة تبلغها الكمية."
+msgstr ""
+
+#: src/Admin/OffersPage.php:509
+msgid "سطر لكل منتج: رقم المنتج|الكمية|رقم النسخة (اختياري). الحزمة تُطبَّق فقط إذا وُجدت كل منتجاتها في الطلب."
+msgstr ""
+
+#: src/Offers/OfferText.php:127
+msgid "سطر منتج في الحزمة غير صالح. الصيغة: رقم المنتج|الكمية|رقم النسخة"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:299
+msgid "سطور إضافية"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:538
+msgid "سطور الشراء"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:673
+msgid "سطور الطلبات التي تُشترى من المورد. حالة الطلب في WooCommerce لا تتغير من هنا."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:508
+msgid "سطور بانتظار الشراء"
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:136
+msgid "سعر البيع الحالي أقل من سعر الشراء."
+msgstr ""
+
+#: src/Offers/OfferText.php:130
+msgid "سعر الحزمة أو نسبتها غير صالحة"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:525
+msgid "سعر الشراء"
+msgstr ""
+
+#. translators: %s: currency symbol.
+#: src/Admin/ProductInventoryBox.php:126
+msgid "سعر الشراء (%s)"
+msgstr ""
+
+#. translators: %s: currency symbol.
+#: src/Admin/ProductInventoryBox.php:245
+msgid "سعر الشراء (%s) — فارغ = سعر المنتج"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:82
+msgid "سعر الشراء غير صالح (رقم موجب بعدد خانات العملة)."
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:192
+msgid "سعر الشراء غير صالح؛ لم يُحفظ."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:504
+msgid "سعر الشراء للوحدة"
+msgstr ""
+
+#: src/Offers/OfferText.php:51
+msgid "سعر المنتج"
+msgstr ""
+
+#: src/Offers/OfferText.php:104
+msgid "سعر المنتج غير صالح"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:571 src/Admin/OffersPage.php:736
+msgid "سعر الوحدة"
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:116
+msgid "سعر الولاية"
+msgstr ""
+
+#: src/Admin/OffersPage.php:513
+msgid "سعر ثابت للحزمة"
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:115
+msgid "سعر خاص بالبلدية"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:340
+msgid "سعر غير صالح"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:446 src/Admin/DashboardPage.php:31
+msgid "سليم"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:259
+msgid "شارات الثقة (الدفع عند الاستلام، التوصيل)"
+msgstr ""
+
+#. translators: %d: purchase line id.
+#: src/Admin/InventoryPage.php:520 src/Admin/InventoryPage.php:694
+msgid "شراء #%d"
+msgstr ""
+
+#: src/Admin/FormsPage.php:121
+msgid "شرط الظهور غير صالح"
+msgstr ""
+
+#: src/Admin/FormsPage.php:122
+msgid "شرط الظهور يحتاج قيمة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:124
+msgid "شرط الظهور يشير إلى حقل غير موجود"
+msgstr ""
+
+#: src/Offers/OfferText.php:123
+msgid "شرط غير صالح (أرقام موجبة فقط)"
+msgstr ""
+
+#: src/Admin/FormsPage.php:127
+msgid "شروط الظهور تدور في حلقة (حقل يعتمد على حقل يعتمد عليه)"
+msgstr ""
+
+#: src/Offers/OfferText.php:125
+msgid "شريحتان بنفس الكمية"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:257
+msgid "شريط «اطلب الآن»"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:408
+msgid "شريط «اطلب الآن» أسفل الشاشة (يختفي عندما يكون النموذج ظاهراً)"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:564 src/Admin/ReportsPage.php:574
+msgid "صافي الهامش"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:33
+msgid "صفحات الهبوط"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:241
+msgid "صفحة المنتج"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:118
+msgid "صفحة المنتج (الدفع عند الاستلام)"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:162
+msgid "صفحة المنتج العادية أو غير مسجَّل"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:322
+msgid "صفحة المنتج العادية من ووكومرس (صفحة الهبوط غير مفعّلة)."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:65 src/Admin/ProductLandingBox.php:351 src/Admin/SettingsPage.php:204
+msgid "صفحة الهبوط"
+msgstr ""
+
+#: src/Landing/Router.php:125
+msgid "صفحة الهبوط لهذا المنتج غير صالحة، لذلك تظهر صفحة المنتج العادية. افتح المنتج في لوحة التحكم لتصحيحها. (هذه الرسالة تظهر لفريق المتجر فقط.)"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:326
+msgid "صفحة الهبوط منشورة."
+msgstr ""
+
+#: src/Landing/TemplateRegistry.php:64
+msgid "صفحة طويلة (الدفع عند الاستلام)"
+msgstr ""
+
+#: src/Landing/TemplateRegistry.php:65
+msgid "صفحة منتج واضحة، عمودان على الحاسوب."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:324
+msgid "صفحة هبوط تلقائية من بيانات ووكومرس (لم تُنشر أي تعديلات بعد)."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:292
+msgid "صلاحية صفحة الطلب (ساعات)"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:303
+msgid "صورة «بعد»"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:302
+msgid "صورة «قبل»"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:337
+msgid "صورة المنتج الرئيسية"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:263
+msgid "صورة كاملة العرض"
+msgstr ""
+
+#: src/Landing/TemplateRegistry.php:67
+msgid "صورة كبيرة ومساحات واسعة، العروض أقل بروزاً."
+msgstr ""
+
+#: src/Admin/FormsPage.php:285
+msgid "ضمن القائمة (مفصولة بفاصلة)"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:421
+msgid "طرق التوصيل"
+msgstr ""
+
+#: src/Forms/DefaultForm.php:68 src/Forms/FieldTypes.php:164 src/Admin/FormsPage.php:100 src/Admin/FormsPage.php:277 src/Admin/OffersPage.php:595
+msgid "طريقة التوصيل"
+msgstr ""
+
+#: src/Offers/OfferText.php:92
+msgid "طريقة التوصيل غير مشمولة"
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:126
+msgid "طريقة التوصيل هذه معطّلة."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:339
+msgid "طريقة توصيل مفعّلة"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:339
+msgid "طريقة غير معروفة (home أو office)"
+msgstr ""
+
+#: src/Inventory/Ledger.php:48
+msgid "طلب"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:90
+msgid "طلب مكرر محتمل (نفس الهاتف والمنتج)"
+msgstr ""
+
+#: src/Orders/OrderFactory.php:201
+msgid "طلب من صفحة المنتج (الدفع عند الاستلام)."
+msgstr ""
+
+#: src/Admin/DashboardPage.php:139
+msgid "طلبات اليوم"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:462
+msgid "طلبات ملغاة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:738
+msgid "طُبّق الحد الأدنى للسعر"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:275
+msgid "ظاهر"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:29
+msgid "عام"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:148
+msgid "عامة (افتراضي)"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:93
+msgid "عدد الأقسام أكبر من المسموح (30)."
+msgstr ""
+
+#: src/Admin/FormsPage.php:111
+msgid "عدد الحقول أكبر من المسموح (40)."
+msgstr ""
+
+#. translators: %d: number of decimals.
+#: src/Admin/OffersPage.php:579
+msgid "عدد الخانات العشرية في المتجر: %d."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:378
+msgid "عدد الطلبات في اليوم"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:98
+msgid "عدد العناصر في القسم أكبر من المسموح (12)."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:768 src/Admin/ReportsPage.php:316
+msgid "عرض"
+msgstr ""
+
+#: src/Admin/Chart.php:93
+msgid "عرض البيانات كجدول"
+msgstr ""
+
+#: src/Landing/TemplateRegistry.php:66
+msgid "عرض ترويجي"
+msgstr ""
+
+#: src/Admin/OffersPage.php:289
+msgid "عرض جديد"
+msgstr ""
+
+#: src/Offers/OfferText.php:96
+msgid "عرض للاختيار لم يخترْه العميل"
+msgstr ""
+
+#: src/Admin/OffersPage.php:776
+msgid "عروض لم تُطبَّق ولماذا"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:433
+msgid "عروض مستعملة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:549
+msgid "على أي منتجات؟"
+msgstr ""
+
+#. translators: %s: currency code.
+#: src/Admin/StatusChecks.php:130
+msgid "عملة المتجر الحالية %s. المتجر جزائري، تحقق من أنها مقصودة."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:493
+msgid "عملية شراء جديدة"
+msgstr ""
+
+#: src/Landing/TemplateRegistry.php:64
+msgid "عمود واحد بعرض الهاتف، نموذج الطلب في الأعلى ثم أقسام الإقناع. الأنسب للإعلانات."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:229
+msgid "عند تحقق شروط أكثر من هدية يُطبَّق الأعلى أولوية حتى هذا الحد. اكتب 0 لإيقاف الهدايا."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:119
+msgid "عند حذف الإضافة"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:283
+msgid "عنصر"
+msgstr ""
+
+#: src/Admin/FormsPage.php:296
+msgid "عنوان الحقل"
+msgstr ""
+
+#: src/Admin/FormsPage.php:116
+msgid "عنوان الحقل مطلوب"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:429
+msgid "عنوان الصفحة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:323
+msgid "غير صالح"
+msgstr ""
+
+#: src/Admin/FormsPage.php:287
+msgid "غير فارغ"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:783
+msgid "غير متاح"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:38
+msgid "غير متاح لهذه المنطقة بهذه الطريقة"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:467
+msgid "غير متتبَّع"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:298 src/Inventory/Availability.php:49
+msgid "غير متوفر"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:176
+msgid "غير محدد"
+msgstr ""
+
+#: src/Admin/OffersPage.php:751
+msgid "غير محدد (اختر الولاية والطريقة، أو لا يوجد سعر)"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:474
+msgid "غير محددة (طلب من خارج صفحات المنتج)"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:671
+msgid "غير مخدومة"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:93
+msgid "غير مفعّل (التخزين التقليدي)"
+msgstr ""
+
+#: src/Admin/FormsPage.php:286
+msgid "فارغ"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:276
+msgid "فارغ — لن يظهر حتى تضيف محتوى"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:513
+msgid "فتح شاشة المخزون"
+msgstr ""
+
+#: src/Reports/Range.php:33
+msgid "فترة مخصصة"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:115
+msgid "فعّل «الدفع عند الاستلام» من ووكومرس ← الإعدادات ← الدفع. الطلبات تستخدمه."
+msgstr ""
+
+#: src/Admin/StatusChecks.php:143
+msgid "فعّل قالب Déco Store Child (قالب فرعي من Hello Elementor)."
+msgstr ""
+
+#: src/Landing/SectionTypes.php:264
+msgid "فيديو"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:180
+msgid "قائمة الشراء"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:539
+msgid "قائمة الولايات والبلديات يضيفها صاحب المتجر من مصدر رسمي يعتمده. لا تأتي الإضافة بأي قائمة جاهزة."
+msgstr ""
+
+#: src/Forms/FieldTypes.php:157
+msgid "قائمة منسدلة"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:142 src/Admin/SettingsPage.php:145
+msgid "قاعدة رقم الهاتف"
+msgstr ""
+
+#: src/Offers/OfferText.php:27
+msgid "قاعدة مخصصة"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:141
+msgid "قالب Déco Store Child مفعّل."
+msgstr ""
+
+#: src/Landing/SectionRenderer.php:287
+msgid "قبل"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:256
+msgid "قبل / بعد"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:94
+msgid "قسم غير معروف."
+msgstr ""
+
+#: src/Admin/DashboardPage.php:77
+msgid "قيد المعالجة"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:259
+msgid "قيد المعالجة (افتراضي)"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:336
+msgid "قيمة active غير صالحة (1 أو 0)"
+msgstr ""
+
+#: src/Offers/OfferText.php:133
+msgid "قيمة الإجراء غير صالحة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:516
+msgid "قيمة الحزمة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:120
+msgid "قيمتان متطابقتان في الخيارات"
+msgstr ""
+
+#: src/Admin/FormsPage.php:302
+msgid "كامل"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:676
+msgid "كل السطور"
+msgstr ""
+
+#: src/Admin/FormsPage.php:322
+msgid "كل الشروط يجب أن تتحقق معاً"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:190
+msgid "كل الطلبات"
+msgstr ""
+
+#: src/Admin/OffersPage.php:461
+msgid "كل العروض"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:485
+msgid "كل المشتريات"
+msgstr ""
+
+#: src/Admin/OffersPage.php:555
+msgid "كل المنتجات"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:326 src/Admin/ReportsPage.php:541
+msgid "كل الموردين"
+msgstr ""
+
+#: src/Admin/FormsPage.php:430
+msgid "كل النماذج"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:96
+msgid "كل صورة تحتاج وصفاً نصياً (يقرؤه قارئ الشاشة ويظهر إن لم تُحمَّل الصورة)."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:188
+msgid "كمية غير صالحة (أرقام صحيحة فقط): "
+msgstr ""
+
+#: src/Orders/Checkout.php:443
+msgid "لا"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:189
+msgid "لا توجد أسعار توصيل بعد (Déco Store ← التوصيل ← الأسعار)."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:334
+msgid "لا توجد بيانات للمقارنة"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:71
+msgid "لا توجد تنبيهات"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:548
+msgid "لا توجد حركات بعد. تُسجَّل كل حركة مخزون منذ تفعيل هذه المرحلة."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:664
+msgid "لا توجد طلبات بانتظار الشراء من المورد."
+msgstr ""
+
+#: src/Admin/DashboardPage.php:181
+msgid "لا توجد طلبات بعد."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:369 src/Admin/ReportsPage.php:468
+msgid "لا توجد طلبات في هذه الفترة."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:420
+msgid "لا توجد عروض «يختارها العميل» تشمل هذا المنتج. أنشئها من Déco Store ← العروض."
+msgstr ""
+
+#: src/Admin/OffersPage.php:291
+msgid "لا توجد عروض بعد. العروض اختيارية: بدونها يُباع كل منتج بسعره في ووكومرس."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:720
+msgid "لا توجد فروق."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:395 src/Admin/ReportsPage.php:584
+msgid "لا توجد مبيعات."
+msgstr ""
+
+#: src/Admin/DashboardPage.php:63
+msgid "لا توجد مشاكل"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:565
+msgid "لا توجد مشتريات بعد."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:518
+msgid "لا توجد مشتريات في هذه الفترة."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:305
+msgid "لا توجد معاينة جاهزة للاستيراد. ارفع الملف مرة أخرى."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:694
+msgid "لا توجد مكاتب بعد."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:391
+msgid "لا توجد منتجات."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:124
+msgid "لا توجد نسخة سابقة."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:542
+msgid "لا توجد ولايات بعد. استورد القائمة من ملف CSV."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:115
+msgid "لا تُسجَّل أبداً بيانات العملاء (الأسماء والهواتف والعناوين) ولا التكاليف."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:414
+msgid "لا شيء"
+msgstr ""
+
+#: src/Admin/OffersPage.php:766
+msgid "لا شيء. يُباع المنتج بسعره العادي."
+msgstr ""
+
+#: src/Offers/OfferText.php:95
+msgid "لا يخفّض السعر"
+msgstr ""
+
+#: src/Admin/FormsPage.php:284
+msgid "لا يساوي"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:278
+msgid "لا يمكن إخفاؤه: الصفحة يجب أن تبقى قابلة للطلب"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:155
+msgid "لا يمكن إلغاء سطر استُلم منه شيء."
+msgstr ""
+
+#: src/Admin/FormsPage.php:107
+msgid "لا يمكن استخدام نفس الوظيفة في أكثر من حقل"
+msgstr ""
+
+#: src/Admin/FormsPage.php:173
+msgid "لا يمكن حذف النموذج الافتراضي. عيّن نموذجاً آخر افتراضياً أولاً."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:139
+msgid "لا يمكن حذف مورد له مشتريات أو منتجات مرتبطة: أرشِفه بدلاً من ذلك."
+msgstr ""
+
+#: src/Admin/FormsPage.php:126
+msgid "لا يمكن ربط الظهور بنص توضيحي"
+msgstr ""
+
+#: src/Admin/FormsPage.php:125
+msgid "لا يمكن ربط ظهور الحقل بنفسه"
+msgstr ""
+
+#: src/Offers/OfferText.php:86
+msgid "لا ينطبق على المنتج"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:564
+msgid "لا يوجد"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:283
+msgid "لا يوجد أي مورد بعد. أضف مورديك (لا تُنشأ أي بيانات تلقائياً)."
+msgstr ""
+
+#: src/Offers/OfferText.php:100
+msgid "لا يوجد سعر توصيل (لم تُختر الولاية أو الطريقة)"
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:130
+msgid "لا يوجد سعر لهذه المنطقة ولا سعر افتراضي."
+msgstr ""
+
+#: src/Forms/FormRenderer.php:42
+msgid "لا يوجد مكتب استلام لهذه المنطقة."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:790
+msgid "لا يوجد مكتب مسجّل لهذه المنطقة."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:631
+msgid "لا يوجد منتج تحت حد التنبيه."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:435
+msgid "لا يُستخدمان إذا كانت إضافة Yoast أو Rank Math مفعّلة (هي التي تتحكم)."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:484
+msgid "لا يُكتب أي شيء قبل تأكيدك بعد المعاينة."
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:127
+msgid "لم تُحدَّد الولاية."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:165
+msgid "لم تُحفظ صفحة الهبوط. صحّح ما يلي:"
+msgstr ""
+
+#. translators: %s: invalid values.
+#: src/Admin/DeliveryPage.php:246
+msgid "لم تُحفظ هذه القيم لأنها ليست مبالغ صالحة: %s"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:185
+msgid "لم تُستورد الولايات بعد (Déco Store ← التوصيل ← الولايات والبلديات)."
+msgstr ""
+
+#: src/Offers/OfferText.php:84
+msgid "لم يبدأ بعد"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:119
+msgid "لم يُحدَّد أي سطر قابل للإلغاء."
+msgstr ""
+
+#: src/Admin/OffersPage.php:170
+msgid "لم يُحفظ العرض. صحّح ما يلي:"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:185
+msgid "لم يُحفظ المخزون لأنه تغيّر في الأثناء (طلب جديد؟)، راجع القيمة الحالية: "
+msgstr ""
+
+#: src/Admin/FormsPage.php:224
+msgid "لم يُحفظ النموذج. صحّح ما يلي:"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:438
+msgid "لم يُطبَّق أي عرض في هذه الفترة."
+msgstr ""
+
+#: src/Admin/Menu.php:51 src/Admin/Menu.php:52
+msgid "لوحة التحكم"
+msgstr ""
+
+#: src/Admin/OrderAdmin.php:104
+msgid "ليس طلباً من صفحة منتج."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:99 src/Admin/InventoryPage.php:330 src/Admin/InventoryPage.php:589
+msgid "ليست لديك صلاحية إدارة المخزون."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:108 src/Admin/SuppliersPage.php:242
+msgid "ليست لديك صلاحية إدارة الموردين."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:124
+msgid "ليست لديك صلاحية تعديل إعدادات التوصيل."
+msgstr ""
+
+#: src/Admin/OffersPage.php:112
+msgid "ليست لديك صلاحية تعديل العروض."
+msgstr ""
+
+#: src/Admin/FormsPage.php:143
+msgid "ليست لديك صلاحية تعديل النماذج."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:248 src/Admin/ReportsPage.php:602
+msgid "ليست لديك صلاحية عرض التقارير."
+msgstr ""
+
+#: src/Admin/ReportsPage.php:71 src/Admin/ReportsPage.php:253 src/Admin/ReportsPage.php:608
+msgid "ليست لديك صلاحية عرض التكاليف والهوامش."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:356 src/Admin/FormsPage.php:349 src/Admin/DashboardPage.php:27 src/Admin/OffersPage.php:204 src/Admin/SettingsPage.php:45
+msgid "ليست لديك صلاحية عرض هذه الصفحة."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:288 src/Offers/OfferText.php:40
+msgid "مؤرشف"
+msgstr ""
+
+#: src/Admin/OffersPage.php:301
+msgid "ماذا يفعل"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:573
+msgid "مبالغ مسترجعة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:362
+msgid "مبيعات المنتجات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:566
+msgid "مبيعات معروفة التكلفة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:363
+msgid "متوسط قيمة الطلب"
+msgstr ""
+
+#: src/Inventory/Availability.php:47
+msgid "متوفر في المخزون"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:470
+msgid "مثال على الشكل (بيانات وهمية):"
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:223 src/Admin/InventoryPage.php:454
+msgid "مثل المنتج"
+msgstr ""
+
+#: src/Orders/Confirmation.php:124
+msgid "مجاناً"
+msgstr ""
+
+#: src/Orders/Confirmation.php:137 src/Orders/OrderWidget.php:39
+msgid "مجاني"
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:121
+msgid "مجاني لأن المجموع بلغ حد التوصيل المجاني"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:765 src/Admin/OffersPage.php:744
+msgid "مجموع المنتجات"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:48
+msgid "محاولات كثيرة. انتظر بضع دقائق ثم أعد المحاولة."
+msgstr ""
+
+#. translators: 1: engine version, 2: form id, 3: form version.
+#: src/Admin/OrderAdmin.php:146
+msgid "محرك الأسعار v%1$d · النموذج #%2$d v%3$d"
+msgstr ""
+
+#: src/Admin/OffersPage.php:288
+msgid "محرك الأسعار على الخادم هو المرجع الوحيد للأسعار. لكل منتج عرض واحد على الأكثر يغيّر سعره، وتُضاف الهدايا وتخفيضات التوصيل فوقه. الحصري يلغي كل ما عداه."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:426
+msgid "محركات البحث"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:569
+msgid "مخدومة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:507 src/Admin/InventoryPage.php:73 src/Admin/InventoryPage.php:296
+msgid "مخزون منخفض"
+msgstr ""
+
+#. translators: %d: number of order lines.
+#: src/Admin/SuppliersPage.php:521
+msgid "مرتبط بـ %d سطر طلب"
+msgstr ""
+
+#: src/Inventory/PurchaseService.php:47
+msgid "مستلم"
+msgstr ""
+
+#: src/Inventory/PurchaseService.php:46
+msgid "مستلم جزئياً"
+msgstr ""
+
+#: src/Offers/OfferText.php:38
+msgid "مسودة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:319
+msgid "مشروط"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:33
+msgid "مشكلة"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:480
+msgid "مصدر القائمة (مثلاً: المرجع الرسمي الذي اعتمدته)"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:717
+msgid "مطابقة السجل مع مخزون WooCommerce"
+msgstr ""
+
+#: src/Inventory/PurchaseService.php:45
+msgid "مطلوب"
+msgstr ""
+
+#: src/Admin/FormsPage.php:462
+msgid "معاينة (آخر نسخة محفوظة)"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:483 src/Admin/DeliveryPage.php:501
+msgid "معاينة الاستيراد"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:502
+msgid "معاينة الاستيراد — لم يُحفظ شيء بعد"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:66
+msgid "معاينة السعر"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:441
+msgid "معاينة المسودة"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:44
+msgid "معاينة: البيانات صحيحة ولم يُرسَل أي طلب."
+msgstr ""
+
+#: src/Landing/SectionTypes.php:262
+msgid "معرض الصور (من ووكومرس)"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:356
+msgid "معطّلة (صفحة ووكومرس العادية)"
+msgstr ""
+
+#: src/Landing/SectionTypes.php:265
+msgid "معلومات التوصيل"
+msgstr ""
+
+#: src/Admin/DashboardPage.php:77 src/Admin/SettingsPage.php:264
+msgid "معلّق"
+msgstr ""
+
+#: src/Admin/FormsPage.php:297
+msgid "مفتاح الحقل (إنجليزي)"
+msgstr ""
+
+#: src/Admin/FormsPage.php:113
+msgid "مفتاح الحقل غير صالح (حروف إنجليزية صغيرة وأرقام و _ ويبدأ بحرف)"
+msgstr ""
+
+#: src/Admin/FormsPage.php:112
+msgid "مفتاح الحقل مكرر"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:716 src/Admin/StatusChecks.php:93 src/Offers/OfferText.php:39
+msgid "مفعّل"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:427
+msgid "مفعّلة"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:355
+msgid "مفعّلة لهذا المنتج"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:315
+msgid "مقارنة بالفترة السابقة"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:788
+msgid "مكاتب الاستلام لهذه المنطقة"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:65
+msgid "مكاتب التوصيل"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:691
+msgid "مكاتب التوصيل التي يمكن للعميل الاستلام منها. تُضاف من ملف CSV (اسم المكتب، العنوان، الشركة، الساعات)."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:399
+msgid "مكان النموذج = مكان قسم «نموذج الطلب» في القائمة أعلاه. الأسعار تُحسب دائماً في الخادم."
+msgstr ""
+
+#: src/Forms/DefaultForm.php:72 src/Forms/FieldTypes.php:165 src/Admin/FormsPage.php:278 src/Orders/OrderFactory.php:135
+msgid "مكتب الاستلام"
+msgstr ""
+
+#. translators: %s: line number.
+#: src/Admin/DeliveryPage.php:326
+msgid "مكرر (نفس السطر %s)"
+msgstr ""
+
+#: src/Forms/DefaultForm.php:110
+msgid "ملاحظات (اختياري)"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:336
+msgid "ملاحظات داخلية"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:503
+msgid "ملاحظة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:276
+msgid "ملاحظة الطلب"
+msgstr ""
+
+#: src/Orders/Confirmation.php:113
+msgid "ملخص الطلب"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:472
+msgid "ملغاة"
+msgstr ""
+
+#: src/Inventory/ProcurementState.php:48 src/Inventory/PurchaseService.php:48
+msgid "ملغى"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:475
+msgid "ملف CSV (UTF-8، الفاصل , أو ;)"
+msgstr ""
+
+#: src/Admin/OffersPage.php:611 src/Admin/ReportsPage.php:313 src/Admin/InventoryPage.php:542
+msgid "من"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:150
+msgid "من 8 إلى 15 رقماً، وعلامة + اختيارية في البداية. تُقبل المسافات والشرطات والأرقام العربية."
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:146
+msgid "من المشتريات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:441
+msgid "من كل الطلبات"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:570
+msgid "من هامش السطور إلى صافي الهامش"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:277
+msgid "من ووكومرس"
+msgstr ""
+
+#: src/Offers/OfferText.php:131
+msgid "منتج الهدية غير صالح"
+msgstr ""
+
+#: src/Landing/TemplateRegistry.php:65
+msgid "منتج عادي"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:80
+msgid "منتج غير صالح في أحد السطور."
+msgstr ""
+
+#: src/Landing/TemplateRegistry.php:67
+msgid "منتج فاخر"
+msgstr ""
+
+#. translators: %d: product id.
+#: src/Admin/SuppliersPage.php:578 src/Admin/InventoryPage.php:502
+msgid "منتج محذوف #%d"
+msgstr ""
+
+#: src/Offers/OfferText.php:128
+msgid "منتج مكرر في الحزمة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:263
+msgid "منتجات"
+msgstr ""
+
+#: src/Admin/OffersPage.php:507
+msgid "منتجات الحزمة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:509
+msgid "منتجات غير متوفرة"
+msgstr ""
+
+#: src/Admin/OffersPage.php:556
+msgid "منتجات محددة"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:138
+msgid "منطقة الشحن موجودة مسبقاً."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:446
+msgid "منطقة شحن ووكومرس تستخدم طريقة التوصيل هذه."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:327
+msgid "مورد جديد"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:716
+msgid "موقوف"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:569
+msgid "موقوفة"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:365 src/Admin/ReportsPage.php:472
+msgid "نسبة الإلغاء"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:565
+msgid "نسبة الهامش (سطور معروفة التكلفة)"
+msgstr ""
+
+#: src/Admin/OffersPage.php:514
+msgid "نسبة خصم على مجموع الحزمة"
+msgstr ""
+
+#: src/Admin/FormsPage.php:392 src/Admin/OffersPage.php:346
+msgid "نسخ"
+msgstr ""
+
+#: templates/landing.php:27
+msgid "نسخة تجريبية — غير منشورة. لا يمكن إرسال طلب من هذه المعاينة."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:442
+msgid "نشر صفحة الهبوط"
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:288
+msgid "نشط"
+msgstr ""
+
+#: src/Admin/FormsPage.php:299
+msgid "نص إرشادي داخل الحقل"
+msgstr ""
+
+#: src/Admin/FormsPage.php:117
+msgid "نص الحقل التوضيحي مطلوب"
+msgstr ""
+
+#: src/Forms/FieldTypes.php:166
+msgid "نص توضيحي"
+msgstr ""
+
+#: src/Admin/FormsPage.php:441
+msgid "نص زر الإرسال"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:403
+msgid "نص زر الطلب"
+msgstr ""
+
+#: src/Forms/FieldTypes.php:154
+msgid "نص طويل"
+msgstr ""
+
+#: src/Forms/FieldTypes.php:153
+msgid "نص قصير"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:291
+msgid "نص قصير تحت العنوان"
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:71 src/Admin/ProductInventoryBox.php:232 src/Admin/InventoryPage.php:473
+msgid "نص مدة التوصيل"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:402
+msgid "نص مدة التوصيل (اختياري)"
+msgstr ""
+
+#: src/Admin/FormsPage.php:300
+msgid "نص مساعد تحت الحقل"
+msgstr ""
+
+#: src/Admin/FormsPage.php:303
+msgid "نصف"
+msgstr ""
+
+#: src/Orders/Checkout.php:443
+msgid "نعم"
+msgstr ""
+
+#: src/Admin/InventoryPage.php:240
+msgid "نقطة بداية"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:338 src/Admin/ProductLandingBox.php:391 src/Landing/SectionTypes.php:251
+msgid "نموذج الطلب"
+msgstr ""
+
+#: src/Admin/FormsPage.php:403
+msgid "نموذج جديد"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:333
+msgid "نوع استيراد غير معروف."
+msgstr ""
+
+#: src/Admin/FormsPage.php:114
+msgid "نوع الحقل غير معروف"
+msgstr ""
+
+#: src/Admin/OffersPage.php:471
+msgid "نوع العرض"
+msgstr ""
+
+#: src/Offers/OfferText.php:118
+msgid "نوع العرض غير معروف"
+msgstr ""
+
+#: src/Admin/FormsPage.php:272
+msgid "هاتف العميل"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:153
+msgid "هاتف جزائري محمول"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:571
+msgid "هامش السطور (المبيعات − التكلفة)"
+msgstr ""
+
+#: src/Admin/OffersPage.php:742 src/Orders/OrderFactory.php:103 src/Orders/Confirmation.php:121 src/Orders/OrderWidget.php:40 src/Offers/OfferText.php:52
+msgid "هدية"
+msgstr ""
+
+#: src/Offers/OfferText.php:26
+msgid "هدية مجانية"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:30
+msgid "هذا الحقل مطلوب."
+msgstr ""
+
+#: src/Admin/SuppliersPage.php:84
+msgid "هذا السطر مستلم أو ملغى."
+msgstr ""
+
+#: src/Reports/Range.php:31
+msgid "هذا الشهر"
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:95
+msgid "هذا القسم لا يتكرر في الصفحة."
+msgstr ""
+
+#: src/Orders/OrderWidget.php:49
+msgid "هذا المنتج غير متاح للطلب حالياً."
+msgstr ""
+
+#: src/Delivery/DeliveryService.php:128
+msgid "هذه المنطقة غير مفعّلة."
+msgstr ""
+
+#: src/Admin/ProductLandingBox.php:282
+msgid "وصف الصورة (إلزامي)"
+msgstr ""
+
+#. translators: %s: amount saved.
+#: src/Orders/OrderWidget.php:133 src/Landing/SectionRenderer.php:217
+msgid "وفّر %s"
+msgstr ""
+
+#: src/Admin/ReportsPage.php:461
+msgid "ولايات لها طلبات"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:625
+msgid "ولايات مفعّلة بلا سعر:"
+msgstr ""
+
+#: src/Admin/FormsPage.php:409
+msgid "يبدأ بنسخة من الحقول الأساسية."
+msgstr ""
+
+#: src/Admin/InventoryPage.php:465
+msgid "يتبع المنتج"
+msgstr ""
+
+#. translators: %s: minimum PHP version.
+#: src/Core/Requirements.php:74
+msgid "يتطلب Déco Store Core إصدار PHP %s أو أحدث."
+msgstr ""
+
+#: src/Core/Requirements.php:79
+msgid "يتطلب Déco Store Core تفعيل إضافة ووكومرس."
+msgstr ""
+
+#. translators: %s: minimum WordPress version.
+#: src/Core/Requirements.php:77
+msgid "يتطلب Déco Store Core ووردبريس %s أو أحدث."
+msgstr ""
+
+#. translators: %s: minimum WooCommerce version.
+#: src/Core/Requirements.php:82
+msgid "يتطلب Déco Store Core ووكومرس %s أو أحدث."
+msgstr ""
+
+#: src/Orders/OrderWidget.php:160
+msgid "يتطلب الطلب تفعيل JavaScript في المتصفح."
+msgstr ""
+
+#: src/Offers/OfferText.php:90
+msgid "يحتاج اختيار الولاية"
+msgstr ""
+
+#: src/Admin/OffersPage.php:315
+msgid "يختاره العميل"
+msgstr ""
+
+#: src/Admin/OffersPage.php:631
+msgid "يختاره العميل (بطاقة عرض). لا يُطبَّق إلا إذا اختاره."
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:146
+msgid "يدوي"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:171
+msgid "يدوي: السعر الذي تكتبه في شاشة المنتج (افتراضي)"
+msgstr ""
+
+#: src/Forms/FormRenderer.php:38
+msgid "يرجى تصحيح الحقول التالية:"
+msgstr ""
+
+#: src/Admin/FormsPage.php:283
+msgid "يساوي"
+msgstr ""
+
+#: src/Admin/FormsPage.php:298
+msgid "يستخدمه النظام داخلياً. غيّره بحذر: شروط الظهور تشير إليه."
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:74
+msgid "يظهر للزبون فوق نموذج الطلب عندما يُطلب المنتج من المورد. اتركه فارغاً لعدم إظهار أي نص."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:155
+msgid "يقبل الأرقام التي تبدأ بـ 05 أو 06 أو 07 (10 أرقام). تُحوَّل البادئات +213 و00213 و213 إلى الصيغة المحلية 0… تلقائياً. لا يقبل الهاتف الثابت. تحقق من أنها تناسب عملاءك قبل التفعيل."
+msgstr ""
+
+#: src/Admin/ProductInventoryBox.php:139
+msgid "يمكن تحديد سعر شراء خاص لكل متغير في تبويب المتغيرات؛ وإلا يُستعمل هذا السعر."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:210
+msgid "يمكن لكل منتج أن يخالف هذا الاختيار من صفحة تعديله (صندوق Déco Store — صفحة الهبوط). المنتج بدون إعداد يستخدم القالب «صفحة طويلة» ببيانات ووكومرس فقط، ولا يُضاف أي نص تسويقي من عندنا."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:266
+msgid "ينتظر تأكيدك بالهاتف قبل التجهيز."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:188
+msgid "يُحفظ سعر الشراء مع كل سطر طلب وقت الطلب، فلا تتغير الهوامش السابقة. الهامش = مبلغ السطر بعد الخصم − سعر الشراء × الكمية، بدون تكلفة التوصيل."
+msgstr ""
+
+#: src/Admin/FormsPage.php:280
+msgid "يُحفظ مع الطلب كمعلومة إضافية"
+msgstr ""
+
+#: src/Inventory/Availability.php:48
+msgid "يُطلب من المورد بعد الطلب"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:261
+msgid "يُقبل الطلب فوراً ويظهر جاهزاً للتجهيز."
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:749
+msgid "— اختر —"
+msgstr ""
+
+#: src/Admin/OffersPage.php:684 src/Admin/OffersPage.php:691
+msgid "— بدون —"
+msgstr ""
+
+#: src/Admin/DeliveryPage.php:758
+msgid "— كل الولاية —"
+msgstr ""
+
+#: src/Admin/OffersPage.php:698
+msgid "— لا شيء —"
+msgstr ""
+
+#. translators: %d: hidden count.
+#: src/Admin/DeliveryPage.php:518
+msgid "… و%d سطراً آخر."
+msgstr ""
+
