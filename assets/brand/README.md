@@ -5,3 +5,7 @@
 - `deco-store-logo-full.png`: full-resolution transparent logo (print, social media).
 
 White backgrounds were made transparent; colours and shapes are unchanged. For use on light backgrounds; a light version is needed on the dark teal.
+
+## Gold version (dark backgrounds)
+Requested by the owner (2026-11-29): the whole logo in gold for dark backgrounds. The teal parts are recoloured with the logo's own gold range, keeping their shading; the gold parts are unchanged.
+- `deco-store-logo-gold.png` (header size), `deco-store-logo-full-gold.png` (full resolution), `deco-store-icon-512-gold.png` (icon).
