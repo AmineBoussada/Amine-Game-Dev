@@ -24,12 +24,14 @@ if ( is_array( $ds_core_settings ) && ! empty( $ds_core_settings['delete_data_on
 		wp_delete_post( (int) $ds_core_form_id, true );
 	}
 	delete_option( 'ds_default_form_id' );
+	delete_option( 'ds_reports_version' );
 	foreach ( array( '_ds_lp_enabled', '_ds_lp_config', '_ds_lp_config_draft', '_ds_lp_config_prev', '_ds_lp_version', '_ds_availability', '_ds_lead_time_text', '_ds_supplier_id', '_ds_purchase_cost', '_ds_cost_log' ) as $ds_core_meta_key ) {
 		delete_post_meta_by_key( $ds_core_meta_key );
 	}
 	wp_clear_scheduled_hook( 'ds_core_daily' );
 	global $wpdb;
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'ds_idem_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Removing our own rows on uninstall.
+	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_ds_rep_' ) . '%', $wpdb->esc_like( '_transient_timeout_ds_rep_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Removing our own cached report rows on uninstall.
 	\DecoStore\Core\Capabilities::revoke_all();
 	\DecoStore\Core\Schema::uninstall();
 	delete_option( 'ds_core_settings' );

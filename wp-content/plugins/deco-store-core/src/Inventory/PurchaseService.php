@@ -300,4 +300,39 @@ class PurchaseService {
 		}
 		return $out;
 	}
+
+	/**
+	 * Purchases of a period by supplier (cancelled lines left out).
+	 *
+	 * @param string $from Y-m-d.
+	 * @param string $to   Y-m-d.
+	 * @return array<int,array{lines:int,qty:int,received:int,amount:int,unknown:int}> amount = qty × unit cost of lines with a cost; unknown = lines without one.
+	 */
+	public static function summary_by_supplier( $from, $to ) {
+		global $wpdb;
+		$table = self::table();
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE purchased_at BETWEEN %s AND %s AND status <> 'cancelled'", $from, $to ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- Own table.
+		$out   = array();
+		foreach ( array_map( array( __CLASS__, 'shape' ), (array) $rows ) as $lot ) {
+			$sid = $lot['supplier_id'];
+			if ( ! isset( $out[ $sid ] ) ) {
+				$out[ $sid ] = array(
+					'lines'    => 0,
+					'qty'      => 0,
+					'received' => 0,
+					'amount'   => 0,
+					'unknown'  => 0,
+				);
+			}
+			++$out[ $sid ]['lines'];
+			$out[ $sid ]['qty']      += $lot['qty'];
+			$out[ $sid ]['received'] += $lot['received_qty'];
+			if ( null === $lot['unit_cost_minor'] ) {
+				++$out[ $sid ]['unknown'];
+			} else {
+				$out[ $sid ]['amount'] += $lot['qty'] * $lot['unit_cost_minor'];
+			}
+		}
+		return $out;
+	}
 }

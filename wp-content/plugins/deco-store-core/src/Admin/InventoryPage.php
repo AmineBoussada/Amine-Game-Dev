@@ -617,8 +617,7 @@ class InventoryPage {
 	 * @return string
 	 */
 	public static function csv_safe( $value ) {
-		$value = (string) $value;
-		return preg_match( '/^[=+\-@\t\r]/', $value ) && ! preg_match( '/^-?\d+$/', $value ) ? "'" . $value : $value;
+		return Csv::safe( $value );
 	}
 
 	/**

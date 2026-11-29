@@ -19,6 +19,8 @@ function check( $ok, $label ) {
 }
 $offer = DecoStore\Offers\OfferRepository::create( DecoStore\Offers\OfferSchema::normalize( array( 'label' => 'x', 'type' => 'custom_rule', 'action' => array( 'type' => 'free_delivery' ) ) )['definition'] );
 add_option( 'ds_idem_uninstall_test', 'processing:1', '', 'no' );
+update_option( 'ds_reports_version', 7, false );
+set_transient( 'ds_rep_uninstall_test', array( 'rows' => array() ), 600 );
 $lp_product = new WC_Product_Simple();
 $lp_product->set_name( 'منتج إلغاء تثبيت تجريبي' );
 $lp_pid = $lp_product->save();
@@ -48,6 +50,7 @@ check( ! get_post( $offer ), 'offers deleted' );
 check( 0 === count( get_posts( array( 'post_type' => 'ds_form', 'post_status' => 'any', 'numberposts' => 1 ) ) ), 'forms deleted' );
 check( false === get_option( 'ds_idem_uninstall_test', false ), 'idempotency rows deleted' );
 check( ! wp_next_scheduled( 'ds_core_daily' ), 'daily schedule removed' );
+check( false === get_option( 'ds_reports_version', false ) && false === get_transient( 'ds_rep_uninstall_test' ), 'report cache removed' );
 check( false === get_option( 'ds_core_settings', false ), 'settings deleted' );
 check( (bool) wc_get_order( $order->get_id() ), 'WooCommerce orders are never deleted' );
 clean_post_cache( $lp_pid );

@@ -88,6 +88,24 @@ class Repository {
 	}
 
 	/**
+	 * Landing template a customer sees for this product now ('' = normal product page).
+	 * Stored on each order (`_ds_template`) for the reports.
+	 *
+	 * @param \WC_Product $product Product (a variation uses its product).
+	 * @return string
+	 */
+	public static function template_for( $product ) {
+		if ( $product->get_parent_id() && $product->is_type( 'variation' ) ) {
+			$product = wc_get_product( $product->get_parent_id() );
+		}
+		if ( ! $product || ! self::enabled( $product ) ) {
+			return '';
+		}
+		$stored = self::published( $product );
+		return $stored['valid'] ? (string) $stored['config']['template'] : '';
+	}
+
+	/**
 	 * Draft (falls back to the published config).
 	 *
 	 * @param \WC_Product $product Product.

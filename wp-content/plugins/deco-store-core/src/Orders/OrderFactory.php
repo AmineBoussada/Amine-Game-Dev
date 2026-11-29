@@ -169,6 +169,7 @@ class OrderFactory {
 
 			// Snapshots (underscore meta: hidden from customers and from WooCommerce REST meta_data).
 			$order->update_meta_data( '_ds_source', self::SOURCE );
+			$order->update_meta_data( '_ds_template', \DecoStore\Landing\Repository::template_for( $in['product'] ) );
 			$order->update_meta_data( '_ds_form_id', (int) $in['form']['id'] );
 			$order->update_meta_data( '_ds_form_version', isset( $in['form']['version'] ) ? (int) $in['form']['version'] : 0 );
 			$order->update_meta_data( '_ds_form_answers', wp_json_encode( $in['answers'] ) );
