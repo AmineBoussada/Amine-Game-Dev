@@ -79,6 +79,12 @@ class DashboardPage {
 				</span>
 			</div>
 
+			<?php
+			if ( current_user_can( Capabilities::MANAGE_INVENTORY ) ) {
+				echo '<h2>' . esc_html__( 'المخزون', 'deco-store-core' ) . '</h2>';
+				InventoryPage::render_tiles();
+			}
+			?>
 			<table class="widefat striped ds-status" role="table">
 				<thead>
 					<tr>

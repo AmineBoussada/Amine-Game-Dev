@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 class Migrator {
 
 	const OPTION  = 'ds_core_db_version';
-	const CURRENT = 3;
+	const CURRENT = 4;
 
 	/**
 	 * Migrations: target version => callable.
@@ -28,6 +28,7 @@ class Migrator {
 			1 => array( __CLASS__, 'migrate_1' ),
 			2 => array( __CLASS__, 'migrate_2' ),
 			3 => array( __CLASS__, 'migrate_3' ),
+			4 => array( __CLASS__, 'migrate_4' ),
 		);
 	}
 
@@ -94,5 +95,14 @@ class Migrator {
 			\DecoStore\Forms\FormRepository::register_post_type();
 		}
 		\DecoStore\Forms\FormRepository::ensure_default();
+	}
+
+	/**
+	 * Version 4: inventory and suppliers (purchase lots, stock ledger). No supplier is created.
+	 *
+	 * @return void
+	 */
+	public static function migrate_4() {
+		Schema::install();
 	}
 }

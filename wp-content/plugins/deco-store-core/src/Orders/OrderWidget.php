@@ -149,6 +149,11 @@ class OrderWidget {
 			) : '';
 			$top   = '<div class="ds-order__product">' . $image . '<span class="ds-order__name">' . esc_html( wp_strip_all_tags( $product->get_name() ) ) . '</span></div>' . $top;
 		}
+		// Supplier-sourced product: delivery-time wording only when the owner typed it (nothing invented).
+		$lead = \DecoStore\Inventory\Availability::FROM_SUPPLIER === \DecoStore\Inventory\AvailabilityService::state( $product ) ? \DecoStore\Inventory\AvailabilityService::lead_text( $product ) : '';
+		if ( '' !== $lead ) {
+			$top .= '<p class="ds-order__lead">' . esc_html( $lead ) . '</p>';
+		}
 		$summary  = '<div class="ds-order__summary" aria-live="polite" aria-atomic="true"><p class="ds-order__summary-empty">' . esc_html( self::price_line( $product ) ) . '</p></div>';
 		$summary .= '<div class="ds-order__message" role="alert" hidden></div>';
 		$summary .= '<input type="text" name="ds_hp" class="ds-hp" tabindex="-1" autocomplete="off" aria-hidden="true">';

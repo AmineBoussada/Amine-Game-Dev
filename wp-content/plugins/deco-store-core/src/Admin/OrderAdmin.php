@@ -41,7 +41,7 @@ class OrderAdmin {
 	 * @return array
 	 */
 	public static function hidden_item_meta( $keys ) {
-		return array_merge( (array) $keys, array( '_ds_unit_base_price', '_ds_unit_final_price', '_ds_offer_id', '_ds_is_gift', '_ds_options', '_ds_unit_cost_snapshot' ) );
+		return array_merge( (array) $keys, array_merge( array( '_ds_unit_base_price', '_ds_unit_final_price', '_ds_offer_id', '_ds_is_gift', '_ds_options' ), \DecoStore\Inventory\OrderHooks::item_keys() ) );
 	}
 
 	/**
@@ -116,6 +116,7 @@ class OrderAdmin {
 			}
 		}
 		echo '<p><strong>' . esc_html__( 'المصدر:', 'deco-store-core' ) . '</strong> ' . esc_html__( 'صفحة المنتج (الدفع عند الاستلام)', 'deco-store-core' ) . '</p>';
+		self::render_procurement( $order );
 		if ( ! empty( $pricing['applied'] ) ) {
 			echo '<p><strong>' . esc_html__( 'العروض المطبّقة:', 'deco-store-core' ) . '</strong></p><ul>';
 			foreach ( $pricing['applied'] as $a ) {
@@ -150,6 +151,34 @@ class OrderAdmin {
 			) . '</p>';
 		}
 		echo '</div>';
+	}
+
+	/**
+	 * Lines bought from the supplier after the order (Phase 7). No cost shown.
+	 *
+	 * @param \WC_Order $order Order.
+	 * @return void
+	 */
+	private static function render_procurement( $order ) {
+		$labels = \DecoStore\Inventory\ProcurementState::labels();
+		$rows   = array();
+		foreach ( $order->get_items( 'line_item' ) as $item ) {
+			$status = (string) $item->get_meta( '_ds_proc_status' );
+			if ( isset( $labels[ $status ] ) ) {
+				$rows[] = wp_strip_all_tags( $item->get_name() ) . ' × ' . (int) $item->get_meta( '_ds_proc_qty' ) . ' — ' . $labels[ $status ];
+			}
+		}
+		if ( ! $rows ) {
+			return;
+		}
+		echo '<p><strong>' . esc_html__( 'الشراء من المورد:', 'deco-store-core' ) . '</strong></p><ul class="ds-proc">';
+		foreach ( $rows as $r ) {
+			echo '<li>' . esc_html( $r ) . '</li>';
+		}
+		echo '</ul>';
+		if ( current_user_can( \DecoStore\Core\Capabilities::MANAGE_INVENTORY ) ) {
+			echo '<p><a href="' . esc_url( InventoryPage::url( array( 'tab' => 'pending' ) ) ) . '">' . esc_html__( 'قائمة الشراء', 'deco-store-core' ) . '</a></p>';
+		}
 	}
 
 	/**

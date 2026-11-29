@@ -1,5 +1,7 @@
 # INVENTORY_AND_SUPPLIERS
 
+> As built in Phase 7 (plugin v0.7.0): see `docs/PLUGIN_PHASE7.md`. Differences from this design: purchase lines also store `received_qty`, `status` and a shared `batch` id; a lot may be received in several parts; the ledger also stores a short `note`.
+
 ## 1. Inventory model
 - WooCommerce stock is the authority for physical quantities
   (manage stock per product/variation).

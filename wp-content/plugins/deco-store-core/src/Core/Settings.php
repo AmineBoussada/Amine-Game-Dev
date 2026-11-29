@@ -29,7 +29,7 @@ class Settings {
 	/**
 	 * Allowed values of a list-type setting.
 	 *
-	 * @param string $name List name (order_status | phone_rule).
+	 * @param string $name List name (order_status | phone_rule | cost_method).
 	 * @return string[]
 	 */
 	public static function allowed_values( $name ) {
@@ -38,6 +38,9 @@ class Settings {
 		}
 		if ( 'phone_rule' === $name ) {
 			return \DecoStore\Forms\PhoneRule::ids();
+		}
+		if ( 'cost_method' === $name ) {
+			return \DecoStore\Inventory\CostCalculator::methods();
 		}
 		return array();
 	}
@@ -49,24 +52,27 @@ class Settings {
 	 */
 	public static function tabs() {
 		return array(
-			'general' => array(
+			'general'   => array(
 				'debug_logging'            => 'bool',
 				'delete_data_on_uninstall' => 'bool',
 			),
-			'orders'  => array(
+			'orders'    => array(
 				'initial_order_status'   => 'enum:order_status',
 				'confirmation_message'   => 'text:500',
 				'token_ttl_hours'        => 'int:1:72',
 				'max_attempts_per_ip'    => 'int:1:200',
 				'duplicate_window_hours' => 'int:0:168',
 			),
-			'forms'   => array(
+			'forms'     => array(
 				'phone_rule' => 'enum:phone_rule',
 			),
-			'landing' => array(
+			'landing'   => array(
 				'landing_all_products' => 'bool',
 			),
-			'offers'  => array(
+			'inventory' => array(
+				'cost_method' => 'enum:cost_method',
+			),
+			'offers'    => array(
 				'max_gifts_per_order' => 'int:0:10',
 				'min_price_percent'   => 'int:0:100',
 			),
@@ -91,6 +97,8 @@ class Settings {
 			'min_price_percent'        => 0,
 			// Owner decision: every product uses the landing page (each product can opt out).
 			'landing_all_products'     => true,
+			// Current purchase cost: typed by the owner until they choose otherwise (Q15).
+			'cost_method'              => 'manual',
 			// Orders: owner text shown after ordering (empty = neutral default text).
 			'confirmation_message'     => '',
 			// A form left open longer than this must be reloaded before ordering.

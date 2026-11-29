@@ -13,8 +13,8 @@ implemented until this documentation set is approved.
 | 3 | Forms | `ds_form`, field registry, builder UI, validators, renderer, dependent selects | Validation matrix; RTL render | Approved |
 | 4 | Offers | `ds_offer`, OfferEngine, resolver, simulator, DisplayProvider | Table-driven + property tests | Approved (DisplayProvider moves to Phase 6) |
 | 5 | Orders | CheckoutController, tokens, idempotency, PricingService, OrderFactory, confirmation page, order admin meta box, anti-spam | Tamper/race/HPOS tests; manual COD walk-through | Approved |
-| 6 | Landing pages | Registries, 3 templates, sections, product data tab, draft/preview, cache | Template contract + visual/RTL/mobile tests | Built, awaiting approval |
-| 7 | Inventory & Suppliers | Availability, ledger, pending-supplier queue, suppliers, purchases, costs, CostGuard | Cost-leak tests; stock tests | Not started |
+| 6 | Landing pages | Registries, 3 templates, sections, product data tab, draft/preview, cache | Template contract + visual/RTL/mobile tests | Approved (fragment cache moves to Phase 9) |
+| 7 | Inventory & Suppliers | Availability, ledger, pending-supplier queue, suppliers, purchases, costs, CostGuard | Cost-leak tests; stock tests | Built, awaiting approval |
 | 8 | Reports & Dashboard | Report queries/screens, CSV, dashboard | Data verification vs raw orders | Not started |
 | 9 | Hardening & Launch | Security review, performance pass, plugin-compat checklist, staging UAT, docs, backup/rollback plan | UAT sign-off, go-live checklist | Not started |
 Order note: Phases 5 and 6 may swap if you want visual progress earlier;
@@ -25,7 +25,7 @@ Phase 5 requires 2–4 complete (it consumes delivery, forms, offers).
 - Every product uses the landing page; new COD orders start as `processing`.
 - Elementor **Free** only; Pro is never required (theme and plugin).
 - Phase 1 delivered and approved: `wp-content/plugins/deco-store-core` (see `docs/PLUGIN_PHASE1.md`). The theme (`deco-store-child`, v0.3.0) is approved.
-- Order chosen by the owner: phases 2, 3, 4, then 5. Phase 2 approved. Phases 3, 4 and 5 approved. Phase 6 delivered: see `docs/PLUGIN_PHASE6.md`. Project renamed Déco Store (2026-11-28).
+- Order chosen by the owner: phases 2, 3, 4, then 5. Phase 2 approved. Phases 3, 4 and 5 approved. Phase 6 approved (2026-11-29). Phase 7 delivered: see `docs/PLUGIN_PHASE7.md`. Project renamed Déco Store (2026-11-28).
 
 ## Cross-phase rules
 Branch per phase, small commits, changelog, no core edits, i18n strings

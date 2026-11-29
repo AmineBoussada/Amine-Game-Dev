@@ -15,7 +15,7 @@ if ( is_array( $ds_core_settings ) && ! empty( $ds_core_settings['delete_data_on
 	require_once __DIR__ . '/src/Core/Schema.php';
 	foreach ( get_posts(
 		array(
-			'post_type'      => array( 'ds_form', 'ds_offer' ),
+			'post_type'      => array( 'ds_form', 'ds_offer', 'ds_supplier' ),
 			'post_status'    => 'any',
 			'posts_per_page' => -1,
 			'fields'         => 'ids',
@@ -24,7 +24,7 @@ if ( is_array( $ds_core_settings ) && ! empty( $ds_core_settings['delete_data_on
 		wp_delete_post( (int) $ds_core_form_id, true );
 	}
 	delete_option( 'ds_default_form_id' );
-	foreach ( array( '_ds_lp_enabled', '_ds_lp_config', '_ds_lp_config_draft', '_ds_lp_config_prev', '_ds_lp_version' ) as $ds_core_meta_key ) {
+	foreach ( array( '_ds_lp_enabled', '_ds_lp_config', '_ds_lp_config_draft', '_ds_lp_config_prev', '_ds_lp_version', '_ds_availability', '_ds_lead_time_text', '_ds_supplier_id', '_ds_purchase_cost', '_ds_cost_log' ) as $ds_core_meta_key ) {
 		delete_post_meta_by_key( $ds_core_meta_key );
 	}
 	wp_clear_scheduled_hook( 'ds_core_daily' );

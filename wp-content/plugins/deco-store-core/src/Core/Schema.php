@@ -19,7 +19,7 @@ class Schema {
 	/**
 	 * Prefixed table name.
 	 *
-	 * @param string $name geo_units | delivery_rates | pickup_points.
+	 * @param string $name geo_units | delivery_rates | pickup_points | purchase_lots | stock_movements.
 	 * @return string
 	 */
 	public static function table( $name ) {
@@ -39,6 +39,8 @@ class Schema {
 		$geo     = self::table( 'geo_units' );
 		$rates   = self::table( 'delivery_rates' );
 		$pickups = self::table( 'pickup_points' );
+		$lots    = self::table( 'purchase_lots' );
+		$moves   = self::table( 'stock_movements' );
 
 		dbDelta(
 			"CREATE TABLE {$geo} (
@@ -80,6 +82,58 @@ class Schema {
 				KEY geo_active (geo_id,active)
 			) {$charset};"
 		);
+		// Phase 7: one row per purchased product line; rows of one purchase share `batch`.
+		dbDelta(
+			"CREATE TABLE {$lots} (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				batch varchar(32) NOT NULL,
+				supplier_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				product_id bigint(20) unsigned NOT NULL,
+				variation_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				qty int(11) NOT NULL,
+				received_qty int(11) NOT NULL DEFAULT 0,
+				unit_cost decimal(18,4) NULL,
+				status varchar(20) NOT NULL DEFAULT 'ordered',
+				purchased_at date NOT NULL,
+				reference varchar(100) NOT NULL DEFAULT '',
+				note text NOT NULL,
+				created_by bigint(20) unsigned NOT NULL DEFAULT 0,
+				created_at datetime NOT NULL,
+				received_at datetime NULL,
+				PRIMARY KEY  (id),
+				KEY product_date (product_id,purchased_at),
+				KEY supplier (supplier_id),
+				KEY batch (batch)
+			) {$charset};"
+		);
+		// Phase 7: append-only stock audit ledger (never the source of availability).
+		dbDelta(
+			"CREATE TABLE {$moves} (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				product_id bigint(20) unsigned NOT NULL,
+				variation_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				delta int(11) NOT NULL,
+				reason varchar(30) NOT NULL,
+				ref_type varchar(30) NOT NULL DEFAULT '',
+				ref_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				balance_after int(11) NULL,
+				user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				note varchar(191) NOT NULL DEFAULT '',
+				created_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				KEY product_date (product_id,created_at),
+				KEY ref (ref_type,ref_id)
+			) {$charset};"
+		);
+	}
+
+	/**
+	 * Short names of every table.
+	 *
+	 * @return string[]
+	 */
+	public static function names() {
+		return array( 'geo_units', 'delivery_rates', 'pickup_points', 'purchase_lots', 'stock_movements' );
 	}
 
 	/**
@@ -89,7 +143,7 @@ class Schema {
 	 */
 	public static function uninstall() {
 		global $wpdb;
-		foreach ( array( 'geo_units', 'delivery_rates', 'pickup_points' ) as $name ) {
+		foreach ( self::names() as $name ) {
 			$wpdb->query( 'DROP TABLE IF EXISTS ' . self::table( $name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Fixed, prefixed table names; uninstall only.
 		}
 	}
@@ -101,7 +155,7 @@ class Schema {
 	 */
 	public static function tables_exist() {
 		global $wpdb;
-		foreach ( array( 'geo_units', 'delivery_rates', 'pickup_points' ) as $name ) {
+		foreach ( self::names() as $name ) {
 			$table = self::table( $name );
 			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) !== $table ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				return false;

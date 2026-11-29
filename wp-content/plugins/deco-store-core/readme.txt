@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.7.0 =
+* Inventory & suppliers (Phase 7): availability per product/variation (in stock, from supplier after the order, unavailable) applied to WooCommerce's own stock answers, stock movement ledger with CSV export and reconciliation report, low-stock list, supplier-sourced order lines queue, private supplier records, purchases with full or partial receipt into stock, purchase cost (manual, last purchase or weighted average) snapshotted on every order line, cost protection (capability, REST/export stripping, write guard at the metadata layer).
 
 = 0.6.0 =
 * Landing pages (Phase 6): every product page becomes a landing page built from WooCommerce data (store setting + per-product switch), 4 templates (longform, standard, promo, premium), 17 section types, offer cards with server-computed savings, sticky order bar, product-screen editor with draft, signed preview, publish and rollback.

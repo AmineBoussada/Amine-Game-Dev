@@ -196,8 +196,9 @@ class OrderFactory {
 			$order->update_meta_data( '_ds_idempotency_key', (string) $in['key'] );
 			$order->update_meta_data( '_ds_client_meta', wp_json_encode( $in['client'] ) );
 			$order->update_meta_data( '_ds_flags', wp_json_encode( (object) $in['flags'] ) );
+			\DecoStore\Inventory\OrderHooks::annotate( $order ); // Cost snapshot per line, supplier-sourced lines.
 			$order->add_order_note( __( 'طلب من صفحة المنتج (الدفع عند الاستلام).', 'deco-store-core' ) );
-			$order->save();
+			\DecoStore\Inventory\CostGuard::trusted( array( $order, 'save' ) );
 
 			// Native status change: stock reduction, emails and hooks run as usual.
 			$order->update_status( (string) Settings::get( 'initial_order_status' ) );

@@ -26,11 +26,12 @@ class SettingsPage {
 	 */
 	private static function tab_labels() {
 		return array(
-			'general' => __( 'عام', 'deco-store-core' ),
-			'orders'  => __( 'الطلبات', 'deco-store-core' ),
-			'forms'   => __( 'النماذج', 'deco-store-core' ),
-			'offers'  => __( 'العروض', 'deco-store-core' ),
-			'landing' => __( 'صفحات الهبوط', 'deco-store-core' ),
+			'general'   => __( 'عام', 'deco-store-core' ),
+			'orders'    => __( 'الطلبات', 'deco-store-core' ),
+			'forms'     => __( 'النماذج', 'deco-store-core' ),
+			'offers'    => __( 'العروض', 'deco-store-core' ),
+			'landing'   => __( 'صفحات الهبوط', 'deco-store-core' ),
+			'inventory' => __( 'المخزون والتكلفة', 'deco-store-core' ),
 		);
 	}
 
@@ -82,6 +83,8 @@ class SettingsPage {
 						self::render_offers_tab( $values );
 					} elseif ( 'landing' === $tab ) {
 						self::render_landing_tab( $values );
+					} elseif ( 'inventory' === $tab ) {
+						self::render_inventory_tab( $values );
 					} else {
 						self::render_general_tab( $values );
 					}
@@ -151,6 +154,38 @@ class SettingsPage {
 					</label>
 					<p class="description"><?php esc_html_e( 'يقبل الأرقام التي تبدأ بـ 05 أو 06 أو 07 (10 أرقام). تُحوَّل البادئات +213 و00213 و213 إلى الصيغة المحلية 0… تلقائياً. لا يقبل الهاتف الثابت. تحقق من أنها تناسب عملاءك قبل التفعيل.', 'deco-store-core' ); ?></p>
 				</fieldset>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Inventory tab: how the current purchase cost is computed (Q15).
+	 *
+	 * @param array $values Current settings.
+	 * @return void
+	 */
+	private static function render_inventory_tab( array $values ) {
+		$name    = Settings::OPTION;
+		$methods = array(
+			'manual'           => __( 'يدوي: السعر الذي تكتبه في شاشة المنتج (افتراضي)', 'deco-store-core' ),
+			'last_purchase'    => __( 'آخر عملية شراء مستلمة', 'deco-store-core' ),
+			'weighted_average' => __( 'المتوسط المرجّح لكل المشتريات المستلمة', 'deco-store-core' ),
+		);
+		?>
+		<tr>
+			<th scope="row"><?php esc_html_e( 'حساب سعر الشراء الحالي', 'deco-store-core' ); ?></th>
+			<td>
+				<fieldset>
+					<legend class="screen-reader-text"><?php esc_html_e( 'حساب سعر الشراء الحالي', 'deco-store-core' ); ?></legend>
+					<?php foreach ( $methods as $value => $label ) : ?>
+						<label>
+							<input type="radio" name="<?php echo esc_attr( $name ); ?>[cost_method]" value="<?php echo esc_attr( $value ); ?>" <?php checked( $values['cost_method'], $value ); ?>>
+							<?php echo esc_html( $label ); ?>
+						</label><br>
+					<?php endforeach; ?>
+				</fieldset>
+				<p class="description"><?php esc_html_e( 'يُحفظ سعر الشراء مع كل سطر طلب وقت الطلب، فلا تتغير الهوامش السابقة. الهامش = مبلغ السطر بعد الخصم − سعر الشراء × الكمية، بدون تكلفة التوصيل.', 'deco-store-core' ); ?></p>
 			</td>
 		</tr>
 		<?php
