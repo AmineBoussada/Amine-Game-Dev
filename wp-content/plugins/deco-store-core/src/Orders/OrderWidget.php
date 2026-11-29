@@ -56,7 +56,7 @@ class OrderWidget {
 	/**
 	 * Render.
 	 *
-	 * @param int $product_id Product id.
+	 * @param int   $product_id Product id.
 	 * @param int   $form_id    Form id (0 = default form).
 	 * @param array $args       preselect (offer id), preview (bool: nothing is sent), cards (from DisplayProvider), product_line (bool).
 	 * @return string
@@ -137,7 +137,16 @@ class OrderWidget {
 			$top .= '</div></fieldset>';
 		}
 		if ( $args['product_line'] ) {
-			$image = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'thumbnail', false, array( 'class' => 'ds-order__thumb', 'alt' => '', 'loading' => 'lazy' ) ) : '';
+			$image = $product->get_image_id() ? wp_get_attachment_image(
+				$product->get_image_id(),
+				'thumbnail',
+				false,
+				array(
+					'class'   => 'ds-order__thumb',
+					'alt'     => '',
+					'loading' => 'lazy',
+				)
+			) : '';
 			$top   = '<div class="ds-order__product">' . $image . '<span class="ds-order__name">' . esc_html( wp_strip_all_tags( $product->get_name() ) ) . '</span></div>' . $top;
 		}
 		$summary  = '<div class="ds-order__summary" aria-live="polite" aria-atomic="true"><p class="ds-order__summary-empty">' . esc_html( self::price_line( $product ) ) . '</p></div>';

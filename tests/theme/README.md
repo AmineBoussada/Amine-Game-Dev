@@ -30,7 +30,7 @@ phone numbers). It is never a source of real business data.
    customer `client` with an order, classic `[woocommerce_cart]` /
    `[woocommerce_checkout]` pages, a page on Elementor Free's "Full Width"
    template.
-10. `node validate.js <out-dir> <label>`: the main gate. 22 screens x 2
+10. `node validate.js <out-dir> <label>`: the main gate. Since plugin v0.6.0 every product page is a landing page by default; run `php landing-toggle.php off` (tests/plugin) first so this suite checks WooCommerce's own product page (still used for products where the landing page is switched off), then `on` again. Landing pages have their own suites (`tests/plugin/landing-*.js`). 22 screens x 2
     viewports (home, shop, categories, category, single product with gallery,
     variable product, about, contact, search, 404, blog, Elementor page,
     login, block + classic cart and checkout, account dashboard, orders,

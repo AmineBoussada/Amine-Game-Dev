@@ -106,7 +106,11 @@ class Repository {
 	 */
 	public static function has_unpublished( $product ) {
 		$draft = (string) $product->get_meta( self::DRAFT );
-		return '' !== $draft && self::draft( $product )['config'] !== self::published( $product )['config'];
+		if ( '' === $draft ) {
+			return false;
+		}
+		$live = self::published( $product )['config'];
+		return self::draft( $product )['config'] !== $live;
 	}
 
 	/**

@@ -14,6 +14,8 @@ use DecoStore\Orders\OrderWidget;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable Generic.CodeAnalysis.UnusedFunctionParameter -- Every renderer has the same signature.
+
 /**
  * Section renderers.
  */
@@ -61,16 +63,16 @@ class SectionRenderer {
 	 * @param int    $id    Attachment id.
 	 * @param string $alt   Alt text ('' = decorative).
 	 * @param string $size  Image size.
-	 * @param string $class CSS class.
+	 * @param string $css   CSS class.
 	 * @return string
 	 */
-	private static function img( $id, $alt, $size = 'large', $class = '' ) {
+	private static function img( $id, $alt, $size = 'large', $css = '' ) {
 		if ( ! $id ) {
 			return '';
 		}
 		$attrs = array(
 			'alt'   => $alt,
-			'class' => $class,
+			'class' => $css,
 		);
 		if ( self::$first_image ) {
 			$attrs['loading']       = 'eager';
@@ -97,11 +99,11 @@ class SectionRenderer {
 	 * Button that scrolls to the order form.
 	 *
 	 * @param string $label Label.
-	 * @param string $class Extra class.
+	 * @param string $css   Extra class.
 	 * @return string
 	 */
-	private static function to_form( $label, $class = '' ) {
-		return '<a class="ds-lp-btn ' . esc_attr( $class ) . '" href="#ds-lp-order" data-ds-to-form>' . self::icon( 'cart' ) . '<span>' . esc_html( $label ) . '</span></a>';
+	private static function to_form( $label, $css = '' ) {
+		return '<a class="ds-lp-btn ' . esc_attr( $css ) . '" href="#ds-lp-order" data-ds-to-form>' . self::icon( 'cart' ) . '<span>' . esc_html( $label ) . '</span></a>';
 	}
 
 	/**
@@ -136,10 +138,10 @@ class SectionRenderer {
 	 * @return string
 	 */
 	private static function render_hero( array $vm, array $d, $tid ) {
-		$p      = $vm['product'];
-		$img    = $d['image']['id'] ? self::img( $d['image']['id'], $d['image']['alt'], 'large', 'ds-lp-hero__img' ) : self::img( $p['image_id'], $p['name'], 'large', 'ds-lp-hero__img' );
-		$html   = '<div class="ds-lp-hero__text"><h1 class="ds-lp-hero__title" id="' . esc_attr( $tid ) . '">' . esc_html( '' !== $d['headline'] ? $d['headline'] : $p['name'] ) . '</h1>';
-		$html  .= '' !== $d['subheadline'] ? '<p class="ds-lp-hero__sub">' . nl2br( esc_html( $d['subheadline'] ) ) . '</p>' : '';
+		$p     = $vm['product'];
+		$img   = $d['image']['id'] ? self::img( $d['image']['id'], $d['image']['alt'], 'large', 'ds-lp-hero__img' ) : self::img( $p['image_id'], $p['name'], 'large', 'ds-lp-hero__img' );
+		$html  = '<div class="ds-lp-hero__text"><h1 class="ds-lp-hero__title" id="' . esc_attr( $tid ) . '">' . esc_html( '' !== $d['headline'] ? $d['headline'] : $p['name'] ) . '</h1>';
+		$html .= '' !== $d['subheadline'] ? '<p class="ds-lp-hero__sub">' . nl2br( esc_html( $d['subheadline'] ) ) . '</p>' : '';
 		if ( $d['show_price'] && '' !== $p['price_html'] ) {
 			$html .= '<p class="ds-lp-hero__price">' . wp_kses_post( $p['price_html'] ) . '</p>';
 		}

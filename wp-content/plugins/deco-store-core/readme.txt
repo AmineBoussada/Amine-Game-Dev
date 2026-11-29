@@ -37,6 +37,9 @@ Deactivating or deleting the plugin keeps your data unless "delete data on unins
 
 == Changelog ==
 
+= 0.6.0 =
+* Landing pages (Phase 6): every product page becomes a landing page built from WooCommerce data (store setting + per-product switch), 4 templates (longform, standard, promo, premium), 17 section types, offer cards with server-computed savings, sticky order bar, product-screen editor with draft, signed preview, publish and rollback.
+
 = 0.5.0 =
 * Orders (Phase 5): order form widget ([ds_order_form]) with live server-side price summary, submission pipeline (signed token, honeypot, rate limit, idempotency, server validation and pricing), real WooCommerce cash-on-delivery orders with price/delivery/form snapshots, confirmation page, order screen box and list column, duplicate flag. Works with HPOS and legacy order storage.
 * WooCommerce REST responses no longer include Déco Store internal meta.

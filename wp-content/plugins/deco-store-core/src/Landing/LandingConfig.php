@@ -101,11 +101,12 @@ class LandingConfig {
 		foreach ( array_keys( $order ) as $type ) {
 			if ( ! in_array( $type, $types, true ) ) {
 				$sections[] = array(
-					'id'      => 'n' . $next++,
+					'id'      => 'n' . $next,
 					'type'    => $type,
 					'visible' => true,
 					'data'    => array(),
 				);
+				++$next;
 			}
 		}
 		$index = array_flip( array_keys( $sections ) );

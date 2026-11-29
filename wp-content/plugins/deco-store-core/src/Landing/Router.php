@@ -61,7 +61,7 @@ class Router {
 	 * @return bool
 	 */
 	public static function can_edit( $product_id ) {
-		return current_user_can( Capabilities::MANAGE_LANDING ) && current_user_can( 'edit_product', $product_id );
+		return current_user_can( Capabilities::MANAGE_LANDING ) && current_user_can( 'edit_product', $product_id ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce meta capability of the product post type.
 	}
 
 	/**
@@ -85,7 +85,7 @@ class Router {
 	}
 
 	/**
-	 * template_include filter.
+	 * Filter for template_include.
 	 *
 	 * @param string $template Template chosen by WordPress.
 	 * @return string
@@ -109,7 +109,7 @@ class Router {
 			}
 			return $template; // Never a blank page: the normal product page is shown.
 		}
-		$GLOBALS['product'] = $product; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WooCommerce's own global for the product being viewed.
+		$GLOBALS['product'] = $product; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce's own global for the product being viewed.
 		self::$vm           = ViewModel::build( $product, $stored['config'], $preview );
 		self::assets();
 		self::head( $product, $stored['config'], $preview );

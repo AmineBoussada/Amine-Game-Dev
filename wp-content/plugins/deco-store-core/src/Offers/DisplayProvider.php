@@ -89,10 +89,10 @@ class DisplayProvider {
 				)
 			);
 			if ( $result && $result['ok'] ) {
-				$saving               = (int) $result['discount_total_minor'];
-				$card['saving_minor'] = $saving;
-				$card['saving']       = $saving > 0 ? $fmt( $saving ) : '';
-				$card['total']        = $fmt( $result['lines_total_minor'] - $result['order_discount_minor'] );
+				$saving                 = (int) $result['discount_total_minor'];
+				$card['saving_minor']   = $saving;
+				$card['saving']         = $saving > 0 ? $fmt( $saving ) : '';
+				$card['total']          = $fmt( $result['lines_total_minor'] - $result['order_discount_minor'] );
 				$savings[ $card['id'] ] = $saving;
 			}
 			$cards[] = $card;

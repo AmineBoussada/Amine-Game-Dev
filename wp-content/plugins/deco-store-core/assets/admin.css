@@ -203,3 +203,32 @@
 .ds-b-builder-add, .ds-builder-add { margin: 12px 0; }
 .ds-inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ds-form-preview { max-width: 640px; }
+
+/* Landing page box (product screen) */
+.ds-lp-box__status { padding: 8px 12px; background: var(--ds-surface, #f6f0ea); border-radius: 8px; }
+.ds-lp-box__check { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; padding: 0; list-style: none; }
+.ds-lp-box__check .is-ok { color: #266a42; }
+.ds-lp-box__check .is-warn { color: #8f5700; font-weight: 600; }
+.ds-lp-templates { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.ds-lp-template { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--ds-line, #e3d0bc); border-radius: 8px; cursor: pointer; }
+.ds-lp-template:has(input:checked) { border-color: var(--ds-brand, #014749); background: var(--ds-tint, #e0ecea); }
+.ds-lp-template span { color: #42585a; font-size: 12px; }
+.ds-lp-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.ds-lp-item { margin-block-end: 6px; border: 1px solid var(--ds-line, #e3d0bc); border-radius: 8px; background: #fff; }
+.ds-lp-item.is-hidden .ds-lp-item__title { color: #8a8a8a; text-decoration: line-through; }
+.ds-lp-item.is-open { border-color: var(--ds-brand, #014749); }
+.ds-lp-item__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; }
+.ds-lp-item__title { flex: 1 1 160px; font-weight: 600; }
+.ds-lp-item__tools { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.ds-lp-item__panel { padding: 6px 12px 12px; border-block-start: 1px solid var(--ds-line, #e3d0bc); }
+.ds-lp-row { margin: 8px 0; }
+.ds-lp-row > label { display: block; font-weight: 600; margin-block-end: 4px; }
+.ds-lp-row > input[type="checkbox"] + label { display: inline; font-weight: 400; }
+.ds-lp-rep { margin: 0; padding: 8px 12px; border: 1px solid var(--ds-line, #e3d0bc); border-radius: 6px; }
+.ds-lp-rep__item { margin-block-end: 8px; padding: 6px 10px; border-radius: 6px; background: var(--ds-surface, #f6f0ea); }
+.ds-lp-rep__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ds-lp-img { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ds-lp-img__label { flex-basis: 100%; font-weight: 600; }
+.ds-lp-img__thumb img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; }
+.ds-lp-img .ds-lp-row { flex-basis: 100%; }
+.ds-lp-box__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 16px; }

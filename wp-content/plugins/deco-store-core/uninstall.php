@@ -24,6 +24,9 @@ if ( is_array( $ds_core_settings ) && ! empty( $ds_core_settings['delete_data_on
 		wp_delete_post( (int) $ds_core_form_id, true );
 	}
 	delete_option( 'ds_default_form_id' );
+	foreach ( array( '_ds_lp_enabled', '_ds_lp_config', '_ds_lp_config_draft', '_ds_lp_config_prev', '_ds_lp_version' ) as $ds_core_meta_key ) {
+		delete_post_meta_by_key( $ds_core_meta_key );
+	}
 	wp_clear_scheduled_hook( 'ds_core_daily' );
 	global $wpdb;
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'ds_idem_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Removing our own rows on uninstall.
