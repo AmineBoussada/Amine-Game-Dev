@@ -517,3 +517,8 @@
 	color: #1f2a2b;
 	font-size: 0.9375rem;
 }
+
+/* Amounts never split across lines. */
+.woocommerce-Price-amount {
+	white-space: nowrap;
+}

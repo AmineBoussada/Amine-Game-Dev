@@ -22,7 +22,7 @@ class Csv {
 	 * @return string
 	 */
 	public static function safe( $value ) {
-		$value = (string) $value;
+		$value = \DecoStore\Core\PriceDisplay::strip( (string) $value );
 		return preg_match( '/^[=+\-@\t\r]/', $value ) && ! preg_match( '/^-?\d+(\.\d+)?$/', $value ) ? "'" . $value : $value;
 	}
 

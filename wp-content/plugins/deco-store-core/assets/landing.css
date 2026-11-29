@@ -780,3 +780,8 @@
 		scroll-behavior: auto !important;
 	}
 }
+
+/* Amounts never split across lines. */
+.woocommerce-Price-amount {
+	white-space: nowrap;
+}

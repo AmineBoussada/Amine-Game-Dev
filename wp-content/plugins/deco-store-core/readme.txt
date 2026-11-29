@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.9.0
+Stable tag: 0.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.9.1 =
+* Prices read correctly in Arabic: amounts such as 6 500 no longer show as "500 6" and never split across lines (number kept left-to-right with no-break spaces). Algerian dinar shown as "دج" (filter ds_core_currency_symbol). Spreadsheet exports stay clean.
 
 = 0.9.0 =
 * Hardening & performance (Phase 9): client address source setting for rate limits behind Cloudflare or a host proxy; rate limits on the token and quote endpoints; WordPress privacy exporter/eraser for Déco Store order data and suggested privacy-policy text; blank index.php in every folder. Landing pages no longer load jQuery, WooCommerce single-product scripts, block or Elementor styles (LCP 3.6 s → 1.6 s on a throttled phone); page images loaded in one query; small options autoloaded (migration 5). Verified on MariaDB 10.11.

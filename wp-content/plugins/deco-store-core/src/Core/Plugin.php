@@ -54,6 +54,7 @@ class Plugin {
 		// Migrations run on init (priority 20) so post types registered on init (5) exist.
 		add_action( 'init', array( Migrator::class, 'maybe_run' ), 20 );
 		Settings::register_hooks();
+		PriceDisplay::init();
 		\DecoStore\Delivery\Module::init();
 		\DecoStore\Forms\Module::init();
 		\DecoStore\Offers\Module::init();

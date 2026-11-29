@@ -36,7 +36,7 @@ class Money {
 		}
 		$decimals = max( 0, (int) $decimals );
 		$amount   = strtr( $amount, array_combine( array( '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' ), range( '0', '9' ) ) );
-		$amount   = str_replace( array( ' ', "\u{00A0}", "\u{202F}", '٬' ), '', trim( $amount ) );
+		$amount   = str_replace( array( ' ', "\u{00A0}", "\u{202F}", '٬', "\u{2066}", "\u{2069}" ), '', trim( $amount ) );
 		$amount   = str_replace( array( ',', '٫' ), '.', $amount );
 		if ( '' === $amount || ! preg_match( '/^\d+(\.\d+)?$/', $amount ) ) {
 			return null;
