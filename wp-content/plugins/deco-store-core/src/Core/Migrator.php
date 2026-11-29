@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 class Migrator {
 
 	const OPTION  = 'ds_core_db_version';
-	const CURRENT = 4;
+	const CURRENT = 5;
 
 	/**
 	 * Migrations: target version => callable.
@@ -29,6 +29,7 @@ class Migrator {
 			2 => array( __CLASS__, 'migrate_2' ),
 			3 => array( __CLASS__, 'migrate_3' ),
 			4 => array( __CLASS__, 'migrate_4' ),
+			5 => array( __CLASS__, 'migrate_5' ),
 		);
 	}
 
@@ -60,7 +61,7 @@ class Migrator {
 			}
 			call_user_func( $callback );
 			$reached = $version;
-			update_option( self::OPTION, $version, false );
+			update_option( self::OPTION, $version, true ); // Read on every request: kept in memory (tiny).
 			Logger::info( 'Migration applied', array( 'version' => $version ) );
 		}
 		return $reached;
@@ -104,5 +105,17 @@ class Migrator {
 	 */
 	public static function migrate_4() {
 		Schema::install();
+	}
+
+	/**
+	 * Version 5 (performance): small options read on every product page are autoloaded
+	 * (saves one query each). Large or admin-only options stay out of memory.
+	 *
+	 * @return void
+	 */
+	public static function migrate_5() {
+		if ( function_exists( 'wp_set_options_autoload' ) ) {
+			wp_set_options_autoload( array( self::OPTION, 'ds_default_form_id', 'ds_delivery_settings' ), true );
+		}
 	}
 }

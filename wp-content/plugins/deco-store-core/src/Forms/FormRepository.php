@@ -217,7 +217,7 @@ class FormRepository {
 		if ( ! self::get( $id ) ) {
 			return false;
 		}
-		update_option( self::OPTION_DEFAULT, (int) $id, false );
+		update_option( self::OPTION_DEFAULT, (int) $id, true ); // Read on every product page: kept in memory (tiny).
 		return true;
 	}
 

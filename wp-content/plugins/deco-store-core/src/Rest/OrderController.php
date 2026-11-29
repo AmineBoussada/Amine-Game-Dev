@@ -17,6 +17,8 @@ namespace DecoStore\Rest;
 
 use DecoStore\Forms\FormRepository;
 use DecoStore\Orders\Checkout;
+use DecoStore\Orders\ClientIp;
+use DecoStore\Orders\RateLimiter;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -84,6 +86,18 @@ class OrderController {
 	}
 
 	/**
+	 * Generous per-address limit for the read-only endpoints (many customers can share one mobile-network address).
+	 *
+	 * @param string $what  token | quote.
+	 * @param int    $limit Requests per 10 minutes (filter `ds_core_rest_limit`).
+	 * @return bool
+	 */
+	private static function allow( $what, $limit ) {
+		$limit = (int) apply_filters( 'ds_core_rest_limit', $limit, $what );
+		return $limit <= 0 || RateLimiter::hit( $what . ':' . RateLimiter::ip_hash( ClientIp::current() ), $limit, 10 * MINUTE_IN_SECONDS, time() );
+	}
+
+	/**
 	 * Response that is never cached.
 	 *
 	 * @param array $data   Body.
@@ -122,6 +136,9 @@ class OrderController {
 	 * @return \WP_REST_Response
 	 */
 	public static function token( \WP_REST_Request $request ) {
+		if ( ! self::allow( 'token', 300 ) ) {
+			return self::respond( array( 'error' => 'too_many' ), 429 );
+		}
 		$product = wc_get_product( (int) $request['product'] );
 		$form    = FormRepository::get( (int) $request['form'] );
 		if ( ! $product || ! Checkout::sellable( $product ) || ! $form ) {
@@ -141,6 +158,9 @@ class OrderController {
 		if ( $body instanceof \WP_REST_Response ) {
 			return $body;
 		}
+		if ( ! self::allow( 'quote', 600 ) ) {
+			return self::respond( array( 'error' => 'too_many' ), 429 );
+		}
 		$result = Checkout::quote( $body );
 		return self::respond( $result['body'], $result['status'] );
 	}
@@ -156,7 +176,7 @@ class OrderController {
 		if ( $body instanceof \WP_REST_Response ) {
 			return $body;
 		}
-		$ip     = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : ''; // Not trusting forwarded headers: they can be forged unless a known proxy sets them.
+		$ip     = ClientIp::current(); // REMOTE_ADDR unless the owner says which proxy header to trust.
 		$result = Checkout::submit( $body, $ip, time() );
 		return self::respond( $result['body'], $result['status'] );
 	}

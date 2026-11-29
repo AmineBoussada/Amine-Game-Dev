@@ -64,7 +64,7 @@ class SettingsTest extends TestCase {
 	}
 
 	public function test_garbage_input_changes_nothing() {
-		$current = array( 'debug_logging' => true, 'delete_data_on_uninstall' => false, 'initial_order_status' => 'on-hold', 'phone_rule' => 'generic', 'max_gifts_per_order' => 1, 'min_price_percent' => 0, 'landing_all_products' => true, 'cost_method' => 'manual', 'confirmation_message' => '', 'token_ttl_hours' => 12, 'max_attempts_per_ip' => 20, 'duplicate_window_hours' => 24 );
+		$current = array( 'debug_logging' => true, 'delete_data_on_uninstall' => false, 'initial_order_status' => 'on-hold', 'phone_rule' => 'generic', 'max_gifts_per_order' => 1, 'min_price_percent' => 0, 'landing_all_products' => true, 'cost_method' => 'manual', 'confirmation_message' => '', 'token_ttl_hours' => 12, 'max_attempts_per_ip' => 20, 'duplicate_window_hours' => 24, 'client_ip_source' => 'remote_addr' );
 		foreach ( array( array(), array( '__tab' => 'nope' ), 'text', null, 5 ) as $input ) {
 			$this->assertSame( $current, Settings::sanitize( $input, $current ), var_export( $input, true ) );
 		}

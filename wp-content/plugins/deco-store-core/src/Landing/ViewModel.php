@@ -21,6 +21,33 @@ defined( 'ABSPATH' ) || exit;
 class ViewModel {
 
 	/**
+	 * Load every image of the page (posts + meta) in two queries instead of two per image.
+	 *
+	 * @param \WC_Product $product Product.
+	 * @param array       $config  Config.
+	 * @return void
+	 */
+	private static function prime_images( $product, array $config ) {
+		$ids  = array_merge( array( (int) $product->get_image_id() ), array_map( 'intval', $product->get_gallery_image_ids() ) );
+		$walk = static function ( $data ) use ( &$walk, &$ids ) {
+			foreach ( (array) $data as $key => $value ) {
+				if ( is_array( $value ) ) {
+					$walk( $value );
+				} elseif ( is_int( $value ) && $value > 0 && false !== strpos( (string) $key, 'image' ) ) {
+					$ids[] = $value;
+				}
+			}
+		};
+		foreach ( $config['sections'] as $section ) {
+			$walk( isset( $section['data'] ) ? $section['data'] : array() );
+		}
+		$ids = array_values( array_unique( array_filter( $ids ) ) );
+		if ( $ids ) {
+			_prime_post_caches( $ids, false, true );
+		}
+	}
+
+	/**
 	 * Build.
 	 *
 	 * @param \WC_Product $product Product.
@@ -29,6 +56,7 @@ class ViewModel {
 	 * @return array
 	 */
 	public static function build( $product, array $config, $preview = false ) {
+		self::prime_images( $product, $config );
 		$form_id = $config['form']['form_id'] && FormRepository::get( $config['form']['form_id'] ) ? $config['form']['form_id'] : FormRepository::default_id();
 		return array(
 			'preview'  => (bool) $preview,

@@ -29,7 +29,7 @@ class Settings {
 	/**
 	 * Allowed values of a list-type setting.
 	 *
-	 * @param string $name List name (order_status | phone_rule | cost_method).
+	 * @param string $name List name (order_status | phone_rule | cost_method | ip_source).
 	 * @return string[]
 	 */
 	public static function allowed_values( $name ) {
@@ -38,6 +38,9 @@ class Settings {
 		}
 		if ( 'phone_rule' === $name ) {
 			return \DecoStore\Forms\PhoneRule::ids();
+		}
+		if ( 'ip_source' === $name ) {
+			return array_keys( \DecoStore\Orders\ClientIp::sources() );
 		}
 		if ( 'cost_method' === $name ) {
 			return \DecoStore\Inventory\CostCalculator::methods();
@@ -62,6 +65,7 @@ class Settings {
 				'token_ttl_hours'        => 'int:1:72',
 				'max_attempts_per_ip'    => 'int:1:200',
 				'duplicate_window_hours' => 'int:0:168',
+				'client_ip_source'       => 'enum:ip_source',
 			),
 			'forms'     => array(
 				'phone_rule' => 'enum:phone_rule',
@@ -107,6 +111,8 @@ class Settings {
 			'max_attempts_per_ip'      => 20,
 			// Same phone + same product within this window: the order is created but flagged (0 = off).
 			'duplicate_window_hours'   => 24,
+			// Where the customer's address comes from (rate limits). Only change it behind a proxy/CDN.
+			'client_ip_source'         => 'remote_addr',
 		);
 	}
 

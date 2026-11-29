@@ -131,6 +131,7 @@ class Router {
 	 * @return void
 	 */
 	private static function assets() {
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'trim_assets' ), 100 );
 		wp_enqueue_style( 'ds-core-forms', DS_CORE_URL . 'assets/forms.css', array(), DS_CORE_VERSION );
 		wp_enqueue_style( 'ds-core-landing', DS_CORE_URL . 'assets/landing.css', array( 'ds-core-forms' ), DS_CORE_VERSION );
 		wp_enqueue_script(
@@ -143,6 +144,52 @@ class Router {
 				'strategy'  => 'defer',
 			)
 		);
+	}
+
+	/**
+	 * Files a landing page does not use (it has its own gallery, form and
+	 * order flow): WooCommerce single-product scripts (jQuery, zoom, slider,
+	 * lightbox, add-to-cart, order attribution), block and Elementor styles.
+	 * Old and new WooCommerce handle names are both listed. Filter
+	 * `ds_core_landing_dequeue` to keep one (for example a tracking script).
+	 *
+	 * @return array{scripts:string[],styles:string[]}
+	 */
+	public static function unused_assets() {
+		$list = array(
+			'scripts' => array( 'wc-single-product', 'wc-zoom', 'zoom', 'wc-flexslider', 'flexslider', 'wc-photoswipe', 'photoswipe', 'wc-photoswipe-ui-default', 'photoswipe-ui-default', 'wc-add-to-cart', 'wc-add-to-cart-variation', 'wc-jquery-blockui', 'jquery-blockui', 'wc-js-cookie', 'js-cookie', 'woocommerce', 'sourcebuster-js', 'wc-order-attribution', 'wc-cart-fragments' ),
+			'styles'  => array( 'photoswipe', 'photoswipe-default-skin', 'wp-block-library', 'wp-block-library-theme', 'wc-blocks-style', 'woocommerce-general', 'woocommerce-layout', 'woocommerce-smallscreen', 'elementor-frontend', 'elementor-icons', 'e-animations' ),
+		);
+		$list = apply_filters( 'ds_core_landing_dequeue', $list );
+		return is_array( $list ) ? $list + array(
+			'scripts' => array(),
+			'styles'  => array(),
+		) : array(
+			'scripts' => array(),
+			'styles'  => array(),
+		);
+	}
+
+	/**
+	 * Remove the unused files on landing pages only.
+	 *
+	 * @return void
+	 */
+	public static function trim_assets() {
+		$list = self::unused_assets();
+		foreach ( (array) $list['scripts'] as $handle ) {
+			wp_dequeue_script( $handle );
+		}
+		foreach ( (array) $list['styles'] as $handle ) {
+			wp_dequeue_style( $handle );
+		}
+		// Lightbox markup printed by WooCommerce for its own product gallery (not used here).
+		remove_action( 'wp_footer', 'woocommerce_photoswipe' );
+		// The Elementor kit stylesheet (global colours/fonts of Elementor pages) is not used by the landing template.
+		$kit = (int) get_option( 'elementor_active_kit' );
+		if ( $kit ) {
+			wp_dequeue_style( 'elementor-post-' . $kit );
+		}
 	}
 
 	/**

@@ -191,7 +191,7 @@ class DeliveryPage {
 	private static function save_settings() {
 		$raw    = isset( $_POST['delivery'] ) ? wp_unslash( $_POST['delivery'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Validated by DeliverySettings::sanitize(); nonce checked in handle_post().
 		$result = DeliverySettings::sanitize( $raw, DeliveryService::decimals() );
-		update_option( DeliverySettings::OPTION, $result['settings'], false );
+		update_option( DeliverySettings::OPTION, $result['settings'], true ); // Small, read on every product page.
 		if ( $result['errors'] ) {
 			self::notice( 'error', __( 'حد التوصيل المجاني غير صالح: اكتب مبلغاً أكبر من صفر أو اتركه فارغاً. تم حفظ باقي الإعدادات.', 'deco-store-core' ) );
 		} else {

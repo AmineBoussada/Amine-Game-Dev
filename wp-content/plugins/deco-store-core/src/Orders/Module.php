@@ -28,6 +28,7 @@ class Module {
 		OrderController::init();
 		Confirmation::init();
 		RestPrivacy::init();
+		Privacy::init();
 		add_shortcode( 'ds_order_form', array( __CLASS__, 'shortcode' ) );
 		add_action( self::CRON, array( __CLASS__, 'daily' ) );
 		add_action( 'init', array( __CLASS__, 'schedule' ) );

@@ -295,6 +295,25 @@ class SettingsPage {
 				<p class="description"><?php esc_html_e( 'بعدها تُجدَّد الصفحة تلقائياً عند الضغط على زر الطلب.', 'deco-store-core' ); ?></p>
 			</td>
 		</tr>
+		<tr>
+			<th scope="row"><label for="ds-ip-source"><?php esc_html_e( 'مصدر عنوان الزبون (للحماية من الإرسال الآلي)', 'deco-store-core' ); ?></label></th>
+			<td>
+				<select id="ds-ip-source" name="<?php echo esc_attr( $name ); ?>[client_ip_source]">
+					<?php
+					$ip_labels = array(
+						'remote_addr'      => __( 'الاتصال المباشر (افتراضي، بدون وسيط)', 'deco-store-core' ),
+						'cf_connecting_ip' => __( 'Cloudflare (CF-Connecting-IP)', 'deco-store-core' ),
+						'x_real_ip'        => __( 'وسيط الاستضافة (X-Real-IP)', 'deco-store-core' ),
+						'x_forwarded_for'  => __( 'وسيط الاستضافة (X-Forwarded-For، آخر عنوان)', 'deco-store-core' ),
+					);
+					foreach ( $ip_labels as $value => $label ) {
+						echo '<option value="' . esc_attr( $value ) . '"' . selected( $values['client_ip_source'], $value, false ) . '>' . esc_html( $label ) . '</option>';
+					}
+					?>
+				</select>
+				<p class="description"><?php esc_html_e( 'غيّره فقط إذا كان الموقع خلف Cloudflare أو وسيط لدى الاستضافة؛ وإلا يُعتبر كل الزبائن عنواناً واحداً. لا تختر وسيطاً غير موجود فعلاً: يمكن عندها تزوير العنوان.', 'deco-store-core' ); ?></p>
+			</td>
+		</tr>
 		<?php
 	}
 }
