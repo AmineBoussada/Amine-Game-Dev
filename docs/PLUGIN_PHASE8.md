@@ -81,3 +81,4 @@ Spec: `docs/design/ADMIN_SCREENS.md` B8–B9, `docs/SYSTEM_ARCHITECTURE.md` §6,
   - shop manager: no margin tab, margin page and margin CSV refused with 403, no amounts in purchases; subscriber refused,
   - no horizontal scroll on a phone.
 - **Uninstall**: the report cache and its version are removed.
+- **Regression** (full run, all green): unit 292; integration `integration`, `delivery-integration`, forms, `offers-integration`, `orders-integration`, `landing-integration`, `inventory-integration`; browser `ui`, `delivery-ui`, `forms-ui`, `forms-preview-ui`, `order-ui`, `order-admin-ui`, `landing-ui`, `landing-admin-ui`, `inventory-admin-ui`, `offers-ui`; theme `validate.js` 44 checks with and without Elementor; uninstall; phpcs clean.
