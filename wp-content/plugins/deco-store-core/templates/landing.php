@@ -32,14 +32,6 @@ foreach ( $ds_core_vm['config']['sections'] as $ds_core_section ) {
 		<?php endif; ?>
 		<?php echo $ds_core_sections; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by SectionRenderer. ?>
 	</div>
-	<?php if ( $ds_core_vm['config']['cta']['sticky'] && $ds_core_vm['product']['sellable'] ) : ?>
-		<div class="ds-lp-sticky" data-ds-sticky hidden>
-			<a class="ds-lp-sticky__btn" href="#ds-lp-order" data-ds-to-form>
-				<?php echo \DecoStore\Landing\SectionRenderer::icon( 'cart' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG. ?>
-				<span><?php echo esc_html( $ds_core_vm['cta'] ); ?><small><?php esc_html_e( 'الدفع عند الاستلام', 'deco-store-core' ); ?></small></span>
-			</a>
-		</div>
-	<?php endif; ?>
 	<a class="ds-lp-totop" href="#content" data-ds-totop hidden aria-label="<?php esc_attr_e( 'العودة إلى أعلى الصفحة', 'deco-store-core' ); ?>">
 		<?php echo \DecoStore\Landing\SectionRenderer::icon( 'up' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG. ?>
 	</a>

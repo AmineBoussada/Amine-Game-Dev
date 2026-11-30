@@ -58,7 +58,7 @@ class OrderWidget {
 	 *
 	 * @param int   $product_id Product id.
 	 * @param int   $form_id    Form id (0 = default form).
-	 * @param array $args       preselect (offer id), preview (bool: nothing is sent), cards (from DisplayProvider), product_line (bool).
+	 * @param array $args       preselect (offer id), preview (bool: nothing is sent), cards (from DisplayProvider), product_line (bool), submit_label (string).
 	 * @return string
 	 */
 	public static function render( $product_id, $form_id = 0, array $args = array() ) {
@@ -68,6 +68,7 @@ class OrderWidget {
 				'preview'      => false,
 				'cards'        => null,
 				'product_line' => false,
+				'submit_label' => '',
 			),
 			$args
 		);
@@ -165,6 +166,7 @@ class OrderWidget {
 			array(
 				'preview'       => (bool) $args['preview'],
 				'before_submit' => '<div class="ds-order__top">' . $top . '</div>' . $summary,
+				'submit_label'  => (string) $args['submit_label'],
 				'attrs'         => array(
 					'data-ds-order'   => '1',
 					'data-product'    => (string) $product->get_id(),

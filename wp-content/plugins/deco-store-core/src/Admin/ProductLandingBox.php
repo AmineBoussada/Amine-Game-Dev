@@ -255,7 +255,11 @@ class ProductLandingBox {
 		$published = Repository::published( $product );
 		$cards     = Checkout::selectable_offers( $product->get_parent_id() ? wc_get_product( $product->get_parent_id() ) : $product );
 		$types     = array();
+		$used      = array_column( $config['sections'], 'type' );
 		foreach ( SectionTypes::all() as $id => $def ) {
+			if ( 'cta_band' === $id && ! in_array( 'cta_band', $used, true ) ) {
+				continue; // Retired: one order button per page. Only shown to edit or delete an existing band.
+			}
 			$types[ $id ] = array(
 				'label'    => SectionTypes::labels()[ $id ],
 				'multiple' => $def['multiple'],
@@ -402,10 +406,6 @@ class ProductLandingBox {
 				<tr>
 					<th scope="row"><label for="ds-lp-cta"><?php esc_html_e( 'نص زر الطلب', 'deco-store-core' ); ?></label></th>
 					<td><input type="text" id="ds-lp-cta" name="ds_lp[cta_label]" maxlength="40" class="regular-text" placeholder="<?php esc_attr_e( 'اطلب الآن', 'deco-store-core' ); ?>" value="<?php echo esc_attr( $val( 'cta_label', $config['cta']['label'] ) ); ?>"></td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'الشريط الثابت', 'deco-store-core' ); ?></th>
-					<td><label><input type="checkbox" name="ds_lp[cta_sticky]" value="1" <?php checked( isset( $raw['template'] ) ? ! empty( $raw['cta_sticky'] ) : $config['cta']['sticky'] ); ?>> <?php esc_html_e( 'شريط «اطلب الآن» أسفل الشاشة (يختفي عندما يكون النموذج ظاهراً)', 'deco-store-core' ); ?></label></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="ds-lp-preselect"><?php esc_html_e( 'العرض المختار مسبقاً', 'deco-store-core' ); ?></label></th>

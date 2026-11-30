@@ -96,17 +96,6 @@ class SectionRenderer {
 	}
 
 	/**
-	 * Button that scrolls to the order form.
-	 *
-	 * @param string $label Label.
-	 * @param string $css   Extra class.
-	 * @return string
-	 */
-	private static function to_form( $label, $css = '' ) {
-		return '<a class="ds-lp-btn ' . esc_attr( $css ) . '" href="#ds-lp-order" data-ds-to-form>' . self::icon( 'cart' ) . '<span>' . esc_html( $label ) . '</span></a>';
-	}
-
-	/**
 	 * Render one section ('' when hidden or empty).
 	 *
 	 * @param array $vm      View model.
@@ -145,7 +134,7 @@ class SectionRenderer {
 		if ( $d['show_price'] && '' !== $p['price_html'] ) {
 			$html .= '<p class="ds-lp-hero__price">' . wp_kses_post( $p['price_html'] ) . '</p>';
 		}
-		$html .= self::to_form( $vm['cta'], 'ds-lp-hero__cta' ) . '<p class="ds-lp-fine">' . esc_html__( 'الدفع عند الاستلام', 'deco-store-core' ) . '</p></div>';
+		$html .= '<p class="ds-lp-fine">' . esc_html__( 'الدفع عند الاستلام', 'deco-store-core' ) . '</p></div>';
 		return ( '' !== $img ? '<div class="ds-lp-hero__media">' . $img . '</div>' : '' ) . $html;
 	}
 
@@ -191,6 +180,7 @@ class SectionRenderer {
 				'preview'      => $vm['preview'],
 				'cards'        => $vm['cards'],
 				'product_line' => true,
+				'submit_label' => $vm['cta'],
 			)
 		);
 		return '<div class="ds-lp-order">' . self::title( '' !== $d['title'] ? $d['title'] : __( 'اطلب الآن والدفع عند الاستلام', 'deco-store-core' ), $tid ) . $widget . '</div>';
@@ -302,7 +292,9 @@ class SectionRenderer {
 	 * @return string
 	 */
 	private static function render_cta_band( array $vm, array $d, $tid ) {
-		return self::to_form( '' !== $d['label'] ? $d['label'] : $vm['cta'], 'ds-lp-band' );
+		// Retired: the page has a single order button (the form's, pinned to the screen). Saved bands render nothing.
+		unset( $vm, $d, $tid );
+		return '';
 	}
 
 	/**

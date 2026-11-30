@@ -28,16 +28,23 @@ const setTemplate = (pid, tpl) => execFileSync('php', ['-r', `$_SERVER["HTTP_HOS
     ok(await p.locator('h1').count() === 1, 'one h1');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no horizontal overflow');
     const a1 = await axe(p); ok(a1.length === 0, 'axe (landing, phone): ' + (a1.join(', ') || 'none'));
-    // Sticky bar: hidden at the top, shown after scrolling past the form, hidden again on the form
-    const sticky = p.locator('[data-ds-sticky]');
-    ok(await sticky.evaluate(e => e.classList.contains('is-hidden')), 'sticky bar hidden at the top of the page');
-    await p.locator('.ds-lp-sec--faq').scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
-    ok(!(await sticky.evaluate(e => e.classList.contains('is-hidden'))), 'sticky bar shown further down');
-    await p.screenshot({ path: OUT + '/lp-sticky-phone.png' });
-    await p.locator('.ds-lp-sticky__btn').click(); await p.waitForTimeout(900);
-    ok(await p.locator('#ds-lp-order').evaluate(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'sticky bar scrolls to the order form');
-    ok(await p.evaluate(() => !!document.activeElement.closest('#ds-lp-order')), 'focus moved into the form');
-    ok(await sticky.evaluate(e => e.classList.contains('is-hidden')), 'sticky bar hidden while the form is on screen');
+    // One order button only: the form's, pinned to the bottom of the screen until its place is reached
+    ok(await p.locator('.ds-submit').count() === 1 && await p.locator('[data-ds-sticky], .ds-lp-btn, .ds-lp-band').count() === 0, 'one order button on the page');
+    ok(/اطلب الآن/.test(await p.locator('.ds-submit').innerText()), 'button reads «اطلب الآن»');
+    const dock = p.locator('[data-ds-dock]');
+    const inView = () => p.locator('.ds-submit').evaluate(e => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top >= 0; });
+    await p.waitForTimeout(300);
+    ok(await dock.evaluate(e => e.classList.contains('is-floating')) && await inView(), 'button pinned at the top of the page');
+    await p.screenshot({ path: OUT + '/lp-dock-top-phone.png' });
+    await dock.evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(400);
+    ok(!(await dock.evaluate(e => e.classList.contains('is-floating'))), 'button settles under the form');
+    await p.locator('.ds-lp-sec--faq').scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+    ok(await dock.evaluate(e => e.classList.contains('is-floating')) && await inView(), 'button pinned again after the form');
+    await p.screenshot({ path: OUT + '/lp-dock-after-phone.png' });
+    await p.locator('.ds-submit').click(); await p.waitForTimeout(900);
+    ok(await p.evaluate(() => !!document.activeElement.closest('#ds-lp-order')), 'clicking with an empty form takes the customer to the form');
+    ok(await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); const bar = document.querySelector('.ds-form-actions').getBoundingClientRect(); return r.top >= 0 && (r.bottom <= bar.top + 1 || !document.querySelector('[data-ds-dock]').classList.contains('is-floating')); }), 'focused field not hidden by the button');
+    await p.locator('.ds-errors').evaluate(e => { e.hidden = true; });
     // Offer cards computed on the server
     const best = p.locator('.ds-offer-card.is-best');
     ok(await best.count() === 1 && /3 قطع/.test(await best.innerText()) && /وفّر/.test(await best.innerText()), 'best-saving card marked (3 pieces −20 %)');

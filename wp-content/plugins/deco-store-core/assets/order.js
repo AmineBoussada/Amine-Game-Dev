@@ -282,8 +282,44 @@
 		refresh();
 	}
 
+	/*
+	 * The single order button stays pinned to the bottom of the screen and
+	 * settles in its place under the form when that place scrolls into view.
+	 * Only the first order form on a page floats. Without IntersectionObserver
+	 * the button simply stays under the form.
+	 */
+	function dock( form ) {
+		var box = form.querySelector( '[data-ds-dock]' );
+		if ( ! box || ! ( 'IntersectionObserver' in window ) ) {
+			return;
+		}
+		var actions = box.firstElementChild;
+		var note = box.querySelector( '.ds-form-actions__note' );
+		var set = function ( on ) {
+			box.classList.toggle( 'is-floating', on );
+			document.body.classList.toggle( 'ds-has-dock', on );
+			if ( note ) {
+				note.hidden = ! on;
+			}
+			if ( on ) {
+				var h = actions.offsetHeight + 'px';
+				box.style.setProperty( '--ds-dock-h', h );
+				document.body.style.setProperty( '--ds-dock-h', h );
+			} else {
+				document.body.style.removeProperty( '--ds-dock-h' );
+			}
+		};
+		new IntersectionObserver( function ( entries ) {
+			set( ! entries[ 0 ].isIntersecting );
+		} ).observe( box );
+	}
+
 	function boot() {
-		Array.prototype.forEach.call( document.querySelectorAll( 'form[data-ds-order]' ), setup );
+		var forms = document.querySelectorAll( 'form[data-ds-order]' );
+		Array.prototype.forEach.call( forms, setup );
+		if ( forms.length ) {
+			dock( forms[ 0 ] );
+		}
 	}
 	if ( 'loading' === document.readyState ) {
 		document.addEventListener( 'DOMContentLoaded', boot );

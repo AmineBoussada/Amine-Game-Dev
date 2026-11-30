@@ -26,7 +26,7 @@ class TemplateRegistry {
 	public static function all() {
 		return array(
 			'longform' => array(
-				'order' => array( 'hero', 'reviews', 'order_form', 'pain_points', 'benefits', 'specs', 'before_after', 'cta_band', 'description', 'gallery', 'steps', 'trust', 'faq', 'delivery_info' ),
+				'order' => array( 'hero', 'reviews', 'order_form', 'pain_points', 'benefits', 'specs', 'before_after', 'description', 'gallery', 'steps', 'trust', 'faq', 'delivery_info' ),
 				'class' => 'ds-lp--longform',
 			),
 			'standard' => array(
@@ -34,11 +34,11 @@ class TemplateRegistry {
 				'class' => 'ds-lp--standard',
 			),
 			'promo'    => array(
-				'order' => array( 'hero', 'offers', 'order_form', 'benefits', 'description', 'specs', 'reviews', 'faq', 'cta_band', 'trust' ),
+				'order' => array( 'hero', 'offers', 'order_form', 'benefits', 'description', 'specs', 'reviews', 'faq', 'trust' ),
 				'class' => 'ds-lp--promo',
 			),
 			'premium'  => array(
-				'order' => array( 'hero', 'description', 'gallery', 'before_after', 'specs', 'offers', 'order_form', 'delivery_info', 'faq', 'cta_band' ),
+				'order' => array( 'hero', 'description', 'gallery', 'before_after', 'specs', 'offers', 'order_form', 'delivery_info', 'faq' ),
 				'class' => 'ds-lp--premium',
 			),
 		);

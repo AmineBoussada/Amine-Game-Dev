@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.9.1
+Stable tag: 0.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.9.2 =
+* One order button per page: the order form's «اطلب الآن» button stays pinned to the bottom of the screen and settles under the form when the customer reaches it. The hero button, the separate sticky bar and the «اطلب الآن» band sections are retired (saved bands are kept but no longer shown). Migration 6 renames forms still using the old default label «تأكيد الطلب».
 
 = 0.9.1 =
 * Prices read correctly in Arabic: amounts such as 6 500 no longer show as "500 6" and never split across lines (number kept left-to-right with no-break spaces). Algerian dinar shown as "دج" (filter ds_core_currency_symbol). Spreadsheet exports stay clean.

@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 class Migrator {
 
 	const OPTION  = 'ds_core_db_version';
-	const CURRENT = 5;
+	const CURRENT = 6;
 
 	/**
 	 * Migrations: target version => callable.
@@ -30,6 +30,7 @@ class Migrator {
 			3 => array( __CLASS__, 'migrate_3' ),
 			4 => array( __CLASS__, 'migrate_4' ),
 			5 => array( __CLASS__, 'migrate_5' ),
+			6 => array( __CLASS__, 'migrate_6' ),
 		);
 	}
 
@@ -116,6 +117,30 @@ class Migrator {
 	public static function migrate_5() {
 		if ( function_exists( 'wp_set_options_autoload' ) ) {
 			wp_set_options_autoload( array( self::OPTION, 'ds_default_form_id', 'ds_delivery_settings' ), true );
+		}
+	}
+
+	/**
+	 * Version 6: one order button per page, labelled «اطلب الآن». Forms still on the
+	 * old default label «تأكيد الطلب» get the new one; custom labels are left alone.
+	 *
+	 * @return void
+	 */
+	public static function migrate_6() {
+		$ids = get_posts(
+			array(
+				'post_type'   => \DecoStore\Forms\FormRepository::POST_TYPE,
+				'post_status' => 'any',
+				'numberposts' => -1,
+				'fields'      => 'ids',
+			)
+		);
+		foreach ( $ids as $id ) {
+			$settings = json_decode( (string) get_post_meta( $id, '_ds_settings', true ), true );
+			if ( is_array( $settings ) && isset( $settings['submit_label'] ) && 'تأكيد الطلب' === $settings['submit_label'] ) {
+				$settings['submit_label'] = 'اطلب الآن';
+				update_post_meta( $id, '_ds_settings', wp_slash( wp_json_encode( $settings ) ) );
+			}
 		}
 	}
 }

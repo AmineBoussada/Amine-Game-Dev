@@ -33,7 +33,7 @@ class DefaultForm {
 		};
 		return array(
 			'name'     => __( 'النموذج الافتراضي', 'deco-store-core' ),
-			'settings' => array( 'submit_label' => __( 'تأكيد الطلب', 'deco-store-core' ) ),
+			'settings' => array( 'submit_label' => __( 'اطلب الآن', 'deco-store-core' ) ),
 			'fields'   => array(
 				$field(
 					'full_name',
