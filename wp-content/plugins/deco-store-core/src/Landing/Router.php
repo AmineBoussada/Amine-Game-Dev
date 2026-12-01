@@ -231,6 +231,14 @@ class Router {
 		if ( $preview ) {
 			nocache_headers();
 			add_filter( 'wp_robots', 'wp_robots_no_robots' );
+		} else {
+			add_action(
+				'wp_head',
+				static function () use ( $product, $config ) {
+					OpenGraph::output( $product, $config );
+				},
+				2
+			);
 		}
 	}
 }
