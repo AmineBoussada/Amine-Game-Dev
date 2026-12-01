@@ -77,6 +77,22 @@ class Checkout {
 	}
 
 	/**
+	 * Why a product cannot be sold: `sold_out` when everything else is fine and only the
+	 * stock status (or the owner's "unavailable" setting) blocks it, else `product_unavailable`.
+	 *
+	 * @param \WC_Product|null $product Product or variation.
+	 * @return string
+	 */
+	public static function unavailable_reason( $product ) {
+		if ( ! $product ) {
+			return 'product_unavailable';
+		}
+		$post_id = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
+		$priced  = $product->is_type( 'variable' ) || '' !== $product->get_price();
+		return 'publish' === get_post_status( $post_id ) && $product->is_purchasable() && $priced && ! $product->is_in_stock() ? 'sold_out' : 'product_unavailable';
+	}
+
+	/**
 	 * Resolve the product sold: a simple product, or a variation of the product.
 	 *
 	 * @param int $product_id   Product id.
@@ -88,7 +104,7 @@ class Checkout {
 		if ( ! $parent || ! self::sellable( $parent ) || $parent->is_type( 'variation' ) ) {
 			return array(
 				'product' => null,
-				'error'   => 'product_unavailable',
+				'error'   => self::unavailable_reason( $parent ),
 			);
 		}
 		if ( $parent->is_type( 'variable' ) ) {
@@ -102,7 +118,7 @@ class Checkout {
 			if ( ! $variation->is_purchasable() || '' === $variation->get_price() || ! $variation->is_in_stock() ) {
 				return array(
 					'product' => null,
-					'error'   => 'variation_unavailable',
+					'error'   => 'product_unavailable' === self::unavailable_reason( $variation ) ? 'variation_unavailable' : 'sold_out',
 				);
 			}
 			return array(

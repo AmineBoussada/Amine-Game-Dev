@@ -35,6 +35,7 @@ class StatusChecks {
 			self::check_rtl(),
 			self::check_permalinks(),
 			self::check_delivery(),
+			self::check_sellable(),
 			self::check_elementor(),
 		);
 		return array_values( array_filter( $checks ) );
@@ -193,6 +194,43 @@ class StatusChecks {
 		}
 		/* translators: 1: wilayas, 2: communes. */
 		return self::row( 'delivery', $label, self::OK, sprintf( __( '%1$d ولاية · %2$d بلدية · الأسعار ومنطقة الشحن جاهزة', 'deco-store-core' ), $wilayas, \DecoStore\Delivery\GeoRepository::count( 'commune' ) ) );
+	}
+
+	/**
+	 * Published products customers cannot order: sold out in WooCommerce, or set to "unavailable".
+	 *
+	 * @return array
+	 */
+	private static function check_sellable() {
+		$label = __( 'المنتجات غير القابلة للطلب', 'deco-store-core' );
+		$ids   = array_unique(
+			array_merge(
+				wc_get_products(
+					array(
+						'status'       => 'publish',
+						'stock_status' => 'outofstock',
+						'limit'        => 20,
+						'return'       => 'ids',
+					)
+				),
+				get_posts(
+					array(
+						'post_type'      => 'product',
+						'post_status'    => 'publish',
+						'fields'         => 'ids',
+						'posts_per_page' => 20,
+						'meta_key'       => \DecoStore\Inventory\Availability::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Few products, admin screen only.
+						'meta_value'     => \DecoStore\Inventory\Availability::UNAVAILABLE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+					)
+				)
+			)
+		);
+		if ( ! $ids ) {
+			return self::row( 'sellable', $label, self::OK, __( 'كل المنتجات المنشورة قابلة للطلب.', 'deco-store-core' ) );
+		}
+		$names = array_slice( array_map( 'get_the_title', $ids ), 0, 5 );
+		/* translators: 1: number of products, 2: product names. */
+		return self::row( 'sellable', $label, self::WARN, sprintf( __( '%1$d منتج لا يمكن طلبه الآن (نفدت الكمية أو حالته «غير متاح»): %2$s. الزبون يرى رسالة «نفدت الكمية».', 'deco-store-core' ), count( $ids ), implode( '، ', $names ) ) );
 	}
 
 	/**

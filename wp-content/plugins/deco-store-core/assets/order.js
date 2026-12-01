@@ -136,10 +136,23 @@
 			} ).catch( function () {} );
 		}
 
+		// Nothing can be sent: say why once and stop the form (no point filling it in).
+		function lock( text ) {
+			say( text );
+			Array.prototype.forEach.call( form.elements, function ( el ) {
+				el.disabled = true;
+			} );
+		}
+
 		function loadToken() {
 			return json( rest + 'token?product=' + productId + '&form=' + formId, 'GET' ).then( function ( res ) {
 				if ( 200 === res.status && res.data.token ) {
 					token = res.data.token;
+				} else if ( 429 === res.status ) {
+					say( t.too_many );
+					button.disabled = true;
+				} else if ( res.data && 'sold_out' === res.data.error ) {
+					lock( t.sold_out );
 				} else {
 					say( t.unavailable );
 					button.disabled = true;
@@ -231,7 +244,9 @@
 					say( t.expired );
 					return;
 				}
-				if ( 'out_of_stock' === d.error ) {
+				if ( 'sold_out' === d.error ) {
+					lock( t.sold_out );
+				} else if ( 'out_of_stock' === d.error ) {
 					say( t.out_of_stock );
 				} else if ( 'choose_variation' === d.error ) {
 					say( t.choose_variation );

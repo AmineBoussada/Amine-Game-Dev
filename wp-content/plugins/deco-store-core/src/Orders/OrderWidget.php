@@ -47,6 +47,7 @@ class OrderWidget {
 			'expired'          => __( 'انتهت صلاحية الصفحة. حدّثنا البيانات، اضغط مرة أخرى للتأكيد.', 'deco-store-core' ),
 			'too_many'         => __( 'محاولات كثيرة. انتظر بضع دقائق ثم أعد المحاولة.', 'deco-store-core' ),
 			'unavailable'      => __( 'هذا المنتج غير متاح للطلب حالياً.', 'deco-store-core' ),
+			'sold_out'         => __( 'نفدت الكمية من هذا المنتج.', 'deco-store-core' ),
 			'network'          => __( 'تعذّر الاتصال. تحقق من الإنترنت ثم اضغط مرة أخرى (لن يُسجَّل الطلب مرتين).', 'deco-store-core' ),
 			'server'           => __( 'حدث خطأ أثناء تسجيل الطلب. أعد المحاولة. رقم المرجع:', 'deco-store-core' ),
 			'rejected'         => __( 'تعذّر قبول الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى.', 'deco-store-core' ),
@@ -96,7 +97,8 @@ class OrderWidget {
 			return '';
 		}
 		if ( ! Checkout::sellable( $product ) || ! ( $product->is_type( 'simple' ) || $product->is_type( 'variable' ) ) ) {
-			return '<div class="ds-order ds-order--unavailable"><p>' . esc_html( self::messages()['unavailable'] ) . '</p></div>';
+			$reason = 'sold_out' === Checkout::unavailable_reason( $product ) ? 'sold_out' : 'unavailable';
+			return '<div class="ds-order ds-order--unavailable"><p>' . esc_html( self::messages()[ $reason ] ) . '</p></div>';
 		}
 		wp_enqueue_script(
 			'ds-core-order',

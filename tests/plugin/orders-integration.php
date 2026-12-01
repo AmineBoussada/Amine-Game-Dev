@@ -270,7 +270,7 @@ $sold_out = wc_get_product( $pid );
 $sold_out->set_stock_quantity( 0 );
 $sold_out->save();
 $r = submit( body() );
-check( 409 === $r['status'] && 'product_unavailable' === $r['body']['error'], 'sold-out product refused' );
+check( 409 === $r['status'] && 'sold_out' === $r['body']['error'], 'sold-out product refused (reason: sold_out)' );
 $sold_out->set_stock_quantity( 30 );
 $sold_out->save();
 $r = submit( body( array( 'token' => token_for( $vid ), 'product_id' => $vid ) ) );

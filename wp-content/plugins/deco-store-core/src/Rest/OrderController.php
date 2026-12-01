@@ -142,7 +142,7 @@ class OrderController {
 		$product = wc_get_product( (int) $request['product'] );
 		$form    = FormRepository::get( (int) $request['form'] );
 		if ( ! $product || ! Checkout::sellable( $product ) || ! $form ) {
-			return self::respond( array( 'error' => 'product_unavailable' ), 404 );
+			return self::respond( array( 'error' => Checkout::unavailable_reason( $product ) ), 404 );
 		}
 		return self::respond( array( 'token' => Checkout::issue_token( $product->get_id(), $form['id'] ) ) );
 	}

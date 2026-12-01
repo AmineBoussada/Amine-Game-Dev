@@ -9,13 +9,18 @@ msgstr ""
 msgid "%1$d سطر بلا سعر شراء (مبيعاتها %2$s) لم تدخل في الهامش. أضف سعر الشراء في شاشة المنتج؛ الطلبات القديمة تبقى كما هي."
 msgstr ""
 
+#. translators: 1: number of products, 2: product names.
+#: src/Admin/StatusChecks.php:233
+msgid "%1$d منتج لا يمكن طلبه الآن (نفدت الكمية أو حالته «غير متاح»): %2$s. الزبون يرى رسالة «نفدت الكمية»."
+msgstr ""
+
 #. translators: 1: wilayas, 2: communes.
 #: src/Admin/DeliveryPage.php:546
 msgid "%1$d ولاية · %2$d بلدية"
 msgstr ""
 
 #. translators: 1: wilayas, 2: communes.
-#: src/Admin/StatusChecks.php:195
+#: src/Admin/StatusChecks.php:196
 msgid "%1$d ولاية · %2$d بلدية · الأسعار ومنطقة الشحن جاهزة"
 msgstr ""
 
@@ -154,20 +159,20 @@ msgstr ""
 msgid "Déco Store — لوحة التحكم"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:205
+#: src/Admin/StatusChecks.php:243
 msgid "Elementor"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:208
+#: src/Admin/StatusChecks.php:246
 msgid "Elementor المجاني مفعّل (للمحتوى والصفحات العامة فقط)."
 msgstr ""
 
-#: src/Admin/StatusChecks.php:209
+#: src/Admin/StatusChecks.php:247
 msgid "Elementor غير مفعّل. المتجر يعمل بالكامل بدونه."
 msgstr ""
 
 #. translators: 1: PHP version, 2: WordPress version, 3: WooCommerce version.
-#: src/Admin/StatusChecks.php:71
+#: src/Admin/StatusChecks.php:72
 msgid "PHP %1$s · ووردبريس %2$s · ووكومرس %3$s"
 msgstr ""
 
@@ -304,7 +309,7 @@ msgstr ""
 msgid "أقل مجموع للمنتجات"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:192
+#: src/Admin/StatusChecks.php:193
 msgid "أنشئ منطقة الشحن من Déco Store ← التوصيل ← الإعدادات."
 msgstr ""
 
@@ -464,7 +469,7 @@ msgstr ""
 msgid "إيقاف"
 msgstr ""
 
-#: src/Orders/OrderWidget.php:209
+#: src/Orders/OrderWidget.php:211
 msgid "ابتداءً من"
 msgstr ""
 
@@ -488,11 +493,11 @@ msgstr ""
 msgid "اختبر السعر الذي سيظهر للعميل. هذه الصفحة لا تغيّر أي بيانات."
 msgstr ""
 
-#: src/Forms/FormRenderer.php:40 src/Forms/FormRenderer.php:211 src/Orders/OrderWidget.php:122
+#: src/Forms/FormRenderer.php:40 src/Forms/FormRenderer.php:211 src/Orders/OrderWidget.php:124
 msgid "اختر"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:170
+#: src/Admin/StatusChecks.php:171
 msgid "اختر «اسم المقالة» من الإعدادات ← الروابط الدائمة."
 msgstr ""
 
@@ -500,7 +505,7 @@ msgstr ""
 msgid "اختر «حسب شرط» لكن لم تُضَف أي قاعدة"
 msgstr ""
 
-#: src/Orders/OrderWidget.php:141
+#: src/Orders/OrderWidget.php:143
 msgid "اختر العرض"
 msgstr ""
 
@@ -684,7 +689,7 @@ msgstr ""
 msgid "الأقسام"
 msgstr ""
 
-#: src/Orders/OrderWidget.php:147 src/Landing/SectionRenderer.php:204
+#: src/Orders/OrderWidget.php:149 src/Landing/SectionRenderer.php:204
 msgid "الأكثر توفيراً"
 msgstr ""
 
@@ -712,16 +717,16 @@ msgstr ""
 msgid "الإجمالي عند الاستلام"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:69
+#: src/Admin/StatusChecks.php:70
 msgid "الإصدارات"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:98
+#: src/Admin/StatusChecks.php:99
 msgid "الإضافة غير معلنة كمتوافقة مع HPOS."
 msgstr ""
 
 #. translators: %s: HPOS state.
-#: src/Admin/StatusChecks.php:96
+#: src/Admin/StatusChecks.php:97
 msgid "الإضافة متوافقة مع HPOS · الحالة: %s"
 msgstr ""
 
@@ -854,7 +859,7 @@ msgstr ""
 msgid "التموين: %1$s ← %2$s"
 msgstr ""
 
-#: src/Admin/DeliveryPage.php:44 src/Admin/DeliveryPage.php:45 src/Admin/DashboardPage.php:203 src/Admin/StatusChecks.php:179 src/Admin/OffersPage.php:748
+#: src/Admin/DeliveryPage.php:44 src/Admin/DeliveryPage.php:45 src/Admin/DashboardPage.php:203 src/Admin/StatusChecks.php:180 src/Admin/OffersPage.php:748
 msgid "التوصيل"
 msgstr ""
 
@@ -866,7 +871,7 @@ msgstr ""
 msgid "التوصيل غير متاح لهذه المنطقة (معطّل صراحةً)."
 msgstr ""
 
-#: src/Orders/Checkout.php:488
+#: src/Orders/Checkout.php:504
 msgid "التوصيل غير متاح لهذه المنطقة بهذه الطريقة. اختر طريقة أو منطقة أخرى."
 msgstr ""
 
@@ -966,7 +971,7 @@ msgstr ""
 msgid "الدفع"
 msgstr ""
 
-#: src/Forms/FormRenderer.php:100 src/Admin/StatusChecks.php:107 src/Orders/OrderFactory.php:165 src/Landing/SectionRenderer.php:137 src/Landing/SectionRenderer.php:325
+#: src/Forms/FormRenderer.php:100 src/Admin/StatusChecks.php:108 src/Orders/OrderFactory.php:165 src/Landing/SectionRenderer.php:137 src/Landing/SectionRenderer.php:325
 msgid "الدفع عند الاستلام"
 msgstr ""
 
@@ -982,7 +987,7 @@ msgstr ""
 msgid "الرمز"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:166
+#: src/Admin/StatusChecks.php:167
 msgid "الروابط الدائمة"
 msgstr ""
 
@@ -1007,7 +1012,7 @@ msgstr ""
 msgid "السطر %d"
 msgstr ""
 
-#: src/Admin/DeliveryPage.php:781 src/Orders/OrderWidget.php:33 src/Orders/OrderWidget.php:209
+#: src/Admin/DeliveryPage.php:781 src/Orders/OrderWidget.php:33 src/Orders/OrderWidget.php:211
 msgid "السعر"
 msgstr ""
 
@@ -1140,7 +1145,7 @@ msgstr ""
 msgid "العروض والتوفير في المقدمة مباشرة تحت الواجهة."
 msgstr ""
 
-#: src/Admin/StatusChecks.php:124
+#: src/Admin/StatusChecks.php:125
 msgid "العملة"
 msgstr ""
 
@@ -1198,7 +1203,7 @@ msgstr ""
 msgid "الفرق"
 msgstr ""
 
-#: src/Admin/ProductLandingBox.php:365 src/Admin/ProductLandingBox.php:368 src/Admin/StatusChecks.php:139
+#: src/Admin/ProductLandingBox.php:365 src/Admin/ProductLandingBox.php:368 src/Admin/StatusChecks.php:140
 msgid "القالب"
 msgstr ""
 
@@ -1274,11 +1279,11 @@ msgstr ""
 msgid "الكمية يجب أن تكون عدداً صحيحاً موجباً."
 msgstr ""
 
-#: src/Admin/StatusChecks.php:157
+#: src/Admin/StatusChecks.php:158
 msgid "اللغة الحالية ليست RTL. اضبط لغة الموقع على العربية من الإعدادات ← عام."
 msgstr ""
 
-#: src/Admin/StatusChecks.php:152
+#: src/Admin/StatusChecks.php:153
 msgid "اللغة والاتجاه"
 msgstr ""
 
@@ -1438,6 +1443,10 @@ msgstr ""
 msgid "المنتجات المرتبطة"
 msgstr ""
 
+#: src/Admin/StatusChecks.php:205
+msgid "المنتجات غير القابلة للطلب"
+msgstr ""
+
 #: src/Admin/DeliveryPage.php:652 src/Admin/DeliveryPage.php:702
 msgid "المنطقة"
 msgstr ""
@@ -1526,7 +1535,7 @@ msgstr ""
 msgid "النموذج غير موجود."
 msgstr ""
 
-#: src/Admin/OffersPage.php:300 src/Orders/OrderWidget.php:121
+#: src/Admin/OffersPage.php:300 src/Orders/OrderWidget.php:123
 msgid "النوع"
 msgstr ""
 
@@ -1611,7 +1620,7 @@ msgid "انتهى"
 msgstr ""
 
 #. translators: 1: terms of sale link, 2: privacy policy link.
-#: src/Orders/OrderWidget.php:70
+#: src/Orders/OrderWidget.php:71
 msgid "بإرسال الطلب فأنت توافق على %1$s و%2$s."
 msgstr ""
 
@@ -1643,7 +1652,7 @@ msgstr ""
 msgid "بدون شريط: يعمل دائماً. تأكد أن هذا يناسب القانون في بلدك"
 msgstr ""
 
-#: src/Orders/OrderWidget.php:142
+#: src/Orders/OrderWidget.php:144
 msgid "بدون عرض"
 msgstr ""
 
@@ -1667,7 +1676,7 @@ msgstr ""
 msgid "بلا اختيار = كل الولايات. اضغط Ctrl للاختيار المتعدد."
 msgstr ""
 
-#: src/Admin/StatusChecks.php:113
+#: src/Admin/StatusChecks.php:114
 msgid "بوابة الدفع عند الاستلام مفعّلة."
 msgstr ""
 
@@ -1732,7 +1741,7 @@ msgstr ""
 msgid "تحريك للأعلى"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:85
+#: src/Admin/StatusChecks.php:86
 msgid "تخزين الطلبات (HPOS)"
 msgstr ""
 
@@ -1784,7 +1793,7 @@ msgstr ""
 msgid "تعديل يدوي"
 msgstr ""
 
-#: src/Orders/OrderWidget.php:50
+#: src/Orders/OrderWidget.php:51
 msgid "تعذّر الاتصال. تحقق من الإنترنت ثم اضغط مرة أخرى (لن يُسجَّل الطلب مرتين)."
 msgstr ""
 
@@ -1804,15 +1813,15 @@ msgstr ""
 msgid "تعذّر تغيير الحالة (العرض غير صالح؟ افتحه وصحّحه)."
 msgstr ""
 
-#: src/Orders/OrderWidget.php:52
+#: src/Orders/OrderWidget.php:53
 msgid "تعذّر قبول الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى."
 msgstr ""
 
-#: src/Admin/StatusChecks.php:109
+#: src/Admin/StatusChecks.php:110
 msgid "تعذّر قراءة بوابات الدفع."
 msgstr ""
 
-#: src/Admin/StatusChecks.php:87
+#: src/Admin/StatusChecks.php:88
 msgid "تعذّر قراءة حالة HPOS من ووكومرس."
 msgstr ""
 
@@ -2070,7 +2079,7 @@ msgstr ""
 msgid "تنبيه:"
 msgstr ""
 
-#: src/Orders/Checkout.php:626
+#: src/Orders/Checkout.php:642
 msgid "تنبيه: نفد المخزون أثناء إنشاء هذا الطلب (طلبان في نفس اللحظة). تحقق من التوفر قبل الشحن."
 msgstr ""
 
@@ -2123,7 +2132,7 @@ msgstr ""
 msgid "جارٍ التحميل…"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:181
+#: src/Admin/StatusChecks.php:182
 msgid "جداول التوصيل غير موجودة. أعد تفعيل الإضافة."
 msgstr ""
 
@@ -2164,7 +2173,7 @@ msgstr ""
 msgid "حد التوصيل المجاني غير صالح: اكتب مبلغاً أكبر من صفر أو اتركه فارغاً. تم حفظ باقي الإعدادات."
 msgstr ""
 
-#: src/Orders/OrderWidget.php:51
+#: src/Orders/OrderWidget.php:52
 msgid "حدث خطأ أثناء تسجيل الطلب. أعد المحاولة. رقم المرجع:"
 msgstr ""
 
@@ -2454,7 +2463,7 @@ msgstr ""
 msgid "روابط سريعة"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:168
+#: src/Admin/StatusChecks.php:169
 msgid "روابط مقروءة مفعّلة."
 msgstr ""
 
@@ -2836,7 +2845,7 @@ msgid "على أي منتجات؟"
 msgstr ""
 
 #. translators: %s: currency code.
-#: src/Admin/StatusChecks.php:130
+#: src/Admin/StatusChecks.php:131
 msgid "عملة المتجر الحالية %s. المتجر جزائري، تحقق من أنها مقصودة."
 msgstr ""
 
@@ -2928,7 +2937,7 @@ msgstr ""
 msgid "غير مخدومة"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:93
+#: src/Admin/StatusChecks.php:94
 msgid "غير مفعّل (التخزين التقليدي)"
 msgstr ""
 
@@ -2952,11 +2961,11 @@ msgstr ""
 msgid "فترة مخصصة"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:115
+#: src/Admin/StatusChecks.php:116
 msgid "فعّل «الدفع عند الاستلام» من ووكومرس ← الإعدادات ← الدفع. الطلبات تستخدمه."
 msgstr ""
 
-#: src/Admin/StatusChecks.php:143
+#: src/Admin/StatusChecks.php:144
 msgid "فعّل قالب Déco Store Child (قالب فرعي من Hello Elementor)."
 msgstr ""
 
@@ -2984,7 +2993,7 @@ msgstr ""
 msgid "قاعدة مخصصة"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:141
+#: src/Admin/StatusChecks.php:142
 msgid "قالب Déco Store Child مفعّل."
 msgstr ""
 
@@ -3056,6 +3065,10 @@ msgstr ""
 msgid "كل المنتجات"
 msgstr ""
 
+#: src/Admin/StatusChecks.php:229
+msgid "كل المنتجات المنشورة قابلة للطلب."
+msgstr ""
+
 #: src/Admin/SuppliersPage.php:326 src/Admin/ReportsPage.php:541
 msgid "كل الموردين"
 msgstr ""
@@ -3080,7 +3093,7 @@ msgstr ""
 msgid "كيف نستعمل بياناتك"
 msgstr ""
 
-#: src/Orders/Checkout.php:443
+#: src/Orders/Checkout.php:459
 msgid "لا"
 msgstr ""
 
@@ -3092,7 +3105,7 @@ msgstr ""
 msgid "لا أوافق"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:189
+#: src/Admin/StatusChecks.php:190
 msgid "لا توجد أسعار توصيل بعد (Déco Store ← التوصيل ← الأسعار)."
 msgstr ""
 
@@ -3282,7 +3295,7 @@ msgstr ""
 msgid "لم تُحفظ هذه القيم لأنها ليست مبالغ صالحة: %s"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:185
+#: src/Admin/StatusChecks.php:186
 msgid "لم تُستورد الولايات بعد (Déco Store ← التوصيل ← الولايات والبلديات)."
 msgstr ""
 
@@ -3556,7 +3569,7 @@ msgstr ""
 msgid "مفتاح الحقل مكرر"
 msgstr ""
 
-#: src/Admin/DeliveryPage.php:716 src/Admin/StatusChecks.php:93 src/Offers/OfferText.php:39
+#: src/Admin/DeliveryPage.php:716 src/Admin/StatusChecks.php:94 src/Offers/OfferText.php:39
 msgid "مفعّل"
 msgstr ""
 
@@ -3827,8 +3840,12 @@ msgstr ""
 msgid "نصف"
 msgstr ""
 
-#: src/Orders/Checkout.php:443
+#: src/Orders/Checkout.php:459
 msgid "نعم"
+msgstr ""
+
+#: src/Orders/OrderWidget.php:50
+msgid "نفدت الكمية من هذا المنتج."
 msgstr ""
 
 #: src/Admin/InventoryPage.php:240
@@ -3924,7 +3941,7 @@ msgid "وصف الصورة (إلزامي)"
 msgstr ""
 
 #. translators: %s: amount saved.
-#: src/Orders/OrderWidget.php:152 src/Landing/SectionRenderer.php:207
+#: src/Orders/OrderWidget.php:154 src/Landing/SectionRenderer.php:207
 msgid "وفّر %s"
 msgstr ""
 
@@ -3971,7 +3988,7 @@ msgstr ""
 msgid "يتطلب Déco Store Core ووكومرس %s أو أحدث."
 msgstr ""
 
-#: src/Orders/OrderWidget.php:179
+#: src/Orders/OrderWidget.php:181
 msgid "يتطلب الطلب تفعيل JavaScript في المتصفح."
 msgstr ""
 
