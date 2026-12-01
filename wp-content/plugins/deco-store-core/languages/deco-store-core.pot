@@ -102,7 +102,7 @@ msgstr ""
 msgid "+%d بلا سعر شراء"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:305
+#: src/Admin/SettingsPage.php:362
 msgid "Cloudflare (CF-Connecting-IP)"
 msgstr ""
 
@@ -110,7 +110,7 @@ msgstr ""
 msgid "Déco Store"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:53
+#: src/Admin/SettingsPage.php:54
 msgid "Déco Store — الإعدادات"
 msgstr ""
 
@@ -120,6 +120,10 @@ msgstr ""
 
 #: src/Admin/DeliveryPage.php:361 src/Delivery/ShippingMethod.php:29 src/Delivery/ShippingMethod.php:36
 msgid "Déco Store — التوصيل"
+msgstr ""
+
+#: src/Admin/LegalPage.php:117
+msgid "Déco Store — الصفحات القانونية"
 msgstr ""
 
 #: src/Admin/OffersPage.php:210
@@ -183,7 +187,7 @@ msgstr ""
 msgid "آخر رصيد في السجل"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:172
+#: src/Admin/SettingsPage.php:229
 msgid "آخر عملية شراء مستلمة"
 msgstr ""
 
@@ -248,7 +252,11 @@ msgstr ""
 msgid "أعمدة ناقصة في السطر الأول: %s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:55
+#: src/Admin/SettingsPage.php:188
+msgid "أقبل الاسترجاع والتبديل"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:56
 msgid "أقسام الإعدادات"
 msgstr ""
 
@@ -272,11 +280,11 @@ msgstr ""
 msgid "أقسام الموردين"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:226
+#: src/Admin/SettingsPage.php:283
 msgid "أقصى عدد هدايا في الطلب"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:285
+#: src/Admin/SettingsPage.php:342
 msgid "أقصى محاولات طلب من نفس الشبكة (كل 10 دقائق)"
 msgstr ""
 
@@ -324,7 +332,7 @@ msgstr ""
 msgid "إجمالي الخصومات الممنوحة"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:281
+#: src/Admin/SettingsPage.php:338
 msgid "إذا طلب نفس رقم الهاتف نفس المنتج خلال هذه المدة يُسجَّل الطلب مع علامة «طلب مكرر محتمل» لتراجعه. لا يُرفض أي طلب. 0 = إيقاف."
 msgstr ""
 
@@ -408,6 +416,10 @@ msgstr ""
 msgid "إنشاء"
 msgstr ""
 
+#: src/Admin/LegalPage.php:172
+msgid "إنشاء الصفحات (مسودات) أو تحديث نصوصها"
+msgstr ""
+
 #: src/Admin/InventoryPage.php:649
 msgid "إنشاء عملية شراء"
 msgstr ""
@@ -440,7 +452,11 @@ msgstr ""
 msgid "اتركه فارغاً لإيقافه. يُطبَّق على كل الطرق والمناطق المخدومة فقط."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:123
+#: src/Legal/Templates.php:52
+msgid "اتصل بنا"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:126
 msgid "احذف إعدادات الإضافة وصلاحياتها نهائياً"
 msgstr ""
 
@@ -524,7 +540,7 @@ msgstr ""
 msgid "اربط المنتجات من شاشة المنتج، تبويب «المورد والتكلفة»."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:208
+#: src/Admin/SettingsPage.php:265
 msgid "استخدام صفحة الهبوط لكل المنتجات"
 msgstr ""
 
@@ -576,6 +592,10 @@ msgstr ""
 msgid "اسم المورد مطلوب."
 msgstr ""
 
+#: src/Legal/Templates.php:28
+msgid "اسم النشاط التجاري"
+msgstr ""
+
 #: src/Admin/FormsPage.php:406 src/Admin/FormsPage.php:407 src/Admin/FormsPage.php:437
 msgid "اسم النموذج"
 msgstr ""
@@ -602,6 +622,10 @@ msgstr ""
 
 #: src/Admin/FormsPage.php:154
 msgid "اكتب اسماً للنموذج الجديد."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:214
+msgid "اكتب المدة كما تعدها فعلاً. لا نكتب أي مدة من عندنا."
 msgstr ""
 
 #: src/Landing/ViewModel.php:121
@@ -693,7 +717,7 @@ msgstr ""
 msgid "الإيرادات في اليوم"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:304
+#: src/Admin/SettingsPage.php:361
 msgid "الاتصال المباشر (افتراضي، بدون وسيط)"
 msgstr ""
 
@@ -709,7 +733,7 @@ msgstr ""
 msgid "الاستلام من مكتب التوصيل"
 msgstr ""
 
-#: src/Admin/SuppliersPage.php:332 src/Admin/FormsPage.php:97
+#: src/Legal/Templates.php:137 src/Legal/Templates.php:150 src/Admin/SuppliersPage.php:332 src/Admin/FormsPage.php:97
 msgid "الاسم"
 msgstr ""
 
@@ -721,7 +745,11 @@ msgstr ""
 msgid "الاسم الكامل"
 msgstr ""
 
-#: src/Admin/SuppliersPage.php:334
+#: src/Legal/Templates.php:150 src/Admin/SettingsPage.php:203
+msgid "البائع"
+msgstr ""
+
+#: src/Legal/Templates.php:31 src/Legal/Templates.php:137 src/Legal/Templates.php:150 src/Legal/Templates.php:160 src/Legal/Templates.php:173
 msgid "البريد الإلكتروني"
 msgstr ""
 
@@ -747,6 +775,10 @@ msgstr ""
 
 #: src/Admin/DashboardPage.php:95
 msgid "البند"
+msgstr ""
+
+#: src/Legal/Templates.php:138
+msgid "البيانات التي نجمعها"
 msgstr ""
 
 #: src/Admin/SuppliersPage.php:571 src/Admin/DashboardPage.php:184 src/Admin/InventoryPage.php:551 src/Admin/InventoryPage.php:685
@@ -894,8 +926,16 @@ msgstr ""
 msgid "الخيارات: سطر لكل خيار. الصيغة value|العنوان أو العنوان فقط"
 msgstr ""
 
+#: src/Legal/Templates.php:169
+msgid "الدفع"
+msgstr ""
+
 #: src/Forms/FormRenderer.php:98 src/Admin/StatusChecks.php:107 src/Orders/OrderFactory.php:161 src/Landing/SectionRenderer.php:137 src/Landing/SectionRenderer.php:325
 msgid "الدفع عند الاستلام"
+msgstr ""
+
+#: src/Legal/Templates.php:169
+msgid "الدفع عند الاستلام: تدفع ثمن الطلب وتكلفة التوصيل عند استلامه."
 msgstr ""
 
 #: src/Admin/InventoryPage.php:551
@@ -963,12 +1003,24 @@ msgstr ""
 msgid "الشركة"
 msgstr ""
 
+#: src/Legal/Templates.php:158
+msgid "الشروط"
+msgstr ""
+
 #: src/Admin/OffersPage.php:567
 msgid "الشروط (اختيارية)"
 msgstr ""
 
 #: src/Reports/Range.php:32
 msgid "الشهر الماضي"
+msgstr ""
+
+#: src/Legal/Pages.php:175 src/Admin/LegalPage.php:40 src/Admin/LegalPage.php:40
+msgid "الصفحات القانونية"
+msgstr ""
+
+#: src/Admin/LegalPage.php:127
+msgid "الصفحة"
 msgstr ""
 
 #: src/Admin/ProductLandingBox.php:296
@@ -990,6 +1042,10 @@ msgstr ""
 #. translators: %s: order number.
 #: src/Admin/InventoryPage.php:515
 msgid "الطلب #%s"
+msgstr ""
+
+#: src/Legal/Templates.php:151
+msgid "الطلب والدفع"
 msgstr ""
 
 #: src/Admin/ProductLandingBox.php:392
@@ -1060,7 +1116,7 @@ msgstr ""
 msgid "العناصر"
 msgstr ""
 
-#: src/Forms/DefaultForm.php:90 src/Admin/SuppliersPage.php:335 src/Admin/FormsPage.php:275 src/Admin/ProductLandingBox.php:298 src/Admin/ProductLandingBox.php:304
+#: src/Legal/Templates.php:137 src/Legal/Templates.php:150 src/Legal/Templates.php:173 src/Forms/DefaultForm.php:90 src/Admin/SuppliersPage.php:335
 msgid "العنوان"
 msgstr ""
 
@@ -1210,7 +1266,7 @@ msgstr ""
 msgid "المبيعات (بعد الخصم)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:173
+#: src/Admin/SettingsPage.php:230
 msgid "المتوسط المرجّح لكل المشتريات المستلمة"
 msgstr ""
 
@@ -1280,6 +1336,10 @@ msgstr ""
 
 #: src/Landing/SectionTypes.php:253
 msgid "المشاكل التي يحلها المنتج"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:202
+msgid "المشتري"
 msgstr ""
 
 #: src/Admin/SuppliersPage.php:255
@@ -1434,7 +1494,7 @@ msgstr ""
 msgid "النوع"
 msgstr ""
 
-#: src/Admin/SuppliersPage.php:286 src/Admin/SuppliersPage.php:333
+#: src/Legal/Templates.php:137 src/Legal/Templates.php:150 src/Legal/Templates.php:160 src/Legal/Templates.php:173 src/Admin/SuppliersPage.php:286
 msgid "الهاتف"
 msgstr ""
 
@@ -1514,6 +1574,10 @@ msgstr ""
 msgid "انتهى"
 msgstr ""
 
+#: src/Legal/Templates.php:152
+msgid "بإرسال نموذج الطلب تؤكد أن المعلومات التي كتبتها صحيحة وأنك ترغب في شراء المنتج بالسعر المعروض."
+msgstr ""
+
 #: src/Admin/DashboardPage.php:141
 msgid "بانتظار التأكيد (معلّق)"
 msgstr ""
@@ -1546,7 +1610,7 @@ msgstr ""
 msgid "بعد"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:295
+#: src/Admin/SettingsPage.php:352
 msgid "بعدها تُجدَّد الصفحة تلقائياً عند الضغط على زر الطلب."
 msgstr ""
 
@@ -1564,6 +1628,10 @@ msgstr ""
 
 #: src/Offers/OfferText.php:102
 msgid "بيانات الطلب غير صالحة"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:35
+msgid "بيانات النشاط"
 msgstr ""
 
 #: src/Admin/FormsPage.php:197
@@ -1631,7 +1699,7 @@ msgstr ""
 msgid "تسجيل الشراء"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:113
+#: src/Admin/SettingsPage.php:116
 msgid "تسجيل رسائل التشخيص (ووكومرس ← الحالة ← السجلات، المصدر deco-store)"
 msgstr ""
 
@@ -1647,7 +1715,7 @@ msgstr ""
 msgid "تصنيفات محددة"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:274
+#: src/Admin/SettingsPage.php:331
 msgid "تظهر للعميل بعد الطلب (مثلاً متى ستتصل به). اتركها فارغة لنص محايد: «تم تسجيل طلبك بنجاح. الدفع يكون نقداً عند الاستلام.»"
 msgstr ""
 
@@ -1657,6 +1725,10 @@ msgstr ""
 
 #: src/Admin/FormsPage.php:292 src/Admin/FormsPage.php:391 src/Admin/ProductLandingBox.php:276 src/Admin/OffersPage.php:340
 msgid "تعديل"
+msgstr ""
+
+#: src/Admin/LegalPage.php:124
+msgid "تعديل بيانات النشاط"
 msgstr ""
 
 #: src/Inventory/Ledger.php:52
@@ -1703,7 +1775,7 @@ msgstr ""
 msgid "تعذّرت قراءة بيانات الأقسام."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:125
+#: src/Admin/SettingsPage.php:128
 msgid "تعطيل الإضافة لا يحذف شيئاً. الطلبات تبقى دائماً في ووكومرس."
 msgstr ""
 
@@ -1754,6 +1826,10 @@ msgstr ""
 msgid "تكلفة البضاعة المباعة"
 msgstr ""
 
+#: src/Legal/Templates.php:159
+msgid "تكلفة شحن الإرجاع"
+msgstr ""
+
 #. translators: %d: number of lines.
 #: src/Admin/InventoryPage.php:119
 msgid "تم إلغاء %d من سطور الشراء."
@@ -1761,6 +1837,10 @@ msgstr ""
 
 #: src/Admin/SuppliersPage.php:155
 msgid "تم إلغاء سطر الشراء."
+msgstr ""
+
+#: src/Admin/LegalPage.php:119
+msgid "تم إنشاء الصفحات كمسودات أو تحديثها. الصفحات التي عدّلتَ نصها بنفسك لم تُمسّ."
 msgstr ""
 
 #: src/Admin/FormsPage.php:161
@@ -1929,7 +2009,7 @@ msgstr ""
 msgid "تنبيه"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:278
+#: src/Admin/SettingsPage.php:335
 msgid "تنبيه الطلب المكرر (ساعات)"
 msgstr ""
 
@@ -1961,6 +2041,11 @@ msgstr ""
 msgid "توصيل مجاني ابتداءً من"
 msgstr ""
 
+#. translators: %s: business name.
+#: src/Legal/Templates.php:136
+msgid "توضح هذه السياسة كيف يتعامل %s مع بياناتك عندما تطلب منتجاً من هذا الموقع."
+msgstr ""
+
 #: src/Admin/OffersPage.php:760
 msgid "توفير"
 msgstr ""
@@ -1971,6 +2056,10 @@ msgstr ""
 
 #: src/Admin/OffersPage.php:531
 msgid "تُضاف بسعر صفر. إن لم تتوفر في المخزون لا يُطبَّق العرض."
+msgstr ""
+
+#: src/Legal/Templates.php:151
+msgid "تُعرض أسعار المنتجات بالدينار الجزائري. يظهر سعر التوصيل في نموذج الطلب قبل التأكيد. الدفع عند الاستلام فقط: لا يُطلب منك أي مبلغ قبل استلام الطلب."
 msgstr ""
 
 #: src/Orders/OrderWidget.php:43
@@ -1993,7 +2082,7 @@ msgstr ""
 msgid "جرّب أي طلب لترى أي عروض انطبقت ولماذا رُفض غيرها. المحاكي يستعمل نفس المحرك الذي سيحسب الطلبات الحقيقية، ولا يحفظ شيئاً."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:253 src/Admin/SettingsPage.php:256
+#: src/Admin/SettingsPage.php:310 src/Admin/SettingsPage.php:313
 msgid "حالة الطلب الجديد"
 msgstr ""
 
@@ -2010,7 +2099,7 @@ msgstr ""
 msgid "حالة النظام وقائمة الإعداد. لا تغيّر هذه الصفحة أي بيانات."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:233
+#: src/Admin/SettingsPage.php:290
 msgid "حد أدنى لسعر السطر (٪ من السعر الأصلي)"
 msgstr ""
 
@@ -2042,7 +2131,7 @@ msgstr ""
 msgid "حزمة منتجات"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:177 src/Admin/SettingsPage.php:180
+#: src/Admin/SettingsPage.php:234 src/Admin/SettingsPage.php:237
 msgid "حساب سعر الشراء الحالي"
 msgstr ""
 
@@ -2086,7 +2175,7 @@ msgstr ""
 msgid "حفظ الإعدادات"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:93 src/Admin/InventoryPage.php:419
+#: src/Admin/SettingsPage.php:96 src/Admin/InventoryPage.php:419
 msgid "حفظ التغييرات"
 msgstr ""
 
@@ -2115,15 +2204,19 @@ msgstr ""
 msgid "حقل أساسي: لا يُحذف ويبقى إلزامياً"
 msgstr ""
 
+#: src/Legal/Templates.php:141
+msgid "حقوقك"
+msgstr ""
+
 #: src/Admin/FormsPage.php:448
 msgid "حقول النموذج"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:288
+#: src/Admin/SettingsPage.php:345
 msgid "حماية من الإرسال الآلي. عدة أشخاص قد يشتركون في نفس الشبكة (مقهى، شبكة الهاتف)، فلا تجعل الرقم صغيراً جداً."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:236
+#: src/Admin/SettingsPage.php:293
 msgid "حماية من خطأ في إعداد العروض: لا ينزل سعر أي سطر تحت هذه النسبة مهما كانت الخصومات. اكتب 0 لإيقاف الحماية."
 msgstr ""
 
@@ -2211,7 +2304,7 @@ msgstr ""
 msgid "رتّب الحقول بأزرار الأسهم. الحقول الأساسية لا تُحذف. تحقق الخادم من كل نموذج عند الحفظ ولن يُحفظ نموذج غير صالح."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:271
+#: src/Admin/SettingsPage.php:328
 msgid "رسالة صفحة التأكيد"
 msgstr ""
 
@@ -2244,7 +2337,7 @@ msgstr ""
 msgid "رقم النسخة (اختياري)"
 msgstr ""
 
-#: src/Forms/DefaultForm.php:49 src/Admin/FormsPage.php:98
+#: src/Legal/Templates.php:30 src/Forms/DefaultForm.php:49 src/Admin/FormsPage.php:98
 msgid "رقم الهاتف"
 msgstr ""
 
@@ -2288,7 +2381,11 @@ msgstr ""
 msgid "روابط مقروءة مفعّلة."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:109
+#: src/Legal/Templates.php:32 src/Legal/Templates.php:173
+msgid "ساعات العمل"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:112
 msgid "سجل التشخيص"
 msgstr ""
 
@@ -2339,6 +2436,10 @@ msgstr ""
 
 #: src/Admin/ProductInventoryBox.php:136
 msgid "سعر البيع الحالي أقل من سعر الشراء."
+msgstr ""
+
+#: src/Legal/Templates.php:167
+msgid "سعر التوصيل"
 msgstr ""
 
 #: src/Offers/OfferText.php:130
@@ -2403,6 +2504,22 @@ msgstr ""
 msgid "سليم"
 msgstr ""
 
+#: src/Legal/Templates.php:33
+msgid "سياسة الاسترجاع"
+msgstr ""
+
+#: src/Legal/Templates.php:50
+msgid "سياسة الاسترجاع والتبديل"
+msgstr ""
+
+#: src/Legal/Templates.php:51
+msgid "سياسة التوصيل"
+msgstr ""
+
+#: src/Legal/Templates.php:48
+msgid "سياسة الخصوصية"
+msgstr ""
+
 #: src/Landing/SectionTypes.php:259
 msgid "شارات الثقة (الدفع عند الاستلام، التوصيل)"
 msgstr ""
@@ -2426,6 +2543,14 @@ msgstr ""
 
 #: src/Offers/OfferText.php:123
 msgid "شرط غير صالح (أرقام موجبة فقط)"
+msgstr ""
+
+#: src/Legal/Templates.php:36
+msgid "شروط الاسترجاع"
+msgstr ""
+
+#: src/Legal/Templates.php:49
+msgid "شروط البيع"
 msgstr ""
 
 #: src/Admin/FormsPage.php:127
@@ -2464,7 +2589,7 @@ msgstr ""
 msgid "صفحة المنتج العادية من ووكومرس (صفحة الهبوط غير مفعّلة)."
 msgstr ""
 
-#: src/Admin/ProductLandingBox.php:65 src/Admin/ProductLandingBox.php:355 src/Admin/SettingsPage.php:204
+#: src/Admin/ProductLandingBox.php:65 src/Admin/ProductLandingBox.php:355 src/Admin/SettingsPage.php:261
 msgid "صفحة الهبوط"
 msgstr ""
 
@@ -2488,7 +2613,7 @@ msgstr ""
 msgid "صفحة هبوط تلقائية من بيانات ووكومرس (لم تُنشر أي تعديلات بعد)."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:292
+#: src/Admin/SettingsPage.php:349
 msgid "صلاحية صفحة الطلب (ساعات)"
 msgstr ""
 
@@ -2572,7 +2697,7 @@ msgstr ""
 msgid "عام"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:148
+#: src/Admin/SettingsPage.php:151
 msgid "عامة (افتراضي)"
 msgstr ""
 
@@ -2646,11 +2771,19 @@ msgstr ""
 msgid "عند الطلب من صفحة المنتج نحفظ مع الطلب: الاسم والهاتف والولاية والبلدية وطريقة التوصيل والعنوان وأي إجابة إضافية في نموذج الطلب. يُحفظ عنوان الشبكة فقط بصيغة مشفّرة لا يمكن عكسها، للحماية من الطلبات الآلية."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:229
+#: src/Admin/LegalPage.php:183
+msgid "عند النشر تُسجَّل صفحة الخصوصية كصفحة سياسة الخصوصية في ووردبريس، وتُضاف الروابط إلى قائمة التذييل إن لم تكن لها قائمة بعد."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:286
 msgid "عند تحقق شروط أكثر من هدية يُطبَّق الأعلى أولوية حتى هذا الحد. اكتب 0 لإيقاف الهدايا."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:119
+#: src/Legal/Templates.php:138
+msgid "عند تعبئة نموذج الطلب نحفظ المعلومات التي تكتبها: الاسم ورقم الهاتف والولاية والبلدية والعنوان والملاحظات وأي إجابات أخرى في النموذج. نحفظ كذلك المنتج والكمية وسعر الطلب."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:122
 msgid "عند حذف الإضافة"
 msgstr ""
 
@@ -2668,6 +2801,10 @@ msgstr ""
 
 #: src/Admin/ProductLandingBox.php:429
 msgid "عنوان الصفحة"
+msgstr ""
+
+#: src/Legal/Templates.php:29
+msgid "عنوان النشاط"
 msgstr ""
 
 #: src/Admin/OffersPage.php:323
@@ -2714,7 +2851,7 @@ msgstr ""
 msgid "غير مفعّل (التخزين التقليدي)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:314
+#: src/Admin/SettingsPage.php:371
 msgid "غيّره فقط إذا كان الموقع خلف Cloudflare أو وسيط لدى الاستضافة؛ وإلا يُعتبر كل الزبائن عنواناً واحداً. لا تختر وسيطاً غير موجود فعلاً: يمكن عندها تزوير العنوان."
 msgstr ""
 
@@ -2758,7 +2895,7 @@ msgstr ""
 msgid "قائمة منسدلة"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:142 src/Admin/SettingsPage.php:145
+#: src/Admin/SettingsPage.php:145 src/Admin/SettingsPage.php:148
 msgid "قاعدة رقم الهاتف"
 msgstr ""
 
@@ -2786,7 +2923,7 @@ msgstr ""
 msgid "قيد المعالجة"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:259
+#: src/Admin/SettingsPage.php:316
 msgid "قيد المعالجة (افتراضي)"
 msgstr ""
 
@@ -2850,8 +2987,20 @@ msgstr ""
 msgid "كمية غير صالحة (أرقام صحيحة فقط): "
 msgstr ""
 
+#: src/Legal/Templates.php:160
+msgid "كيف تطلب الاسترجاع"
+msgstr ""
+
+#: src/Legal/Templates.php:140
+msgid "كيف نستعمل بياناتك"
+msgstr ""
+
 #: src/Orders/Checkout.php:443
 msgid "لا"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:189
+msgid "لا أقبل الاسترجاع"
 msgstr ""
 
 #: src/Admin/StatusChecks.php:189
@@ -2930,7 +3079,7 @@ msgstr ""
 msgid "لا توجد ولايات بعد. استورد القائمة من ملف CSV."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:115
+#: src/Admin/SettingsPage.php:118
 msgid "لا تُسجَّل أبداً بيانات العملاء (الأسماء والهواتف والعناوين) ولا التكاليف."
 msgstr ""
 
@@ -2948,6 +3097,11 @@ msgstr ""
 
 #: src/Admin/FormsPage.php:284
 msgid "لا يساوي"
+msgstr ""
+
+#. translators: %s: business name.
+#: src/Legal/Templates.php:163
+msgid "لا يقبل %s استرجاع المنتجات أو تبديلها بعد الاستلام. افحص طلبك عند الاستلام."
 msgstr ""
 
 #: src/Admin/ProductLandingBox.php:282
@@ -3035,6 +3189,10 @@ msgstr ""
 msgid "لم تُستورد الولايات بعد (Déco Store ← التوصيل ← الولايات والبلديات)."
 msgstr ""
 
+#: src/Admin/LegalPage.php:133
+msgid "لم تُنشأ بعد"
+msgstr ""
+
 #: src/Offers/OfferText.php:84
 msgid "لم يبدأ بعد"
 msgstr ""
@@ -3057,6 +3215,10 @@ msgstr ""
 
 #: src/Admin/ReportsPage.php:438
 msgid "لم يُطبَّق أي عرض في هذه الفترة."
+msgstr ""
+
+#: src/Legal/Templates.php:139
+msgid "لمنع الطلبات المتكررة والمسيئة نحفظ بصمة مشفّرة غير قابلة للقراءة من عنوان الاتصال بالإنترنت، ولا نحفظ العنوان نفسه."
 msgstr ""
 
 #: src/Admin/Menu.php:51 src/Admin/Menu.php:52
@@ -3095,12 +3257,20 @@ msgstr ""
 msgid "ليست لديك صلاحية عرض التكاليف والهوامش."
 msgstr ""
 
-#: src/Admin/DeliveryPage.php:356 src/Admin/FormsPage.php:349 src/Admin/DashboardPage.php:27 src/Admin/OffersPage.php:204 src/Admin/SettingsPage.php:45
+#: src/Admin/DeliveryPage.php:356 src/Admin/FormsPage.php:349 src/Admin/DashboardPage.php:27 src/Admin/OffersPage.php:204 src/Admin/LegalPage.php:103
 msgid "ليست لديك صلاحية عرض هذه الصفحة."
+msgstr ""
+
+#: src/Admin/LegalPage.php:51
+msgid "ليست لديك صلاحية."
 msgstr ""
 
 #: src/Admin/SuppliersPage.php:288 src/Offers/OfferText.php:40
 msgid "مؤرشف"
+msgstr ""
+
+#: src/Admin/LegalPage.php:127
+msgid "ما ينقص"
 msgstr ""
 
 #: src/Admin/OffersPage.php:301
@@ -3176,6 +3346,14 @@ msgstr ""
 msgid "مخزون منخفض"
 msgstr ""
 
+#: src/Legal/Templates.php:34
+msgid "مدة الاسترجاع بالأيام"
+msgstr ""
+
+#: src/Legal/Templates.php:37 src/Legal/Templates.php:168
+msgid "مدة التوصيل"
+msgstr ""
+
 #. translators: %d: number of order lines.
 #: src/Admin/SuppliersPage.php:521
 msgid "مرتبط بـ %d سطر طلب"
@@ -3189,7 +3367,7 @@ msgstr ""
 msgid "مستلم جزئياً"
 msgstr ""
 
-#: src/Offers/OfferText.php:38
+#: src/Admin/LegalPage.php:135 src/Offers/OfferText.php:38
 msgid "مسودة"
 msgstr ""
 
@@ -3205,7 +3383,7 @@ msgstr ""
 msgid "مصدر القائمة (مثلاً: المرجع الرسمي الذي اعتمدته)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:299
+#: src/Admin/SettingsPage.php:356
 msgid "مصدر عنوان الزبون (للحماية من الإرسال الآلي)"
 msgstr ""
 
@@ -3253,7 +3431,7 @@ msgstr ""
 msgid "معلومات التوصيل"
 msgstr ""
 
-#: src/Admin/DashboardPage.php:77 src/Admin/SettingsPage.php:264
+#: src/Admin/DashboardPage.php:77 src/Admin/SettingsPage.php:321
 msgid "معلّق"
 msgstr ""
 
@@ -3346,7 +3524,7 @@ msgstr ""
 msgid "من"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:150
+#: src/Admin/SettingsPage.php:153
 msgid "من 8 إلى 15 رقماً، وعلامة + اختيارية في البداية. تُقبل المسافات والشرطات والأرقام العربية."
 msgstr ""
 
@@ -3358,12 +3536,20 @@ msgstr ""
 msgid "من كل الطلبات"
 msgstr ""
 
+#: src/Legal/Templates.php:137
+msgid "من نحن"
+msgstr ""
+
 #: src/Admin/ReportsPage.php:570
 msgid "من هامش السطور إلى صافي الهامش"
 msgstr ""
 
 #: src/Admin/ProductLandingBox.php:281
 msgid "من ووكومرس"
+msgstr ""
+
+#: src/Legal/Templates.php:35
+msgid "من يتحمل شحن الإرجاع"
 msgstr ""
 
 #: src/Offers/OfferText.php:131
@@ -3407,6 +3593,10 @@ msgstr ""
 msgid "منتجات محددة"
 msgstr ""
 
+#: src/Admin/LegalPage.php:135
+msgid "منشورة"
+msgstr ""
+
 #: src/Admin/DeliveryPage.php:138
 msgid "منطقة الشحن موجودة مسبقاً."
 msgstr ""
@@ -3439,12 +3629,20 @@ msgstr ""
 msgid "نسبة خصم على مجموع الحزمة"
 msgstr ""
 
+#: src/Legal/Templates.php:140
+msgid "نستعمل بياناتك لتسجيل طلبك وتجهيزه وتوصيله والتواصل معك بشأنه. نشارك المعلومات اللازمة للتوصيل فقط مع شركة التوصيل."
+msgstr ""
+
 #: src/Admin/FormsPage.php:392 src/Admin/OffersPage.php:346
 msgid "نسخ"
 msgstr ""
 
 #: templates/landing.php:27
 msgid "نسخة تجريبية — غير منشورة. لا يمكن إرسال طلب من هذه المعاينة."
+msgstr ""
+
+#: src/Admin/LegalPage.php:173
+msgid "نشر الصفحات المكتملة"
 msgstr ""
 
 #: src/Admin/ProductLandingBox.php:442
@@ -3535,11 +3733,15 @@ msgstr ""
 msgid "نوع العرض غير معروف"
 msgstr ""
 
+#: src/Admin/LegalPage.php:121
+msgid "نُشرت الصفحات المكتملة. الصفحات الناقصة بقيت مسودات."
+msgstr ""
+
 #: src/Admin/FormsPage.php:272
 msgid "هاتف العميل"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:153
+#: src/Admin/SettingsPage.php:156
 msgid "هاتف جزائري محمول"
 msgstr ""
 
@@ -3579,11 +3781,15 @@ msgstr ""
 msgid "هذه المنطقة غير مفعّلة."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:307
+#: src/Admin/LegalPage.php:123
+msgid "هذه نصوص جاهزة تُملأ من بيانات نشاطك، ولا تحتوي أي معلومة من عندنا. اقرأها قبل النشر وتأكد أنها تناسب نشاطك وقوانين بلدك. ليست استشارة قانونية."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:364
 msgid "وسيط الاستضافة (X-Forwarded-For، آخر عنوان)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:306
+#: src/Admin/SettingsPage.php:363
 msgid "وسيط الاستضافة (X-Real-IP)"
 msgstr ""
 
@@ -3610,6 +3816,14 @@ msgstr ""
 
 #: src/Admin/InventoryPage.php:465
 msgid "يتبع المنتج"
+msgstr ""
+
+#: src/Legal/Templates.php:159
+msgid "يتحمل البائع تكلفة شحن الإرجاع."
+msgstr ""
+
+#: src/Legal/Templates.php:159
+msgid "يتحمل المشتري تكلفة شحن الإرجاع."
 msgstr ""
 
 #. translators: %s: minimum PHP version.
@@ -3647,11 +3861,15 @@ msgstr ""
 msgid "يختاره العميل (بطاقة عرض). لا يُطبَّق إلا إذا اختاره."
 msgstr ""
 
+#: src/Legal/Templates.php:167
+msgid "يختلف سعر التوصيل حسب الولاية وطريقة التوصيل، ويظهر في نموذج الطلب قبل أن تؤكد."
+msgstr ""
+
 #: src/Admin/ProductInventoryBox.php:146
 msgid "يدوي"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:171
+#: src/Admin/SettingsPage.php:228
 msgid "يدوي: السعر الذي تكتبه في شاشة المنتج (افتراضي)"
 msgstr ""
 
@@ -3667,11 +3885,16 @@ msgstr ""
 msgid "يستخدمه النظام داخلياً. غيّره بحذر: شروط الظهور تشير إليه."
 msgstr ""
 
+#. translators: %s: business name.
+#: src/Legal/Templates.php:173
+msgid "يسعد %s أن يجيب عن أسئلتك."
+msgstr ""
+
 #: src/Admin/ProductInventoryBox.php:74
 msgid "يظهر للزبون فوق نموذج الطلب عندما يُطلب المنتج من المورد. اتركه فارغاً لعدم إظهار أي نص."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:155
+#: src/Admin/SettingsPage.php:158
 msgid "يقبل الأرقام التي تبدأ بـ 05 أو 06 أو 07 (10 أرقام). تُحوَّل البادئات +213 و00213 و213 إلى الصيغة المحلية 0… تلقائياً. لا يقبل الهاتف الثابت. تحقق من أنها تناسب عملاءك قبل التفعيل."
 msgstr ""
 
@@ -3679,15 +3902,24 @@ msgstr ""
 msgid "يمكن تحديد سعر شراء خاص لكل متغير في تبويب المتغيرات؛ وإلا يُستعمل هذا السعر."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:210
+#: src/Admin/SettingsPage.php:267
 msgid "يمكن لكل منتج أن يخالف هذا الاختيار من صفحة تعديله (صندوق Déco Store — صفحة الهبوط). المنتج بدون إعداد يستخدم القالب «صفحة طويلة» ببيانات ووكومرس فقط، ولا يُضاف أي نص تسويقي من عندنا."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:266
+#: src/Legal/Templates.php:141
+msgid "يمكنك أن تطلب نسخة من بياناتك أو تصحيحها أو حذفها بمراسلتنا على البريد الإلكتروني أعلاه. قد نحتفظ بسجل الطلب إذا كان ذلك لازماً للمحاسبة."
+msgstr ""
+
+#. translators: %s: number of days.
+#: src/Legal/Templates.php:157
+msgid "يمكنك طلب استرجاع أو تبديل المنتج خلال %s يوماً من استلامه."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:323
 msgid "ينتظر تأكيدك بالهاتف قبل التجهيز."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:188
+#: src/Admin/SettingsPage.php:245
 msgid "يُحفظ سعر الشراء مع كل سطر طلب وقت الطلب، فلا تتغير الهوامش السابقة. الهامش = مبلغ السطر بعد الخصم − سعر الشراء × الكمية، بدون تكلفة التوصيل."
 msgstr ""
 
@@ -3699,7 +3931,7 @@ msgstr ""
 msgid "يُطلب من المورد بعد الطلب"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:261
+#: src/Admin/SettingsPage.php:318
 msgid "يُقبل الطلب فوراً ويظهر جاهزاً للتجهيز."
 msgstr ""
 
@@ -3717,6 +3949,10 @@ msgstr ""
 
 #: src/Admin/OffersPage.php:698
 msgid "— لا شيء —"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:187 src/Admin/SettingsPage.php:201
+msgid "— لم أحدد بعد —"
 msgstr ""
 
 #. translators: %d: hidden count.

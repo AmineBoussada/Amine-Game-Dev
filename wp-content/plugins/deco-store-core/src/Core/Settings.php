@@ -42,6 +42,12 @@ class Settings {
 		if ( 'ip_source' === $name ) {
 			return array_keys( \DecoStore\Orders\ClientIp::sources() );
 		}
+		if ( 'return_policy' === $name ) {
+			return array( '', 'accepted', 'none' );
+		}
+		if ( 'return_shipping' === $name ) {
+			return array( '', 'customer', 'store' );
+		}
 		if ( 'cost_method' === $name ) {
 			return \DecoStore\Inventory\CostCalculator::methods();
 		}
@@ -75,6 +81,18 @@ class Settings {
 			),
 			'inventory' => array(
 				'cost_method' => 'enum:cost_method',
+			),
+			'business'  => array(
+				'business_name'      => 'text:80',
+				'business_address'   => 'text:200',
+				'business_phone'     => 'text:30',
+				'business_email'     => 'text:100',
+				'business_hours'     => 'text:120',
+				'return_policy'      => 'enum:return_policy',
+				'return_days'        => 'int:0:90',
+				'return_shipping'    => 'enum:return_shipping',
+				'return_conditions'  => 'text:500',
+				'delivery_time_text' => 'text:300',
 			),
 			'offers'    => array(
 				'max_gifts_per_order' => 'int:0:10',
@@ -113,6 +131,17 @@ class Settings {
 			'duplicate_window_hours'   => 24,
 			// Where the customer's address comes from (rate limits). Only change it behind a proxy/CDN.
 			'client_ip_source'         => 'remote_addr',
+			// Business details for the legal pages: the owner fills them in, nothing is assumed.
+			'business_name'            => '',
+			'business_address'         => '',
+			'business_phone'           => '',
+			'business_email'           => '',
+			'business_hours'           => '',
+			'return_policy'            => '',
+			'return_days'              => 0,
+			'return_shipping'          => '',
+			'return_conditions'        => '',
+			'delivery_time_text'       => '',
 		);
 	}
 

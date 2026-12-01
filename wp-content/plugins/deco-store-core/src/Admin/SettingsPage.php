@@ -32,6 +32,7 @@ class SettingsPage {
 			'offers'    => __( 'العروض', 'deco-store-core' ),
 			'landing'   => __( 'صفحات الهبوط', 'deco-store-core' ),
 			'inventory' => __( 'المخزون والتكلفة', 'deco-store-core' ),
+			'business'  => __( 'بيانات النشاط', 'deco-store-core' ),
 		);
 	}
 
@@ -85,6 +86,8 @@ class SettingsPage {
 						self::render_landing_tab( $values );
 					} elseif ( 'inventory' === $tab ) {
 						self::render_inventory_tab( $values );
+					} elseif ( 'business' === $tab ) {
+						self::render_business_tab( $values );
 					} else {
 						self::render_general_tab( $values );
 					}
@@ -155,6 +158,60 @@ class SettingsPage {
 					<p class="description"><?php esc_html_e( 'يقبل الأرقام التي تبدأ بـ 05 أو 06 أو 07 (10 أرقام). تُحوَّل البادئات +213 و00213 و213 إلى الصيغة المحلية 0… تلقائياً. لا يقبل الهاتف الثابت. تحقق من أنها تناسب عملاءك قبل التفعيل.', 'deco-store-core' ); ?></p>
 				</fieldset>
 			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Business details used by the legal pages. Nothing is pre-filled.
+	 *
+	 * @param array $values Current settings.
+	 * @return void
+	 */
+	private static function render_business_tab( array $values ) {
+		$name   = Settings::OPTION;
+		$labels = \DecoStore\Legal\Templates::fields();
+		foreach ( array( 'business_name', 'business_address', 'business_phone', 'business_email', 'business_hours' ) as $key ) {
+			?>
+			<tr>
+				<th scope="row"><label for="ds-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $labels[ $key ] ); ?></label></th>
+				<td><input type="text" id="ds-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $name ); ?>[<?php echo esc_attr( $key ); ?>]" class="regular-text" value="<?php echo esc_attr( (string) $values[ $key ] ); ?>"></td>
+			</tr>
+			<?php
+		}
+		?>
+		<tr>
+			<th scope="row"><label for="ds-return-policy"><?php echo esc_html( $labels['return_policy'] ); ?></label></th>
+			<td>
+				<select id="ds-return-policy" name="<?php echo esc_attr( $name ); ?>[return_policy]">
+					<option value="" <?php selected( '', $values['return_policy'] ); ?>><?php esc_html_e( '— لم أحدد بعد —', 'deco-store-core' ); ?></option>
+					<option value="accepted" <?php selected( 'accepted', $values['return_policy'] ); ?>><?php esc_html_e( 'أقبل الاسترجاع والتبديل', 'deco-store-core' ); ?></option>
+					<option value="none" <?php selected( 'none', $values['return_policy'] ); ?>><?php esc_html_e( 'لا أقبل الاسترجاع', 'deco-store-core' ); ?></option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th scope="row"><label for="ds-return-days"><?php echo esc_html( $labels['return_days'] ); ?></label></th>
+			<td><input type="number" id="ds-return-days" name="<?php echo esc_attr( $name ); ?>[return_days]" min="0" max="90" step="1" class="small-text" value="<?php echo esc_attr( (string) $values['return_days'] ); ?>"></td>
+		</tr>
+		<tr>
+			<th scope="row"><label for="ds-return-shipping"><?php echo esc_html( $labels['return_shipping'] ); ?></label></th>
+			<td>
+				<select id="ds-return-shipping" name="<?php echo esc_attr( $name ); ?>[return_shipping]">
+					<option value="" <?php selected( '', $values['return_shipping'] ); ?>><?php esc_html_e( '— لم أحدد بعد —', 'deco-store-core' ); ?></option>
+					<option value="customer" <?php selected( 'customer', $values['return_shipping'] ); ?>><?php esc_html_e( 'المشتري', 'deco-store-core' ); ?></option>
+					<option value="store" <?php selected( 'store', $values['return_shipping'] ); ?>><?php esc_html_e( 'البائع', 'deco-store-core' ); ?></option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th scope="row"><label for="ds-return-conditions"><?php echo esc_html( $labels['return_conditions'] ); ?></label></th>
+			<td><textarea id="ds-return-conditions" name="<?php echo esc_attr( $name ); ?>[return_conditions]" rows="3" class="large-text"><?php echo esc_textarea( (string) $values['return_conditions'] ); ?></textarea></td>
+		</tr>
+		<tr>
+			<th scope="row"><label for="ds-delivery-time"><?php echo esc_html( $labels['delivery_time_text'] ); ?></label></th>
+			<td><textarea id="ds-delivery-time" name="<?php echo esc_attr( $name ); ?>[delivery_time_text]" rows="2" class="large-text"><?php echo esc_textarea( (string) $values['delivery_time_text'] ); ?></textarea>
+			<p class="description"><?php esc_html_e( 'اكتب المدة كما تعدها فعلاً. لا نكتب أي مدة من عندنا.', 'deco-store-core' ); ?></p></td>
 		</tr>
 		<?php
 	}

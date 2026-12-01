@@ -64,7 +64,7 @@ class SettingsTest extends TestCase {
 	}
 
 	public function test_garbage_input_changes_nothing() {
-		$current = array( 'debug_logging' => true, 'delete_data_on_uninstall' => false, 'initial_order_status' => 'on-hold', 'phone_rule' => 'generic', 'max_gifts_per_order' => 1, 'min_price_percent' => 0, 'landing_all_products' => true, 'cost_method' => 'manual', 'confirmation_message' => '', 'token_ttl_hours' => 12, 'max_attempts_per_ip' => 20, 'duplicate_window_hours' => 24, 'client_ip_source' => 'remote_addr' );
+		$current = array( 'debug_logging' => true, 'delete_data_on_uninstall' => false, 'initial_order_status' => 'on-hold', 'phone_rule' => 'generic', 'max_gifts_per_order' => 1, 'min_price_percent' => 0, 'landing_all_products' => true, 'cost_method' => 'manual', 'confirmation_message' => '', 'token_ttl_hours' => 12, 'max_attempts_per_ip' => 20, 'duplicate_window_hours' => 24, 'client_ip_source' => 'remote_addr', 'business_name' => '', 'business_address' => '', 'business_phone' => '', 'business_email' => '', 'business_hours' => '', 'return_policy' => '', 'return_days' => 0, 'return_shipping' => '', 'return_conditions' => '', 'delivery_time_text' => '' );
 		foreach ( array( array(), array( '__tab' => 'nope' ), 'text', null, 5 ) as $input ) {
 			$this->assertSame( $current, Settings::sanitize( $input, $current ), var_export( $input, true ) );
 		}
@@ -157,5 +157,16 @@ class SettingsTest extends TestCase {
 		$this->assertSame( $r, Settings::sanitize( $r, $r ) );
 		$r = Settings::sanitize( array( '__tab' => 'inventory', 'cost_method' => 'fifo' ), $d );
 		$this->assertSame( 'manual', $r['cost_method'] );
+	}
+
+	public function test_business_tab_validates_and_keeps_other_tabs() {
+		$current = Settings::defaults();
+		$out     = Settings::sanitize( array( '__tab' => 'business', 'business_name' => '  Boutique  ', 'return_policy' => 'accepted', 'return_days' => '14', 'return_shipping' => 'bogus' ), $current );
+		$this->assertSame( 'Boutique', $out['business_name'] );
+		$this->assertSame( 'accepted', $out['return_policy'] );
+		$this->assertSame( 14, $out['return_days'] );
+		$this->assertSame( '', $out['return_shipping'] );
+		$this->assertSame( $current['initial_order_status'], $out['initial_order_status'] );
+		$this->assertSame( $out, Settings::sanitize( array_merge( array( '__tab' => 'business' ), $out ), $out ) );
 	}
 }

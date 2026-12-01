@@ -62,6 +62,7 @@ class Plugin {
 		\DecoStore\Landing\Module::init();
 		\DecoStore\Inventory\Module::init();
 		\DecoStore\Reports\Module::init();
+		\DecoStore\Legal\Module::init();
 
 		if ( is_admin() ) {
 			Menu::init();
