@@ -1542,3 +1542,27 @@ a.ds-contact-card__link:focus {
 .ds-prose .ds-contact-cards li {
 	margin: 0;
 }
+
+/* Legal pages row in the footer bottom bar. */
+.ds-footer__legal ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ds-footer__legal a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--ds-brand-d);
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+.ds-footer__legal a:hover,
+.ds-footer__legal a:focus-visible {
+	color: var(--ds-brand);
+}

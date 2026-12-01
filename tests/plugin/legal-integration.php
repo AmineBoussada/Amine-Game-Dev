@@ -47,6 +47,15 @@ $html = wp_remote_retrieve_body( wp_remote_get( get_permalink( Pages::find( 'pri
 check( false !== strpos( $html, 'متجر تجريبي' ) && false !== strpos( $html, 'test@example.test' ), 'privacy page shows the business details' );
 check( 404 === (int) wp_remote_retrieve_response_code( wp_remote_get( get_permalink( Pages::find( 'delivery' )->ID ), array( 'timeout' => 30 ) ) ) || 'draft' === Pages::find( 'delivery' )->post_status, 'draft page not public' );
 
+// Links for the footer and the order form.
+$links = Pages::links();
+check( array( 'privacy', 'terms', 'returns', 'contact' ) === array_keys( $links ), 'links(): only published pages, in the fixed order (delivery draft left out)' );
+check( ! empty( $links['privacy']['url'] ) && 0 === strpos( $links['privacy']['url'], 'http' ), 'links(): absolute urls' );
+wp_update_post( array( 'ID' => Pages::find( 'delivery' )->ID, 'post_status' => 'publish' ) );
+check( isset( Pages::links()['delivery'] ), 'links(): cache cleared when a page is published' );
+wp_update_post( array( 'ID' => Pages::find( 'delivery' )->ID, 'post_status' => 'draft' ) );
+check( ! isset( Pages::links()['delivery'] ), 'links(): and when it goes back to draft' );
+
 // An owner-edited page is never overwritten.
 wp_update_post( array( 'ID' => Pages::find( 'terms' )->ID, 'post_content' => '<p>نص عدّلته بنفسي</p>' ) );
 update_option( Settings::OPTION, array_merge( Settings::all(), array( 'business_name' => 'اسم جديد' ) ) );

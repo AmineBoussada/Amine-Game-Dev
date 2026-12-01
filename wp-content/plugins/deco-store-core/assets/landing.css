@@ -739,3 +739,8 @@
 .woocommerce-Price-amount {
 	white-space: nowrap;
 }
+
+/* The back-to-top button must not cover the last footer links. */
+.ds-landing .ds-footer__bottom {
+	padding-block-end: 64px;
+}

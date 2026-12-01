@@ -38,6 +38,33 @@ function ds_child_phone_url() {
 }
 
 /**
+ * Published legal pages (privacy, terms, returns, delivery, contact) that the
+ * footer menu does not already link to. Empty without the Déco Store plugin.
+ *
+ * @return array<string,array{title:string,url:string}>
+ */
+function ds_child_legal_links() {
+	if ( ! class_exists( '\\DecoStore\\Legal\\Pages' ) ) {
+		return array();
+	}
+	$links = \DecoStore\Legal\Pages::links();
+	$menus = get_nav_menu_locations();
+	if ( $links && ! empty( $menus['menu-2'] ) ) {
+		// Pages the footer menu already links to are not repeated.
+		$known = array();
+		foreach ( (array) wp_get_nav_menu_items( $menus['menu-2'] ) as $item ) {
+			$known[] = untrailingslashit( $item->url );
+		}
+		foreach ( $links as $slug => $link ) {
+			if ( in_array( untrailingslashit( $link['url'] ), $known, true ) ) {
+				unset( $links[ $slug ] );
+			}
+		}
+	}
+	return $links;
+}
+
+/**
  * WhatsApp link for the configured number.
  *
  * @return string Empty string when no number is configured.

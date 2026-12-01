@@ -574,3 +574,18 @@ body.ds-has-dock {
 .woocommerce-Price-amount {
 	white-space: nowrap;
 }
+
+/* "By ordering you accept the terms and the privacy policy" under the order button. */
+.ds-form-agree {
+	margin: 10px 0 0;
+	color: var(--tsf-ink-2);
+	font-size: 14px;
+	line-height: 1.6;
+	text-align: center;
+}
+
+.ds-form-agree a {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+}

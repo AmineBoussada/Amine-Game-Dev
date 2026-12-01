@@ -20,6 +20,8 @@ class Pages {
 	const META_HASH = '_ds_legal_hash';
 	const LOCATION  = 'menu-2';
 
+	const LINKS_TRANSIENT = 'ds_legal_links';
+
 	/**
 	 * Business values from the settings.
 	 *
@@ -51,6 +53,39 @@ class Pages {
 			)
 		);
 		return $posts ? $posts[0] : null;
+	}
+
+	/**
+	 * Published legal pages as slug => [title, url], in the fixed page order. Cached.
+	 *
+	 * @return array<string,array{title:string,url:string}>
+	 */
+	public static function links() {
+		$cached = get_transient( self::LINKS_TRANSIENT );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		$links = array();
+		foreach ( array_keys( Templates::pages() ) as $slug ) {
+			$page = self::find( $slug );
+			if ( $page && 'publish' === $page->post_status ) {
+				$links[ $slug ] = array(
+					'title' => get_the_title( $page ),
+					'url'   => get_permalink( $page ),
+				);
+			}
+		}
+		set_transient( self::LINKS_TRANSIENT, $links, DAY_IN_SECONDS );
+		return $links;
+	}
+
+	/**
+	 * Forget the cached links (a legal page changed).
+	 *
+	 * @return void
+	 */
+	public static function forget_links() {
+		delete_transient( self::LINKS_TRANSIENT );
 	}
 
 	/**

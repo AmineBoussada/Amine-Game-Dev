@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.10.1 =
+* Legal pages: a line under the order button («by ordering you accept the terms of sale and the privacy policy») linking both pages, shown once they are published; the theme (0.3.4) links every published legal page in the footer.
 
 = 0.10.0 =
 * Legal pages (privacy, terms, returns, delivery, contact) generated from business details the owner enters; a page with missing fields cannot be published. Tracking: Facebook Pixel and TikTok Pixel with server-side Purchase events (Conversions API / Events API), a consent bar, hashed customer data, background sending with retries. Open Graph tags on sales pages. Orders no longer keep WooCommerce's raw visitor IP and browser (only the keyed hash).

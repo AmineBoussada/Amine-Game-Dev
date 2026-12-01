@@ -19,6 +19,7 @@ $ds_wa_url      = ds_child_whatsapp_url();
 $ds_email       = ds_child_get( 'email' );
 $ds_address     = ds_child_get( 'address' );
 $ds_hours       = ds_child_get( 'hours' );
+$ds_legal       = ds_child_legal_links();
 $ds_has_contact = '' !== $ds_phone_url || '' !== $ds_wa_url || '' !== $ds_email || '' !== $ds_address || '' !== $ds_hours;
 ?>
 <footer class="ds-footer" id="site-footer">
@@ -73,6 +74,15 @@ $ds_has_contact = '' !== $ds_phone_url || '' !== $ds_wa_url || '' !== $ds_email 
 	<div class="ds-footer__bottom">
 		<div class="ds-container ds-footer__bottom-inner">
 			<p><?php echo esc_html( $ds_copyright ); ?></p>
+			<?php if ( $ds_legal ) : ?>
+				<nav class="ds-footer__legal" aria-label="<?php esc_attr_e( 'الصفحات القانونية', 'deco-store-child' ); ?>">
+					<ul>
+						<?php foreach ( $ds_legal as $ds_link ) : ?>
+							<li><a href="<?php echo esc_url( $ds_link['url'] ); ?>"><?php echo esc_html( $ds_link['title'] ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+			<?php endif; ?>
 			<p class="ds-footer__cod"><?php ds_child_the_icon( 'wallet' ); ?><?php esc_html_e( 'الدفع عند الاستلام', 'deco-store-child' ); ?></p>
 		</div>
 	</div>

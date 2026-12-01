@@ -306,6 +306,10 @@ msgstr "J'accepte"
 msgid "أيام الأسبوع"
 msgstr "Jours de la semaine"
 
+#: src/Admin/LegalPage.php:183
+msgid "أين يجدها الزائر: في أسفل كل صفحة من الموقع (شريط التذييل)، وتحت زر الطلب في نموذج الطلب يظهر سطر «بإرسال الطلب فأنت توافق على شروط البيع وسياسة الخصوصية» بشرط نشر هاتين الصفحتين."
+msgstr "Où le visiteur les trouve : en bas de chaque page du site (pied de page), et sous le bouton de commande du formulaire s'affiche la ligne « En envoyant la commande, vous acceptez les conditions de vente et la politique de confidentialité », à condition que ces deux pages soient publiées."
+
 #: src/Admin/OrderAdmin.php:136
 msgid "إجابات إضافية:"
 msgstr "Réponses supplémentaires :"
@@ -386,7 +390,7 @@ msgstr "Afficher les caractéristiques WooCommerce du produit (dimensions, mati�
 msgid "إغلاق"
 msgstr "Fermer"
 
-#: src/Forms/FormRenderer.php:181 src/Admin/FormsPage.php:304 src/Admin/FormsPage.php:320
+#: src/Forms/FormRenderer.php:183 src/Admin/FormsPage.php:304 src/Admin/FormsPage.php:320
 msgid "إلزامي"
 msgstr "Obligatoire"
 
@@ -446,7 +450,7 @@ msgstr "Revenus de ces commandes"
 msgid "إيقاف"
 msgstr "Désactivé"
 
-#: src/Orders/OrderWidget.php:190
+#: src/Orders/OrderWidget.php:209
 msgid "ابتداءً من"
 msgstr "À partir de"
 
@@ -470,7 +474,7 @@ msgstr "Calculer"
 msgid "اختبر السعر الذي سيظهر للعميل. هذه الصفحة لا تغيّر أي بيانات."
 msgstr "Testez le prix que verra le client. Cette page ne modifie aucune donnée."
 
-#: src/Forms/FormRenderer.php:40 src/Forms/FormRenderer.php:209 src/Orders/OrderWidget.php:104
+#: src/Forms/FormRenderer.php:40 src/Forms/FormRenderer.php:211 src/Orders/OrderWidget.php:122
 msgid "اختر"
 msgstr "Choisir"
 
@@ -482,7 +486,7 @@ msgstr "Choisissez « Titre de la publication » dans Réglages → Permaliens."
 msgid "اختر «حسب شرط» لكن لم تُضَف أي قاعدة"
 msgstr "« Selon une condition » est choisi mais aucune règle n'a été ajoutée"
 
-#: src/Orders/OrderWidget.php:123
+#: src/Orders/OrderWidget.php:141
 msgid "اختر العرض"
 msgstr "Choisir l'offre"
 
@@ -490,11 +494,11 @@ msgstr "Choisir l'offre"
 msgid "اختر النوع أولاً."
 msgstr "Choisissez d'abord le type."
 
-#: src/Forms/FormRenderer.php:233
+#: src/Forms/FormRenderer.php:235
 msgid "اختر الولاية"
 msgstr "Choisir la wilaya"
 
-#: src/Forms/FormRenderer.php:39 src/Forms/FormRenderer.php:240 src/Forms/FormRenderer.php:243
+#: src/Forms/FormRenderer.php:39 src/Forms/FormRenderer.php:242 src/Forms/FormRenderer.php:245
 msgid "اختر الولاية أولاً"
 msgstr "Choisissez d'abord la wilaya"
 
@@ -610,7 +614,7 @@ msgstr "Le nom du formulaire est obligatoire."
 msgid "اسم الولاية ناقص"
 msgstr "Nom de la wilaya manquant"
 
-#: src/Forms/FormRenderer.php:97 src/Forms/DefaultForm.php:36 src/Admin/ProductLandingBox.php:408
+#: src/Forms/FormRenderer.php:99 src/Forms/DefaultForm.php:36 src/Admin/ProductLandingBox.php:408
 msgid "اطلب الآن"
 msgstr "Commander"
 
@@ -666,7 +670,7 @@ msgstr "La plus élevée l'emporte. À égalité, la plus forte remise, puis la 
 msgid "الأقسام"
 msgstr "Sections"
 
-#: src/Orders/OrderWidget.php:129 src/Landing/SectionRenderer.php:204
+#: src/Orders/OrderWidget.php:147 src/Landing/SectionRenderer.php:204
 msgid "الأكثر توفيراً"
 msgstr "Le plus avantageux"
 
@@ -946,7 +950,7 @@ msgstr "Options : une par ligne. Format valeur|libellé ou seulement le libellé
 msgid "الدفع"
 msgstr "Paiement"
 
-#: src/Forms/FormRenderer.php:98 src/Admin/StatusChecks.php:107 src/Orders/OrderFactory.php:165
+#: src/Forms/FormRenderer.php:100 src/Admin/StatusChecks.php:107 src/Orders/OrderFactory.php:165
 msgid "الدفع عند الاستلام"
 msgstr "Paiement à la livraison"
 
@@ -986,7 +990,7 @@ msgstr "Ligne"
 msgid "السطر %d"
 msgstr "Ligne %d"
 
-#: src/Admin/DeliveryPage.php:781 src/Orders/OrderWidget.php:33 src/Orders/OrderWidget.php:190
+#: src/Admin/DeliveryPage.php:781 src/Orders/OrderWidget.php:33 src/Orders/OrderWidget.php:209
 msgid "السعر"
 msgstr "Prix"
 
@@ -1030,7 +1034,7 @@ msgstr "Conditions (facultatives)"
 msgid "الشهر الماضي"
 msgstr "Mois dernier"
 
-#: src/Legal/Pages.php:175 src/Admin/LegalPage.php:40 src/Admin/LegalPage.php:40
+#: src/Legal/Pages.php:210 src/Admin/LegalPage.php:40 src/Admin/LegalPage.php:40
 msgid "الصفحات القانونية"
 msgstr "Pages légales"
 
@@ -1502,7 +1506,7 @@ msgstr "Formulaire par défaut"
 msgid "النموذج غير موجود."
 msgstr "Formulaire introuvable."
 
-#: src/Admin/OffersPage.php:300 src/Orders/OrderWidget.php:103
+#: src/Admin/OffersPage.php:300 src/Orders/OrderWidget.php:121
 msgid "النوع"
 msgstr "Type"
 
@@ -1586,6 +1590,10 @@ msgstr "La page a expiré. Nous avons actualisé les données, appuyez de nouvea
 msgid "انتهى"
 msgstr "Terminé"
 
+#: src/Orders/OrderWidget.php:70
+msgid "بإرسال الطلب فأنت توافق على %1$s و%2$s."
+msgstr "En envoyant la commande, vous acceptez les %1$s et la %2$s."
+
 #: src/Legal/Templates.php:152
 msgid "بإرسال نموذج الطلب تؤكد أن المعلومات التي كتبتها صحيحة وأنك ترغب في شراء المنتج بالسعر المعروض."
 msgstr "En envoyant le formulaire de commande, vous confirmez que les informations saisies sont exactes et que vous souhaitez acheter le produit au prix affiché."
@@ -1614,7 +1622,7 @@ msgstr "Rechercher un produit"
 msgid "بدون شريط: يعمل دائماً. تأكد أن هذا يناسب القانون في بلدك"
 msgstr "Sans bandeau : fonctionne toujours. Vérifiez que cela convient à la loi de votre pays"
 
-#: src/Orders/OrderWidget.php:124
+#: src/Orders/OrderWidget.php:142
 msgid "بدون عرض"
 msgstr "Sans offre"
 
@@ -2806,7 +2814,7 @@ msgstr "Une colonne à la largeur d'un téléphone, formulaire de commande en ha
 msgid "عند الطلب من صفحة المنتج نحفظ مع الطلب: الاسم والهاتف والولاية والبلدية وطريقة التوصيل والعنوان وأي إجابة إضافية في نموذج الطلب. يُحفظ عنوان الشبكة فقط بصيغة مشفّرة لا يمكن عكسها، للحماية من الطلبات الآلية."
 msgstr "Lors d'une commande depuis la page produit, nous enregistrons avec la commande : le nom, le téléphone, la wilaya, la commune, le mode de livraison, l'adresse et toute réponse supplémentaire du formulaire. L'adresse réseau n'est conservée que sous une forme chiffrée irréversible, pour se protéger des commandes automatisées."
 
-#: src/Admin/LegalPage.php:183
+#: src/Admin/LegalPage.php:184
 msgid "عند النشر تُسجَّل صفحة الخصوصية كصفحة سياسة الخصوصية في ووردبريس، وتُضاف الروابط إلى قائمة التذييل إن لم تكن لها قائمة بعد."
 msgstr "À la publication, la page de confidentialité est enregistrée comme page de politique de confidentialité de WordPress, et les liens sont ajoutés au menu du pied de page s'il n'a pas encore de menu."
 
@@ -3870,7 +3878,7 @@ msgstr "Intermédiaire de l'hébergeur (X-Real-IP)"
 msgid "وصف الصورة (إلزامي)"
 msgstr "Description de l'image (obligatoire)"
 
-#: src/Orders/OrderWidget.php:134 src/Landing/SectionRenderer.php:207
+#: src/Orders/OrderWidget.php:152 src/Landing/SectionRenderer.php:207
 msgid "وفّر %s"
 msgstr "Économisez %s"
 
@@ -3914,7 +3922,7 @@ msgstr "Déco Store Core nécessite WordPress %s ou plus récent."
 msgid "يتطلب Déco Store Core ووكومرس %s أو أحدث."
 msgstr "Déco Store Core nécessite WooCommerce %s ou plus récent."
 
-#: src/Orders/OrderWidget.php:161
+#: src/Orders/OrderWidget.php:179
 msgid "يتطلب الطلب تفعيل JavaScript في المتصفح."
 msgstr "La commande nécessite JavaScript activé dans le navigateur."
 

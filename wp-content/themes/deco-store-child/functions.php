@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DS_CHILD_VERSION', '0.3.3' );
+define( 'DS_CHILD_VERSION', '0.3.4' );
 define( 'DS_CHILD_DIR', get_stylesheet_directory() );
 define( 'DS_CHILD_URI', get_stylesheet_directory_uri() );
 

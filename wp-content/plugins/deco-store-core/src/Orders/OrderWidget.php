@@ -54,6 +54,24 @@ class OrderWidget {
 	}
 
 	/**
+	 * "By ordering you accept the terms and the privacy policy", only when both pages are published.
+	 *
+	 * @return string HTML (escaped).
+	 */
+	private static function agreement_line() {
+		$links = \DecoStore\Legal\Pages::links();
+		if ( empty( $links['terms'] ) || empty( $links['privacy'] ) ) {
+			return '';
+		}
+		$a = static function ( $l ) {
+			return '<a href="' . esc_url( $l['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $l['title'] ) . '</a>';
+		};
+		/* translators: 1: terms of sale link, 2: privacy policy link. */
+		$text = esc_html__( 'بإرسال الطلب فأنت توافق على %1$s و%2$s.', 'deco-store-core' );
+		return '<p class="ds-form-agree">' . sprintf( $text, $a( $links['terms'] ), $a( $links['privacy'] ) ) . '</p>';
+	}
+
+	/**
 	 * Render.
 	 *
 	 * @param int   $product_id Product id.
@@ -167,6 +185,7 @@ class OrderWidget {
 				'preview'       => (bool) $args['preview'],
 				'before_submit' => '<div class="ds-order__top">' . $top . '</div>' . $summary,
 				'submit_label'  => (string) $args['submit_label'],
+				'after_submit'  => self::agreement_line(),
 				'attrs'         => array(
 					'data-ds-order'   => '1',
 					'data-product'    => (string) $product->get_id(),
