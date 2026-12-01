@@ -114,6 +114,10 @@ msgstr ""
 msgid "Déco Store — الإعدادات"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:125
+msgid "Déco Store — التتبع والإعلانات"
+msgstr ""
+
 #: src/Admin/ReportsPage.php:258
 msgid "Déco Store — التقارير"
 msgstr ""
@@ -219,6 +223,10 @@ msgstr ""
 msgid "أرقام المنتجات (مفصولة بفاصلة)"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:162
+msgid "أرقام فقط. تجده في مدير الأحداث (Events Manager) في فيسبوك."
+msgstr ""
+
 #: src/Delivery/ShippingMethod.php:30
 msgid "أسعار التوصيل حسب الولاية والبلدية من Déco Store ← التوصيل."
 msgstr ""
@@ -304,6 +312,10 @@ msgstr ""
 msgid "أو الصق المحتوى هنا"
 msgstr ""
 
+#: src/Tracking/Frontend.php:53
+msgid "أوافق"
+msgstr ""
+
 #: src/Admin/OffersPage.php:603
 msgid "أيام الأسبوع"
 msgstr ""
@@ -342,6 +354,10 @@ msgstr ""
 
 #: src/Admin/ProductLandingBox.php:285
 msgid "إزالة الصورة"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:77
+msgid "إصدار واجهة فيسبوك"
 msgstr ""
 
 #: src/Admin/FormsPage.php:456 src/Admin/ProductLandingBox.php:388
@@ -636,6 +652,10 @@ msgstr ""
 msgid "الأحد"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:171
+msgid "الأحداث: مشاهدة المنتج، بدء الطلب، إتمام الطلب. حدث إتمام الطلب يُرسل من المتصفح ومن الخادم بنفس المعرّف حتى لا يُحسب مرتين. الاسم والهاتف يُرسلان مشفّرين، ولا يُرسل عنوان التوصيل."
+msgstr ""
+
 #: src/Admin/OffersPage.php:455
 msgid "الأربعاء"
 msgstr ""
@@ -785,6 +805,18 @@ msgstr ""
 msgid "التاريخ"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:151
+msgid "التتبع"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:145
+msgid "التتبع متوقف حتى تفعّله. المعرّفات والرموز تأتي من حسابك في فيسبوك وتيك توك، ولا نملك أياً منها. تُحفظ الرموز في الموقع ولا تُعرض مرة أخرى."
+msgstr ""
+
+#: src/Admin/TrackingPage.php:38 src/Admin/TrackingPage.php:38
+msgid "التتبع والإعلانات"
+msgstr ""
+
 #: src/Admin/OffersPage.php:511
 msgid "التسعير"
 msgstr ""
@@ -930,7 +962,7 @@ msgstr ""
 msgid "الدفع"
 msgstr ""
 
-#: src/Forms/FormRenderer.php:98 src/Admin/StatusChecks.php:107 src/Orders/OrderFactory.php:161 src/Landing/SectionRenderer.php:137 src/Landing/SectionRenderer.php:325
+#: src/Forms/FormRenderer.php:98 src/Admin/StatusChecks.php:107 src/Orders/OrderFactory.php:165 src/Landing/SectionRenderer.php:137 src/Landing/SectionRenderer.php:325
 msgid "الدفع عند الاستلام"
 msgstr ""
 
@@ -1598,6 +1630,10 @@ msgstr ""
 msgid "بحث عن منتج"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:158
+msgid "بدون شريط: يعمل دائماً. تأكد أن هذا يناسب القانون في بلدك"
+msgstr ""
+
 #: src/Orders/OrderWidget.php:124
 msgid "بدون عرض"
 msgstr ""
@@ -1807,6 +1843,10 @@ msgstr ""
 msgid "تفعيل"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:152
+msgid "تفعيل البكسل والأحداث"
+msgstr ""
+
 #: src/Admin/InventoryPage.php:718
 msgid "تقرير فقط: لا يُصحَّح شيء تلقائياً. الفرق يعني أن المخزون تغيّر خارج WooCommerce (تعديل مباشر في قاعدة البيانات أو أداة أخرى)."
 msgstr ""
@@ -1874,6 +1914,10 @@ msgstr ""
 
 #: src/Admin/ProductLandingBox.php:290
 msgid "تم الحذف"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:127
+msgid "تم الحفظ."
 msgstr ""
 
 #: src/Inventory/ProcurementState.php:46
@@ -2017,7 +2061,7 @@ msgstr ""
 msgid "تنبيه:"
 msgstr ""
 
-#: src/Orders/Checkout.php:616
+#: src/Orders/Checkout.php:626
 msgid "تنبيه: نفد المخزون أثناء إنشاء هذا الطلب (طلبان في نفس اللحظة). تحقق من التوفر قبل الشحن."
 msgstr ""
 
@@ -2119,6 +2163,10 @@ msgstr ""
 msgid "حذف"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:102
+msgid "حذف الرمز المحفوظ"
+msgstr ""
+
 #: src/Admin/FormsPage.php:315
 msgid "حذف الشرط"
 msgstr ""
@@ -2175,7 +2223,7 @@ msgstr ""
 msgid "حفظ الإعدادات"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:96 src/Admin/InventoryPage.php:419
+#: src/Admin/SettingsPage.php:96 src/Admin/InventoryPage.php:419 src/Admin/TrackingPage.php:172
 msgid "حفظ التغييرات"
 msgstr ""
 
@@ -2349,12 +2397,32 @@ msgstr ""
 msgid "رقم هاتف"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:80
+msgid "رمز اختبار الأحداث لتيك توك"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:76
+msgid "رمز اختبار الأحداث لفيسبوك"
+msgstr ""
+
 #: src/Admin/DeliveryPage.php:344
 msgid "رمز البلدية مسجّل في ولاية أخرى"
 msgstr ""
 
 #: src/Admin/DeliveryPage.php:338
 msgid "رمز البلدية واسمها يجب أن يُكتبا معاً"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:79
+msgid "رمز الوصول لتيك توك (Events API)"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:75
+msgid "رمز الوصول لفيسبوك (Conversions API)"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:167
+msgid "رمز الوصول لواجهة الأحداث. بدونه يعمل البكسل في المتصفح فقط."
 msgstr ""
 
 #: src/Admin/DeliveryPage.php:335
@@ -2565,6 +2633,10 @@ msgstr ""
 msgid "شريط «اطلب الآن»"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:157
+msgid "شريط موافقة: لا يُحمَّل أي بكسل ولا تُرسل أي أحداث إلا بعد الموافقة (مستحسن)"
+msgstr ""
+
 #: src/Admin/ReportsPage.php:564 src/Admin/ReportsPage.php:574
 msgid "صافي الهامش"
 msgstr ""
@@ -2673,7 +2745,7 @@ msgstr ""
 msgid "طلب مكرر محتمل (نفس الهاتف والمنتج)"
 msgstr ""
 
-#: src/Orders/OrderFactory.php:201
+#: src/Orders/OrderFactory.php:205
 msgid "طلب من صفحة المنتج (الدفع عند الاستلام)."
 msgstr ""
 
@@ -2939,6 +3011,10 @@ msgstr ""
 msgid "قيمة الحزمة"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:132
+msgid "قيمة غير صالحة (لم تُحفظ): "
+msgstr ""
+
 #: src/Admin/FormsPage.php:120
 msgid "قيمتان متطابقتان في الخيارات"
 msgstr ""
@@ -3001,6 +3077,10 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:189
 msgid "لا أقبل الاسترجاع"
+msgstr ""
+
+#: src/Tracking/Frontend.php:54
+msgid "لا أوافق"
 msgstr ""
 
 #: src/Admin/StatusChecks.php:189
@@ -3172,6 +3252,14 @@ msgstr ""
 msgid "لا يُكتب أي شيء قبل تأكيدك بعد المعاينة."
 msgstr ""
 
+#: src/Admin/TrackingPage.php:164
+msgid "للتجربة فقط (يبدأ عادةً بـ TEST). اتركه فارغاً في الإنتاج وإلا لن تُحسب الأحداث في الإعلانات."
+msgstr ""
+
+#: src/Admin/TrackingPage.php:168
+msgid "للتجربة فقط. اتركه فارغاً في الإنتاج."
+msgstr ""
+
 #: src/Delivery/DeliveryService.php:127
 msgid "لم تُحدَّد الولاية."
 msgstr ""
@@ -3261,7 +3349,7 @@ msgstr ""
 msgid "ليست لديك صلاحية عرض هذه الصفحة."
 msgstr ""
 
-#: src/Admin/LegalPage.php:51
+#: src/Admin/LegalPage.php:51 src/Admin/TrackingPage.php:48
 msgid "ليست لديك صلاحية."
 msgstr ""
 
@@ -3295,6 +3383,10 @@ msgstr ""
 
 #: src/Inventory/Availability.php:47
 msgid "متوفر في المخزون"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:165
+msgid "مثال v22.0. تحقق من الإصدار الحالي في موقع مطوري فيسبوك إن توقفت الأحداث."
 msgstr ""
 
 #: src/Admin/DeliveryPage.php:470
@@ -3423,6 +3515,14 @@ msgstr ""
 msgid "معرض الصور (من ووكومرس)"
 msgstr ""
 
+#: src/Admin/TrackingPage.php:78
+msgid "معرّف بكسل تيك توك (Pixel Code)"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:74
+msgid "معرّف بكسل فيسبوك (Pixel ID)"
+msgstr ""
+
 #: src/Admin/ProductLandingBox.php:360
 msgid "معطّلة (صفحة ووكومرس العادية)"
 msgstr ""
@@ -3520,6 +3620,10 @@ msgstr ""
 msgid "ملف CSV (UTF-8، الفاصل , أو ;)"
 msgstr ""
 
+#: src/Tracking/Frontend.php:144
+msgid "ملفات تعريف الارتباط وقياس الإعلانات"
+msgstr ""
+
 #: src/Admin/OffersPage.php:611 src/Admin/ReportsPage.php:313 src/Admin/InventoryPage.php:542
 msgid "من"
 msgstr ""
@@ -3605,6 +3709,10 @@ msgstr ""
 msgid "منطقة شحن ووكومرس تستخدم طريقة التوصيل هذه."
 msgstr ""
 
+#: src/Admin/TrackingPage.php:155
+msgid "موافقة الزائر"
+msgstr ""
+
 #: src/Admin/SuppliersPage.php:327
 msgid "مورد جديد"
 msgstr ""
@@ -3629,8 +3737,17 @@ msgstr ""
 msgid "نسبة خصم على مجموع الحزمة"
 msgstr ""
 
+#. translators: %s: platform names.
+#: src/Tracking/Frontend.php:143
+msgid "نستعمل أدوات قياس الإعلانات من %s لمعرفة فعالية إعلاناتنا. عند موافقتك تضع هذه الأدوات ملفات تعريف ارتباط في متصفحك، ونرسل إلى المنصة عند إتمام طلبك معلومات الطلب (المنتج والمبلغ) وبيانات مشفّرة غير قابلة للقراءة من الاسم ورقم الهاتف. لا نرسل عنوان التوصيل. يمكنك رفض ذلك من شريط الموافقة."
+msgstr ""
+
 #: src/Legal/Templates.php:140
 msgid "نستعمل بياناتك لتسجيل طلبك وتجهيزه وتوصيله والتواصل معك بشأنه. نشارك المعلومات اللازمة للتوصيل فقط مع شركة التوصيل."
+msgstr ""
+
+#: src/Tracking/Frontend.php:52
+msgid "نستعمل ملفات تعريف الارتباط وأدوات قياس الإعلانات لتحسين إعلاناتنا. هل توافق؟"
 msgstr ""
 
 #: src/Admin/FormsPage.php:392 src/Admin/OffersPage.php:346
@@ -3919,6 +4036,10 @@ msgstr ""
 msgid "ينتظر تأكيدك بالهاتف قبل التجهيز."
 msgstr ""
 
+#: src/Admin/TrackingPage.php:166
+msgid "يوجد في مدير أحداث تيك توك (TikTok Events Manager)."
+msgstr ""
+
 #: src/Admin/SettingsPage.php:245
 msgid "يُحفظ سعر الشراء مع كل سطر طلب وقت الطلب، فلا تتغير الهوامش السابقة. الهامش = مبلغ السطر بعد الخصم − سعر الشراء × الكمية، بدون تكلفة التوصيل."
 msgstr ""
@@ -3933,6 +4054,10 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:318
 msgid "يُقبل الطلب فوراً ويظهر جاهزاً للتجهيز."
+msgstr ""
+
+#: src/Admin/TrackingPage.php:163
+msgid "يُنشأ في مدير الأحداث ← الإعدادات ← Conversions API. بدونه يعمل البكسل في المتصفح فقط."
 msgstr ""
 
 #: src/Admin/DeliveryPage.php:749
@@ -3953,6 +4078,10 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:187 src/Admin/SettingsPage.php:201
 msgid "— لم أحدد بعد —"
+msgstr ""
+
+#: src/Admin/TrackingPage.php:100
+msgid "•••••• محفوظ. اتركه فارغاً للإبقاء عليه"
 msgstr ""
 
 #. translators: %d: hidden count.

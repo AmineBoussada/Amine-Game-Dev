@@ -165,6 +165,7 @@ $mails = array();
 $r     = submit( body() );
 check( 201 === $r['status'] && ! empty( $r['body']['order_id'] ), 'order created (201)' );
 $order = wc_get_order( $r['body']['order_id'] );
+check( '' === (string) $order->get_customer_ip_address() && '' === (string) $order->get_customer_user_agent(), 'visitor network address and browser are not kept on the order (only the keyed hash)' );
 check( $order && 'processing' === $order->get_status(), 'status is the owner setting (processing)' );
 check( Money::to_minor( (string) $order->get_total(), $d ) === ( 2000 + 600 ) * $u, 'total = 2 x 1000 + delivery 600, computed on the server' );
 check( 'cod' === $order->get_payment_method(), 'payment method: cash on delivery' );

@@ -102,6 +102,10 @@ msgstr "Déco Store"
 msgid "Déco Store — الإعدادات"
 msgstr "Déco Store — Réglages"
 
+#: src/Admin/TrackingPage.php:125
+msgid "Déco Store — التتبع والإعلانات"
+msgstr "Déco Store — Suivi et publicité"
+
 #: src/Admin/ReportsPage.php:258
 msgid "Déco Store — التقارير"
 msgstr "Déco Store — Rapports"
@@ -206,6 +210,10 @@ msgstr "ID des catégories (séparés par des virgules)"
 msgid "أرقام المنتجات (مفصولة بفاصلة)"
 msgstr "ID des produits (séparés par des virgules)"
 
+#: src/Admin/TrackingPage.php:162
+msgid "أرقام فقط. تجده في مدير الأحداث (Events Manager) في فيسبوك."
+msgstr "Chiffres uniquement. Vous le trouverez dans le Gestionnaire d'événements (Events Manager) de Facebook."
+
 #: src/Delivery/ShippingMethod.php:30
 msgid "أسعار التوصيل حسب الولاية والبلدية من Déco Store ← التوصيل."
 msgstr "Tarifs de livraison par wilaya et commune depuis Déco Store → Livraison."
@@ -290,6 +298,10 @@ msgstr "Créez la zone d'expédition depuis Déco Store → Livraison → Régla
 msgid "أو الصق المحتوى هنا"
 msgstr "Ou collez le contenu ici"
 
+#: src/Tracking/Frontend.php:53
+msgid "أوافق"
+msgstr "J'accepte"
+
 #: src/Admin/OffersPage.php:603
 msgid "أيام الأسبوع"
 msgstr "Jours de la semaine"
@@ -329,6 +341,10 @@ msgstr "Retour / annulation de commande"
 #: src/Admin/ProductLandingBox.php:285
 msgid "إزالة الصورة"
 msgstr "Retirer l'image"
+
+#: src/Admin/TrackingPage.php:77
+msgid "إصدار واجهة فيسبوك"
+msgstr "Version de l'API Facebook"
 
 #: src/Admin/FormsPage.php:456 src/Admin/ProductLandingBox.php:388
 msgid "إضافة"
@@ -622,6 +638,10 @@ msgstr "Dimensions"
 msgid "الأحد"
 msgstr "Dimanche"
 
+#: src/Admin/TrackingPage.php:171
+msgid "الأحداث: مشاهدة المنتج، بدء الطلب، إتمام الطلب. حدث إتمام الطلب يُرسل من المتصفح ومن الخادم بنفس المعرّف حتى لا يُحسب مرتين. الاسم والهاتف يُرسلان مشفّرين، ولا يُرسل عنوان التوصيل."
+msgstr "Événements : vue du produit, début de commande, commande terminée. L'événement de commande terminée est envoyé par le navigateur et par le serveur avec le même identifiant pour ne pas être compté deux fois. Le nom et le téléphone sont envoyés chiffrés ; l'adresse de livraison n'est jamais envoyée."
+
 #: src/Admin/OffersPage.php:455
 msgid "الأربعاء"
 msgstr "Mercredi"
@@ -770,6 +790,18 @@ msgstr "Les données que nous collectons"
 msgid "التاريخ"
 msgstr "Date"
 
+#: src/Admin/TrackingPage.php:151
+msgid "التتبع"
+msgstr "Suivi"
+
+#: src/Admin/TrackingPage.php:145
+msgid "التتبع متوقف حتى تفعّله. المعرّفات والرموز تأتي من حسابك في فيسبوك وتيك توك، ولا نملك أياً منها. تُحفظ الرموز في الموقع ولا تُعرض مرة أخرى."
+msgstr "Le suivi reste arrêté tant que vous ne l'activez pas. Les identifiants et jetons viennent de votre compte Facebook et TikTok ; nous n'en possédons aucun. Les jetons sont enregistrés sur le site et ne sont plus affichés."
+
+#: src/Admin/TrackingPage.php:38 src/Admin/TrackingPage.php:38
+msgid "التتبع والإعلانات"
+msgstr "Suivi et publicité"
+
 #: src/Admin/OffersPage.php:511
 msgid "التسعير"
 msgstr "Tarification"
@@ -914,7 +946,7 @@ msgstr "Options : une par ligne. Format valeur|libellé ou seulement le libellé
 msgid "الدفع"
 msgstr "Paiement"
 
-#: src/Forms/FormRenderer.php:98 src/Admin/StatusChecks.php:107 src/Orders/OrderFactory.php:161
+#: src/Forms/FormRenderer.php:98 src/Admin/StatusChecks.php:107 src/Orders/OrderFactory.php:165
 msgid "الدفع عند الاستلام"
 msgstr "Paiement à la livraison"
 
@@ -1578,6 +1610,10 @@ msgstr "Rechercher"
 msgid "بحث عن منتج"
 msgstr "Rechercher un produit"
 
+#: src/Admin/TrackingPage.php:158
+msgid "بدون شريط: يعمل دائماً. تأكد أن هذا يناسب القانون في بلدك"
+msgstr "Sans bandeau : fonctionne toujours. Vérifiez que cela convient à la loi de votre pays"
+
 #: src/Orders/OrderWidget.php:124
 msgid "بدون عرض"
 msgstr "Sans offre"
@@ -1786,6 +1822,10 @@ msgstr "Le montant total a changé. Vérifiez le nouveau montant puis appuyez de
 msgid "تفعيل"
 msgstr "Activer"
 
+#: src/Admin/TrackingPage.php:152
+msgid "تفعيل البكسل والأحداث"
+msgstr "Activer le pixel et les événements"
+
 #: src/Admin/InventoryPage.php:718
 msgid "تقرير فقط: لا يُصحَّح شيء تلقائياً. الفرق يعني أن المخزون تغيّر خارج WooCommerce (تعديل مباشر في قاعدة البيانات أو أداة أخرى)."
 msgstr "Rapport uniquement : rien n'est corrigé automatiquement. Un écart signifie que le stock a changé hors de WooCommerce (modification directe de la base de données ou autre outil)."
@@ -1851,6 +1891,10 @@ msgstr "Import terminé : %1$d nouveaux, %2$d mis à jour, %3$d ignorés."
 #: src/Admin/ProductLandingBox.php:290
 msgid "تم الحذف"
 msgstr "Supprimé"
+
+#: src/Admin/TrackingPage.php:127
+msgid "تم الحفظ."
+msgstr "Enregistré."
 
 #: src/Inventory/ProcurementState.php:46
 msgid "تم الطلب من المورد"
@@ -1990,7 +2034,7 @@ msgstr "Alerte de commande en double (heures)"
 msgid "تنبيه:"
 msgstr "Attention :"
 
-#: src/Orders/Checkout.php:616
+#: src/Orders/Checkout.php:626
 msgid "تنبيه: نفد المخزون أثناء إنشاء هذا الطلب (طلبان في نفس اللحظة). تحقق من التوفر قبل الشحن."
 msgstr "Attention : le stock s'est épuisé pendant la création de cette commande (deux commandes au même instant). Vérifiez la disponibilité avant l'expédition."
 
@@ -2090,6 +2134,10 @@ msgstr "Une erreur est survenue lors de l'enregistrement de la commande. Réessa
 msgid "حذف"
 msgstr "Supprimer"
 
+#: src/Admin/TrackingPage.php:102
+msgid "حذف الرمز المحفوظ"
+msgstr "Supprimer le jeton enregistré"
+
 #: src/Admin/FormsPage.php:315
 msgid "حذف الشرط"
 msgstr "Supprimer la condition"
@@ -2146,7 +2194,7 @@ msgstr "Enregistrer les tarifs"
 msgid "حفظ الإعدادات"
 msgstr "Enregistrer les réglages"
 
-#: src/Admin/SettingsPage.php:96 src/Admin/InventoryPage.php:419
+#: src/Admin/SettingsPage.php:96 src/Admin/InventoryPage.php:419 src/Admin/TrackingPage.php:172
 msgid "حفظ التغييرات"
 msgstr "Enregistrer les modifications"
 
@@ -2318,6 +2366,14 @@ msgstr "ID du produit offert"
 msgid "رقم هاتف"
 msgstr "Numéro de téléphone"
 
+#: src/Admin/TrackingPage.php:80
+msgid "رمز اختبار الأحداث لتيك توك"
+msgstr "Code de test d'événements TikTok"
+
+#: src/Admin/TrackingPage.php:76
+msgid "رمز اختبار الأحداث لفيسبوك"
+msgstr "Code de test d'événements Facebook"
+
 #: src/Admin/DeliveryPage.php:344
 msgid "رمز البلدية مسجّل في ولاية أخرى"
 msgstr "Le code commune est déjà enregistré dans une autre wilaya"
@@ -2325,6 +2381,18 @@ msgstr "Le code commune est déjà enregistré dans une autre wilaya"
 #: src/Admin/DeliveryPage.php:338
 msgid "رمز البلدية واسمها يجب أن يُكتبا معاً"
 msgstr "Le code et le nom de la commune doivent être saisis ensemble"
+
+#: src/Admin/TrackingPage.php:79
+msgid "رمز الوصول لتيك توك (Events API)"
+msgstr "Jeton d'accès TikTok (Events API)"
+
+#: src/Admin/TrackingPage.php:75
+msgid "رمز الوصول لفيسبوك (Conversions API)"
+msgstr "Jeton d'accès Facebook (Conversions API)"
+
+#: src/Admin/TrackingPage.php:167
+msgid "رمز الوصول لواجهة الأحداث. بدونه يعمل البكسل في المتصفح فقط."
+msgstr "Jeton d'accès à l'API d'événements. Sans lui, le pixel ne fonctionne que dans le navigateur."
 
 #: src/Admin/DeliveryPage.php:335
 msgid "رمز بلدية غير صالح"
@@ -2530,6 +2598,10 @@ msgstr "Deux paliers ont la même quantité"
 msgid "شريط «اطلب الآن»"
 msgstr "Barre « Commander »"
 
+#: src/Admin/TrackingPage.php:157
+msgid "شريط موافقة: لا يُحمَّل أي بكسل ولا تُرسل أي أحداث إلا بعد الموافقة (مستحسن)"
+msgstr "Bandeau de consentement : aucun pixel n'est chargé et aucun événement envoyé avant l'accord du visiteur (recommandé)"
+
 #: src/Admin/ReportsPage.php:564 src/Admin/ReportsPage.php:574
 msgid "صافي الهامش"
 msgstr "Marge nette"
@@ -2638,7 +2710,7 @@ msgstr "Commande"
 msgid "طلب مكرر محتمل (نفس الهاتف والمنتج)"
 msgstr "Doublon possible (même téléphone et même produit)"
 
-#: src/Orders/OrderFactory.php:201
+#: src/Orders/OrderFactory.php:205
 msgid "طلب من صفحة المنتج (الدفع عند الاستلام)."
 msgstr "Commande depuis la page produit (paiement à la livraison)."
 
@@ -2902,6 +2974,10 @@ msgstr "Valeur de l'action invalide"
 msgid "قيمة الحزمة"
 msgstr "Valeur du pack"
 
+#: src/Admin/TrackingPage.php:132
+msgid "قيمة غير صالحة (لم تُحفظ): "
+msgstr "Valeur non valide (non enregistrée) : "
+
 #: src/Admin/FormsPage.php:120
 msgid "قيمتان متطابقتان في الخيارات"
 msgstr "Deux options ont la même valeur"
@@ -2965,6 +3041,10 @@ msgstr "Non"
 #: src/Admin/SettingsPage.php:189
 msgid "لا أقبل الاسترجاع"
 msgstr "Je n'accepte pas les retours"
+
+#: src/Tracking/Frontend.php:54
+msgid "لا أوافق"
+msgstr "Je refuse"
 
 #: src/Admin/StatusChecks.php:189
 msgid "لا توجد أسعار توصيل بعد (Déco Store ← التوصيل ← الأسعار)."
@@ -3134,6 +3214,14 @@ msgstr "Non utilisés si Yoast ou Rank Math est activé (ce sont eux qui gèrent
 msgid "لا يُكتب أي شيء قبل تأكيدك بعد المعاينة."
 msgstr "Rien n'est écrit avant votre confirmation après l'aperçu."
 
+#: src/Admin/TrackingPage.php:164
+msgid "للتجربة فقط (يبدأ عادةً بـ TEST). اتركه فارغاً في الإنتاج وإلا لن تُحسب الأحداث في الإعلانات."
+msgstr "Pour les tests uniquement (commence souvent par TEST). Laissez vide en production, sinon les événements ne comptent pas pour les publicités."
+
+#: src/Admin/TrackingPage.php:168
+msgid "للتجربة فقط. اتركه فارغاً في الإنتاج."
+msgstr "Pour les tests uniquement. Laissez vide en production."
+
 #: src/Delivery/DeliveryService.php:127
 msgid "لم تُحدَّد الولاية."
 msgstr "Wilaya non choisie."
@@ -3222,7 +3310,7 @@ msgstr "Vous n'avez pas le droit de voir les coûts et les marges."
 msgid "ليست لديك صلاحية عرض هذه الصفحة."
 msgstr "Vous n'avez pas le droit de voir cette page."
 
-#: src/Admin/LegalPage.php:51
+#: src/Admin/LegalPage.php:51 src/Admin/TrackingPage.php:48
 msgid "ليست لديك صلاحية."
 msgstr "Vous n'avez pas l'autorisation."
 
@@ -3257,6 +3345,10 @@ msgstr "Panier moyen"
 #: src/Inventory/Availability.php:47
 msgid "متوفر في المخزون"
 msgstr "En stock"
+
+#: src/Admin/TrackingPage.php:165
+msgid "مثال v22.0. تحقق من الإصدار الحالي في موقع مطوري فيسبوك إن توقفت الأحداث."
+msgstr "Exemple v22.0. Si les événements s'arrêtent, vérifiez la version actuelle sur le site développeurs de Facebook."
 
 #: src/Admin/DeliveryPage.php:470
 msgid "مثال على الشكل (بيانات وهمية):"
@@ -3382,6 +3474,14 @@ msgstr "Aperçu : les données sont correctes et aucune commande n'a été envoy
 msgid "معرض الصور (من ووكومرس)"
 msgstr "Galerie d'images (depuis WooCommerce)"
 
+#: src/Admin/TrackingPage.php:78
+msgid "معرّف بكسل تيك توك (Pixel Code)"
+msgstr "Identifiant du pixel TikTok (Pixel Code)"
+
+#: src/Admin/TrackingPage.php:74
+msgid "معرّف بكسل فيسبوك (Pixel ID)"
+msgstr "Identifiant du pixel Facebook (Pixel ID)"
+
 #: src/Admin/ProductLandingBox.php:360
 msgid "معطّلة (صفحة ووكومرس العادية)"
 msgstr "Désactivée (page WooCommerce standard)"
@@ -3478,6 +3578,10 @@ msgstr "Annulé"
 msgid "ملف CSV (UTF-8، الفاصل , أو ;)"
 msgstr "Fichier CSV (UTF-8, séparateur , ou ;)"
 
+#: src/Tracking/Frontend.php:144
+msgid "ملفات تعريف الارتباط وقياس الإعلانات"
+msgstr "Cookies et mesure publicitaire"
+
 #: src/Admin/OffersPage.php:611 src/Admin/ReportsPage.php:313 src/Admin/InventoryPage.php:542
 msgid "من"
 msgstr "Du"
@@ -3562,6 +3666,10 @@ msgstr "La zone d'expédition existe déjà."
 msgid "منطقة شحن ووكومرس تستخدم طريقة التوصيل هذه."
 msgstr "Une zone d'expédition WooCommerce utilise ce mode de livraison."
 
+#: src/Admin/TrackingPage.php:155
+msgid "موافقة الزائر"
+msgstr "Consentement du visiteur"
+
 #: src/Admin/SuppliersPage.php:327
 msgid "مورد جديد"
 msgstr "Nouveau fournisseur"
@@ -3586,9 +3694,17 @@ msgstr "Taux de marge (lignes à coût connu)"
 msgid "نسبة خصم على مجموع الحزمة"
 msgstr "Pourcentage de remise sur le total du pack"
 
+#: src/Tracking/Frontend.php:143
+msgid "نستعمل أدوات قياس الإعلانات من %s لمعرفة فعالية إعلاناتنا. عند موافقتك تضع هذه الأدوات ملفات تعريف ارتباط في متصفحك، ونرسل إلى المنصة عند إتمام طلبك معلومات الطلب (المنتج والمبلغ) وبيانات مشفّرة غير قابلة للقراءة من الاسم ورقم الهاتف. لا نرسل عنوان التوصيل. يمكنك رفض ذلك من شريط الموافقة."
+msgstr "Nous utilisons les outils de mesure publicitaire de %s pour savoir si nos publicités sont efficaces. Avec votre accord, ces outils déposent des cookies dans votre navigateur et, lorsque vous terminez votre commande, nous envoyons à la plateforme les informations de la commande (produit et montant) ainsi que des données chiffrées et illisibles issues du nom et du numéro de téléphone. Nous n'envoyons pas l'adresse de livraison. Vous pouvez refuser depuis le bandeau de consentement."
+
 #: src/Legal/Templates.php:140
 msgid "نستعمل بياناتك لتسجيل طلبك وتجهيزه وتوصيله والتواصل معك بشأنه. نشارك المعلومات اللازمة للتوصيل فقط مع شركة التوصيل."
 msgstr "Nous utilisons vos données pour enregistrer, préparer et livrer votre commande et vous contacter à ce sujet. Nous ne partageons avec la société de livraison que les informations nécessaires à la livraison."
+
+#: src/Tracking/Frontend.php:52
+msgid "نستعمل ملفات تعريف الارتباط وأدوات قياس الإعلانات لتحسين إعلاناتنا. هل توافق؟"
+msgstr "Nous utilisons des cookies et des outils de mesure publicitaire pour améliorer nos publicités. Acceptez-vous ?"
 
 #: src/Admin/FormsPage.php:392 src/Admin/OffersPage.php:346
 msgid "نسخ"
@@ -3870,6 +3986,10 @@ msgstr "Vous pouvez demander le retour ou l'échange du produit dans les %s jour
 msgid "ينتظر تأكيدك بالهاتف قبل التجهيز."
 msgstr "Attend votre confirmation par téléphone avant la préparation."
 
+#: src/Admin/TrackingPage.php:166
+msgid "يوجد في مدير أحداث تيك توك (TikTok Events Manager)."
+msgstr "Disponible dans le gestionnaire d'événements TikTok (TikTok Events Manager)."
+
 #: src/Admin/SettingsPage.php:245
 msgid "يُحفظ سعر الشراء مع كل سطر طلب وقت الطلب، فلا تتغير الهوامش السابقة. الهامش = مبلغ السطر بعد الخصم − سعر الشراء × الكمية، بدون تكلفة التوصيل."
 msgstr "Le prix d'achat est enregistré avec chaque ligne au moment de la commande : les marges passées ne changent pas. Marge = montant de la ligne après remise − prix d'achat × quantité, sans le coût de livraison."
@@ -3885,6 +4005,10 @@ msgstr "Commandé chez le fournisseur après la commande"
 #: src/Admin/SettingsPage.php:318
 msgid "يُقبل الطلب فوراً ويظهر جاهزاً للتجهيز."
 msgstr "La commande est acceptée immédiatement et apparaît prête à préparer."
+
+#: src/Admin/TrackingPage.php:163
+msgid "يُنشأ في مدير الأحداث ← الإعدادات ← Conversions API. بدونه يعمل البكسل في المتصفح فقط."
+msgstr "Créé dans le Gestionnaire d'événements → Paramètres → Conversions API. Sans lui, le pixel ne fonctionne que dans le navigateur."
 
 #: src/Admin/DeliveryPage.php:749
 msgid "— اختر —"
@@ -3905,6 +4029,10 @@ msgstr "— Aucun —"
 #: src/Admin/SettingsPage.php:187 src/Admin/SettingsPage.php:201
 msgid "— لم أحدد بعد —"
 msgstr "— Pas encore défini —"
+
+#: src/Admin/TrackingPage.php:100
+msgid "•••••• محفوظ. اتركه فارغاً للإبقاء عليه"
+msgstr "•••••• enregistré. Laissez vide pour le conserver"
 
 #: src/Admin/DeliveryPage.php:518
 msgid "… و%d سطراً آخر."

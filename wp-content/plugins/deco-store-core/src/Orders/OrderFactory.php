@@ -137,6 +137,10 @@ class OrderFactory {
 				$order->add_item( $ship );
 			}
 
+			// WooCommerce records the visitor's network address and browser on every order. This store keeps only a keyed hash of the address (see Privacy), so the native fields are emptied.
+			$order->set_customer_ip_address( '' );
+			$order->set_customer_user_agent( '' );
+
 			// Customer (guest). The whole name goes into the first-name field: no guess about how to split it.
 			$address = '' !== (string) $mapped['address'] ? (string) $mapped['address'] : ( $pickup ? $pickup['name'] . ( '' !== $pickup['address'] ? ' — ' . $pickup['address'] : '' ) : '' );
 			$state   = $wilaya ? GeoCode::to_wc_state( $wilaya['code'] ) : '';

@@ -536,6 +536,16 @@ class Checkout {
 			)
 		);
 		self::check_oversell( $order, $product );
+		try {
+			/**
+			 * Fires inside the order request once the order exists (advertising events are queued here).
+			 *
+			 * @param \WC_Order $order Order.
+			 */
+			do_action( 'ds_core_order_created', $order );
+		} catch ( \Throwable $e ) {
+			Logger::warning( 'order_created_hook_failed', array( 'order_id' => $order->get_id() ) ); // An extension must never lose an order.
+		}
 
 		return self::answer(
 			201,
