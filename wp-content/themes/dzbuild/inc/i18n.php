@@ -51,6 +51,7 @@ function dz_strings() {
 			'location' => 'Lieu', 'year' => 'Année', 'surface' => 'Surface', 'category' => 'Type', 'back_projects' => 'Retour aux chantiers', 'similar' => 'Autres chantiers',
 			'archive_title' => 'Nos chantiers', 'archive_sub' => 'Un aperçu de nos réalisations récentes.', 'not_found' => 'Page introuvable', 'not_found_t' => 'Cette page n\'existe pas ou a été déplacée.', 'home' => 'Accueil',
 			'menu' => 'Menu', 'lang_switch' => 'العربية',
+			'theme_dark' => 'Activer le mode sombre', 'theme_light' => 'Activer le mode clair',
 		],
 		'ar' => [
 			'nav_services' => 'خدماتنا', 'nav_projects' => 'مشاريعنا', 'nav_about' => 'من نحن', 'nav_contact' => 'اتصل بنا',
@@ -83,6 +84,7 @@ function dz_strings() {
 			'location' => 'الموقع', 'year' => 'السنة', 'surface' => 'المساحة', 'category' => 'النوع', 'back_projects' => 'العودة إلى المشاريع', 'similar' => 'مشاريع أخرى',
 			'archive_title' => 'مشاريعنا', 'archive_sub' => 'نظرة على أحدث إنجازاتنا.', 'not_found' => 'الصفحة غير موجودة', 'not_found_t' => 'هذه الصفحة غير موجودة أو تم نقلها.', 'home' => 'الرئيسية',
 			'menu' => 'القائمة', 'lang_switch' => 'Français',
+			'theme_dark' => 'تفعيل الوضع الليلي', 'theme_light' => 'تفعيل الوضع النهاري',
 		],
 	];
 	return $s;

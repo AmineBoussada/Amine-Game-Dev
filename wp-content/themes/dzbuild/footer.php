@@ -8,7 +8,7 @@ $social = array_filter( [ 'Facebook' => dz_opt( 'facebook' ), 'Instagram' => dz_
 	<div class="container footer-grid">
 		<div>
 			<a class="brand brand--footer" href="<?php echo esc_url( dz_home() ); ?>">
-				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-mark.png' ); ?>" alt="" width="38" height="42">
+				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-mark-light.png' ); ?>" alt="" width="38" height="42">
 				<span class="brand-name">Dz <b>Build</b></span>
 			</a>
 			<p class="muted"><?php dz_e( 'footer_about' ); ?></p>

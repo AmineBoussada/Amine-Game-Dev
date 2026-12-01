@@ -9,6 +9,29 @@
 	function $(s, c) { return (c || d).querySelector(s); }
 	function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
 
+	/* ---- Thème clair / sombre ---- */
+	var toggle = $('.theme-toggle');
+	var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+	function currentTheme() { return root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light'); }
+	function syncToggle() {
+		if (!toggle) return;
+		var dark = currentTheme() === 'dark';
+		var label = toggle.getAttribute(dark ? 'data-label-light' : 'data-label-dark');
+		toggle.setAttribute('aria-label', label); toggle.setAttribute('title', label);
+		toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+	}
+	if (toggle) {
+		toggle.addEventListener('click', function () {
+			var next = currentTheme() === 'dark' ? 'light' : 'dark';
+			if (!reduce) { root.classList.add('theme-anim'); setTimeout(function () { root.classList.remove('theme-anim'); }, 400); }
+			root.setAttribute('data-theme', next);
+			try { localStorage.setItem('dzb-theme', next); } catch (e) {}
+			syncToggle();
+		});
+		if (mq && mq.addEventListener) mq.addEventListener('change', syncToggle);
+		syncToggle();
+	}
+
 	/* ---- Menu mobile ---- */
 	var burger = $('.burger'), nav = $('#nav');
 	if (burger && nav) {
