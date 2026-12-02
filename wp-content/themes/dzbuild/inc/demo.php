@@ -10,6 +10,10 @@ add_action( 'admin_menu', function () {
 } );
 
 function dzb_demo_page() {
+	if ( isset( $_POST['dzb_images'] ) && check_admin_referer( 'dzb_seed' ) && current_user_can( 'manage_options' ) ) {
+		$n = dzb_demo_attach_images();
+		echo '<div class="notice notice-success"><p>' . esc_html( sprintf( 'Images de démonstration : %d contenus mis à jour.', $n ) ) . '</p></div>';
+	}
 	if ( isset( $_POST['dzb_seed'] ) && check_admin_referer( 'dzb_seed' ) && current_user_can( 'manage_options' ) ) {
 		$r = dzb_seed_demo();
 		echo '<div class="notice notice-success"><p>' . esc_html( $r ) . '</p></div>';
@@ -18,7 +22,10 @@ function dzb_demo_page() {
 	echo '<p>Crée les langues (Français / العربية) si Polylang est actif, puis des slides, services, chantiers et témoignages d\'exemple en deux langues. Ne s\'exécute qu\'une fois.</p>';
 	if ( ! function_exists( 'pll_save_post_translations' ) ) echo '<p><strong>Polylang n\'est pas actif :</strong> installez et activez-le pour le bilinguisme. Le contenu sera créé en français uniquement.</p>';
 	echo '<form method="post">'; wp_nonce_field( 'dzb_seed' );
-	submit_button( 'Importer le contenu de démonstration', 'primary', 'dzb_seed' );
+	submit_button( 'Importer le contenu de démonstration', 'primary', 'dzb_seed', false );
+	echo ' ';
+	submit_button( 'Ajouter les images de démonstration', 'secondary', 'dzb_images', false );
+	echo '<p class="description">Les images ajoutent une photo aux slides et aux chantiers d\'exemple qui n\'en ont pas encore. Remplacez-les par les photos de vos vrais chantiers avant la mise en ligne.</p>';
 	echo '</form></div>';
 }
 
@@ -119,6 +126,73 @@ function dzb_seed_demo() {
 	update_option( 'blogname', 'Dz Build' );
 	update_option( 'blogdescription', 'Entreprise de construction' );
 	flush_rewrite_rules();
+	dzb_demo_attach_images();
 	update_option( 'dzb_demo_done', 1 );
 	return 'Contenu de démonstration importé' . ( $pll ? ' (FR + AR).' : ' (FR uniquement, Polylang inactif).' );
+}
+
+/**
+ * Images de démonstration (assets/demo/) : 1re image = image mise en avant, les suivantes = galerie.
+ * Clés = titres français du contenu de démo ; la traduction arabe reçoit les mêmes images.
+ */
+function dzb_demo_images_map() {
+	return [
+		'hero_slide' => [
+			'Gros œuvre et maçonnerie' => [ 'chantier-ingenieurs.jpg' ],
+			'Rénovation et extension'  => [ 'gros-oeuvre-maison.jpg' ],
+			'Promotion immobilière'    => [ 'residence-livree.jpg' ],
+		],
+		'project' => [
+			'Villa Les Dunes'          => [ 'gros-oeuvre-maison.jpg', 'gros-oeuvre-detail.jpg' ],
+			'Résidence El Amel'        => [ 'residence-livree.jpg', 'chantier-grue.jpg', 'grand-chantier.jpg' ],
+			'Réhabilitation Casbah'    => [ 'chantier-ingenieurs.jpg', 'gros-oeuvre-detail.jpg' ],
+			'Centre d\'affaires Hodna' => [ 'chantier-grue.jpg', 'chantier-ingenieurs.jpg' ],
+			'Villa Zianides'           => [ 'gros-oeuvre-detail.jpg', 'gros-oeuvre-maison.jpg' ],
+			'Résidence Corniche'       => [ 'grand-chantier.jpg', 'residence-livree.jpg' ],
+		],
+	];
+}
+
+/** Importe un fichier de assets/demo/ dans la médiathèque (une seule fois) et renvoie son ID. */
+function dzb_demo_attachment( $file ) {
+	$cache = get_option( 'dzb_demo_media', [] );
+	if ( ! empty( $cache[ $file ] ) && get_post( $cache[ $file ] ) ) return (int) $cache[ $file ];
+	$src = get_template_directory() . '/assets/demo/' . $file;
+	if ( ! is_readable( $src ) ) return 0;
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$tmp = wp_tempnam( $file );
+	if ( ! $tmp || ! copy( $src, $tmp ) ) return 0;
+	$id = media_handle_sideload( [ 'name' => 'dzbuild-' . $file, 'tmp_name' => $tmp ], 0, 'Dz Build — image de démonstration' );
+	if ( is_wp_error( $id ) ) { @unlink( $tmp ); return 0; }
+	update_post_meta( $id, '_wp_attachment_image_alt', 'Chantier de construction — image de démonstration' );
+	$cache[ $file ] = $id;
+	update_option( 'dzb_demo_media', $cache, false );
+	return (int) $id;
+}
+
+/** Ajoute les images aux contenus de démo qui n'ont pas encore d'image. Renvoie le nombre de contenus mis à jour. */
+function dzb_demo_attach_images() {
+	$pll = function_exists( 'pll_get_post_translations' );
+	$count = 0;
+	foreach ( dzb_demo_images_map() as $type => $items ) {
+		foreach ( $items as $title => $files ) {
+			$args = [ 'post_type' => $type, 'title' => $title, 'numberposts' => 1, 'post_status' => 'any', 'suppress_filters' => false ];
+			if ( $pll ) $args['lang'] = 'fr';
+			$found = get_posts( $args );
+			if ( ! $found ) continue;
+			$ids = $pll ? array_values( pll_get_post_translations( $found[0]->ID ) ) : [ $found[0]->ID ];
+			if ( ! $ids ) $ids = [ $found[0]->ID ];
+			$media = array_values( array_filter( array_map( 'dzb_demo_attachment', $files ) ) );
+			if ( ! $media ) continue;
+			foreach ( $ids as $pid ) {
+				if ( has_post_thumbnail( $pid ) ) continue;
+				set_post_thumbnail( $pid, $media[0] );
+				if ( $type === 'project' && count( $media ) > 1 ) update_post_meta( $pid, 'dzb_gallery', implode( ',', array_slice( $media, 1 ) ) );
+				$count++;
+			}
+		}
+	}
+	return $count;
 }

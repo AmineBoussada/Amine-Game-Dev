@@ -81,7 +81,7 @@ p{margin:0 0 1em}
 .nav-pill{display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(17,17,17,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px)}
 .nav-pill a{padding:9px 20px;border-radius:999px;color:rgba(255,255,255,.82);font-size:14px;font-weight:600;transition:background .25s,color .25s}
 .nav-pill a:hover{background:rgba(255,255,255,.12);color:#fff}
-.nav-lang--mobile{display:none}
+.nav-pill .nav-lang--mobile{display:none}
 .nav-actions{display:flex;align-items:center;gap:12px}
 .nav-lang{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(17,17,17,.4);backdrop-filter:blur(10px)}
 .nav-lang:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
@@ -252,7 +252,8 @@ body:not(.home) .site-header,.site-header.is-scrolled{background:linear-gradient
 .back{display:inline-block;color:var(--steel-2);font-size:14px;margin-bottom:18px}
 [dir=rtl] .back{direction:rtl}
 .back:hover{color:var(--yellow)}
-.project-layout{display:grid;grid-template-columns:1fr 340px;gap:clamp(28px,4vw,56px);align-items:start}
+.project-layout>*{min-width:0}
+.project-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,4vw,56px);align-items:start}
 .gallery-swiper{position:relative;border-radius:var(--r-md);overflow:hidden;margin-bottom:32px;background:var(--black)}
 .gallery-swiper img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .gallery-swiper .gal-prev,.gallery-swiper .gal-next{position:absolute;top:50%;z-index:5;transform:translateY(-50%)}
@@ -304,7 +305,7 @@ body:not(.home) .site-header,.site-header.is-scrolled{background:linear-gradient
 	.nav-pill{position:absolute;inset:78px var(--gap) auto var(--gap);flex-direction:column;align-items:stretch;padding:12px;border-radius:var(--r-md);background:rgba(17,17,17,.96);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .3s,visibility .3s}
 	.nav-pill.is-open{opacity:1;visibility:visible;transform:none}
 	.nav-pill a{padding:14px 18px;font-size:16px}
-	.nav-lang--mobile{display:block;color:var(--yellow)}
+	.nav-pill .nav-lang--mobile{display:block;color:var(--yellow);border:0;background:none;backdrop-filter:none;min-height:0}
 	.hero-badge{display:none}
 	.hero-inner{padding-bottom:130px}
 }
