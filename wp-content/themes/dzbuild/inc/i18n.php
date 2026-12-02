@@ -161,9 +161,18 @@ function dz_strings() {
 	return $s;
 }
 
+/** Textes modifiés dans Dz Build → Textes du site (option dzb_texts : [ 'fr' => [clé => texte], 'ar' => [...] ]). */
+function dz_text_overrides() {
+	static $o = null;
+	if ( $o === null ) { $o = get_option( 'dzb_texts', [] ); if ( ! is_array( $o ) ) $o = []; }
+	return $o;
+}
+
 function dz_t( $key ) {
-	$s = dz_strings();
 	$l = dz_lang();
+	$o = dz_text_overrides();
+	if ( isset( $o[ $l ][ $key ] ) && $o[ $l ][ $key ] !== '' ) return $o[ $l ][ $key ];
+	$s = dz_strings();
 	return $s[ $l ][ $key ] ?? ( $s['fr'][ $key ] ?? $key );
 }
 function dz_e( $key ) { echo esc_html( dz_t( $key ) ); }

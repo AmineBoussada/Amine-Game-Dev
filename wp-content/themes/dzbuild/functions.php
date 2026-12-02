@@ -12,6 +12,8 @@ require_once get_template_directory() . '/inc/post-types.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/quote.php';
 require_once get_template_directory() . '/inc/contact.php';
+require_once get_template_directory() . '/inc/smtp.php';
+if ( is_admin() ) require_once get_template_directory() . '/inc/admin.php';
 require_once get_template_directory() . '/inc/demo.php';
 
 add_action( 'after_setup_theme', function () {

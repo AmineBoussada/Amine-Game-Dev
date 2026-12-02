@@ -27,7 +27,7 @@
 			<?php
 			if ( has_nav_menu( 'primary' ) ) {
 				wp_nav_menu( [ 'theme_location' => 'primary', 'container' => false, 'items_wrap' => '%3$s', 'depth' => 1, 'walker' => new class extends Walker_Nav_Menu {
-					function start_el( &$o, $item, $depth = 0, $args = null, $id = 0 ) { $o .= '<a href="' . esc_url( $item->url ) . '">' . esc_html( $item->title ) . '</a>'; }
+					function start_el( &$o, $item, $depth = 0, $args = null, $id = 0 ) { $on = $item->current || $item->current_item_ancestor; $o .= '<a href="' . esc_url( $item->url ) . '"' . ( $on ? ' class="is-current" aria-current="page"' : '' ) . '>' . esc_html( $item->title ) . '</a>'; }
 				} ] );
 			} else { ?>
 				<?php
