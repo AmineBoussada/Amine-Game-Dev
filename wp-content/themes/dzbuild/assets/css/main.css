@@ -272,7 +272,7 @@ body:not(.home) .site-header,.site-header.is-scrolled{background:linear-gradient
 
 /* ---------- Footer ---------- */
 .site-footer{background:var(--band);color:#fff;padding-top:80px;position:relative;overflow:hidden}
-.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:var(--gap)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:var(--gap)}
 .site-footer h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:16px}
 .is-ar .site-footer h3{letter-spacing:0;font-size:16px}
 .site-footer .mt{margin-top:28px}
@@ -298,6 +298,7 @@ body:not(.home) .site-header,.site-header.is-scrolled{background:linear-gradient
 	.steps-line{display:none}
 	.facts{position:static}
 	.stats-grid{grid-template-columns:repeat(2,1fr);row-gap:28px}
+	.footer-grid{grid-template-columns:repeat(2,1fr);row-gap:36px}
 }
 @media (max-width:860px){
 	.burger{display:block}
@@ -371,6 +372,7 @@ body:not(.home) .site-header,.site-header.is-scrolled{background:linear-gradient
 .img-reveal{position:relative;margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--surface-alt)}
 .img-reveal img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
 .js [data-img-reveal]{clip-path:inset(100% 0 0 0)}
+.img-reveal [data-parallax-img]{position:relative;top:-10%;height:120%}
 
 /* À propos */
 .story{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,90px);align-items:center}
@@ -379,7 +381,7 @@ body:not(.home) .site-header,.site-header.is-scrolled{background:linear-gradient
 .story-media .img-reveal{aspect-ratio:4/4.6}
 .years-badge{position:absolute;inset-inline-end:-18px;bottom:28px;background:var(--yellow);color:var(--on-accent);border-radius:var(--r-md);padding:20px 24px;display:grid;box-shadow:0 20px 40px -18px var(--shadow)}
 .years-badge b{font-size:clamp(40px,5vw,60px);line-height:1;font-weight:800}
-.years-badge span{font-weight:700;font-size:14px}
+.years-badge>span{font-weight:700;font-size:14px}
 .story-text h2{font-size:clamp(32px,4.4vw,56px);margin-bottom:14px}
 .story-sub{font-size:20px;color:var(--text-muted);font-weight:700;margin-bottom:18px}
 .timeline-swiper{overflow:hidden;padding-top:6px}
