@@ -14,6 +14,15 @@ $social = array_filter( [ 'Facebook' => dz_opt( 'facebook' ), 'Instagram' => dz_
 			<p class="muted"><?php dz_e( 'footer_about' ); ?></p>
 		</div>
 		<div>
+			<h3><?php dz_e( 'footer_links' ); ?></h3>
+			<ul class="plain">
+				<li><a href="<?php echo esc_url( dz_page_url( 'services' ) ); ?>"><?php dz_e( 'nav_services' ); ?></a></li>
+				<li><a href="<?php echo esc_url( dz_projects_url() ); ?>"><?php dz_e( 'nav_projects' ); ?></a></li>
+				<li><a href="<?php echo esc_url( dz_page_url( 'about' ) ); ?>"><?php dz_e( 'nav_about' ); ?></a></li>
+				<li><a href="<?php echo esc_url( dz_page_url( 'contact' ) ); ?>"><?php dz_e( 'nav_contact' ); ?></a></li>
+			</ul>
+		</div>
+		<div>
 			<h3><?php dz_e( 'footer_contact' ); ?></h3>
 			<ul class="plain">
 				<?php if ( $phone ) : ?><li><a href="tel:<?php echo esc_attr( preg_replace( '/[^\d+]/', '', $phone ) ); ?>" dir="ltr"><?php echo esc_html( $phone ); ?></a></li><?php endif; ?>

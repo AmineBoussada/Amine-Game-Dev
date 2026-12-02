@@ -11,6 +11,7 @@ require_once get_template_directory() . '/inc/icons.php';
 require_once get_template_directory() . '/inc/post-types.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/quote.php';
+require_once get_template_directory() . '/inc/contact.php';
 require_once get_template_directory() . '/inc/demo.php';
 
 add_action( 'after_setup_theme', function () {

@@ -30,10 +30,10 @@
 					function start_el( &$o, $item, $depth = 0, $args = null, $id = 0 ) { $o .= '<a href="' . esc_url( $item->url ) . '">' . esc_html( $item->title ) . '</a>'; }
 				} ] );
 			} else { ?>
-				<a href="<?php echo esc_url( dz_anchor( 'services' ) ); ?>"><?php dz_e( 'nav_services' ); ?></a>
-				<a href="<?php echo esc_url( dz_anchor( 'projets' ) ); ?>"><?php dz_e( 'nav_projects' ); ?></a>
-				<a href="<?php echo esc_url( dz_anchor( 'apropos' ) ); ?>"><?php dz_e( 'nav_about' ); ?></a>
-				<a href="<?php echo esc_url( dz_anchor( 'devis' ) ); ?>"><?php dz_e( 'nav_contact' ); ?></a>
+				<?php
+				$nav = [ [ dz_page_url( 'services' ), 'nav_services', is_page_template( 'template-services.php' ) ], [ dz_projects_url(), 'nav_projects', is_post_type_archive( 'project' ) || is_singular( 'project' ) || is_tax( 'project_cat' ) ], [ dz_page_url( 'about' ), 'nav_about', is_page_template( 'template-about.php' ) ], [ dz_page_url( 'contact' ), 'nav_contact', is_page_template( 'template-contact.php' ) ] ];
+				foreach ( $nav as [ $url, $label, $on ] ) printf( '<a href="%s"%s>%s</a>', esc_url( $url ), $on ? ' class="is-current" aria-current="page"' : '', esc_html( dz_t( $label ) ) );
+				?>
 			<?php } ?>
 			<a class="nav-lang nav-lang--mobile" href="<?php echo esc_url( dz_lang_switch_url() ); ?>" hreflang="<?php echo $ar ? 'fr' : 'ar'; ?>"><?php dz_e( 'lang_switch' ); ?></a>
 		</nav>

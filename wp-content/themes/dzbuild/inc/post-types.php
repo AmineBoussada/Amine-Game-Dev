@@ -18,7 +18,7 @@ add_action( 'init', function () {
 	$reg( 'service', [
 		'labels' => [ 'name' => 'Services', 'singular_name' => 'Service', 'add_new_item' => 'Ajouter un service', 'edit_item' => 'Modifier le service' ],
 		'menu_icon' => 'dashicons-hammer', 'public' => false, 'show_ui' => true, 'publicly_queryable' => false,
-		'supports' => [ 'title', 'excerpt', 'page-attributes' ],
+		'supports' => [ 'title', 'excerpt', 'editor', 'thumbnail', 'page-attributes' ],
 	] );
 
 	$reg( 'project', [

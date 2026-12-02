@@ -80,6 +80,7 @@ $stats = [
 			</article>
 			<?php endforeach; ?>
 		</div>
+		<p class="more-link" data-reveal><a class="btn btn--dark btn--sm" href="<?php echo esc_url( dz_page_url( 'services' ) ); ?>"><?php dz_e( 'services_all' ); echo dz_arrow(); ?></a></p>
 	</div>
 </section>
 
@@ -92,7 +93,7 @@ $stats = [
 				<h2><?php dz_e( 'projects_title' ); ?></h2>
 			</div>
 			<div class="head-actions">
-				<a class="btn btn--glass btn--sm" href="<?php echo esc_url( get_post_type_archive_link( 'project' ) ?: '#' ); ?>"><?php dz_e( 'projects_all' ); ?></a>
+				<a class="btn btn--glass btn--sm" href="<?php echo esc_url( dz_projects_url() ); ?>"><?php dz_e( 'projects_all' ); ?></a>
 				<div class="hero-arrows">
 					<button class="arrow-btn proj-prev" aria-label="Prev">‹</button>
 					<button class="arrow-btn proj-next" aria-label="Next">›</button>
@@ -116,7 +117,10 @@ $stats = [
 			<span class="kicker"><?php dz_e( 'about_kicker' ); ?></span>
 			<h2><?php dz_e( 'about_title' ); ?></h2>
 			<p class="lead-dark"><?php dz_e( 'about_text' ); ?></p>
-			<a class="btn btn--dark" href="<?php echo esc_url( dz_anchor( 'devis' ) ); ?>"><?php dz_e( 'cta_quote' ); echo dz_arrow(); ?></a>
+			<div class="btn-row">
+				<a class="btn btn--dark" href="<?php echo esc_url( dz_anchor( 'devis' ) ); ?>"><?php dz_e( 'cta_quote' ); echo dz_arrow(); ?></a>
+				<a class="btn btn--outline" href="<?php echo esc_url( dz_page_url( 'about' ) ); ?>"><?php dz_e( 'about_more' ); ?></a>
+			</div>
 		</div>
 		<div class="pillars">
 			<?php for ( $p = 1; $p <= 4; $p++ ) : ?>
@@ -130,24 +134,7 @@ $stats = [
 </section>
 
 <!-- MÉTHODE -->
-<section class="section section--steel" id="methode">
-	<div class="container">
-		<header class="section-head" data-reveal>
-			<span class="kicker kicker--dark"><?php dz_e( 'process_kicker' ); ?></span>
-			<h2><?php dz_e( 'process_title' ); ?></h2>
-		</header>
-		<div class="steps">
-			<div class="steps-line"><i></i></div>
-			<?php for ( $n = 1; $n <= 4; $n++ ) : ?>
-			<div class="step" data-reveal>
-				<span class="step-dot"><?php echo (int) $n; ?></span>
-				<h3><?php dz_e( "step{$n}" ); ?></h3>
-				<p><?php dz_e( "step{$n}_d" ); ?></p>
-			</div>
-			<?php endfor; ?>
-		</div>
-	</div>
-</section>
+<?php get_template_part( 'template-parts/process' ); ?>
 
 <!-- TÉMOIGNAGES -->
 <?php if ( $testis ) : ?>

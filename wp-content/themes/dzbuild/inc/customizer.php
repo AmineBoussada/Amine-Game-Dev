@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 function dz_defaults() {
 	return [
 		'phone' => '+213 555 00 00 00', 'whatsapp' => '213555000000', 'email' => 'contact@dzbuild.dz',
-		'address_fr' => 'Alger, Algérie', 'address_ar' => 'الجزائر العاصمة، الجزائر',
+		'address_fr' => 'Alger, Algérie', 'map_query' => 'Alger, Algérie', 'address_ar' => 'الجزائر العاصمة، الجزائر',
 		'hours_fr' => 'Dim – Jeu : 8h – 17h', 'hours_ar' => 'الأحد – الخميس : 8:00 – 17:00',
 		'stat_years' => '15', 'stat_projects' => '240', 'stat_team' => '120', 'stat_wilayas' => '18',
 	];
@@ -36,6 +36,7 @@ add_action( 'customize_register', function ( $wp ) {
 		[ 'address_ar', 'العنوان (عربي)' ],
 		[ 'hours_fr', 'Horaires (français)' ],
 		[ 'hours_ar', 'أوقات العمل (عربي)' ],
+		[ 'map_query', 'Adresse pour la carte (ex. Rue Didouche Mourad, Alger)' ],
 		[ 'facebook', 'Facebook (URL)' ],
 		[ 'instagram', 'Instagram (URL)' ],
 		[ 'linkedin', 'LinkedIn (URL)' ],

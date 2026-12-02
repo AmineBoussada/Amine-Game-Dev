@@ -10,6 +10,10 @@ add_action( 'admin_menu', function () {
 } );
 
 function dzb_demo_page() {
+	if ( isset( $_POST['dzb_pages'] ) && check_admin_referer( 'dzb_seed' ) && current_user_can( 'manage_options' ) ) {
+		$n = dzb_demo_create_pages();
+		echo '<div class="notice notice-success"><p>' . esc_html( sprintf( 'Pages : %d page(s) créée(s).', $n ) ) . '</p></div>';
+	}
 	if ( isset( $_POST['dzb_images'] ) && check_admin_referer( 'dzb_seed' ) && current_user_can( 'manage_options' ) ) {
 		$n = dzb_demo_attach_images();
 		echo '<div class="notice notice-success"><p>' . esc_html( sprintf( 'Images de démonstration : %d contenus mis à jour.', $n ) ) . '</p></div>';
@@ -25,6 +29,8 @@ function dzb_demo_page() {
 	submit_button( 'Importer le contenu de démonstration', 'primary', 'dzb_seed', false );
 	echo ' ';
 	submit_button( 'Ajouter les images de démonstration', 'secondary', 'dzb_images', false );
+	echo ' ';
+	submit_button( 'Créer les pages (À propos, Services, Contact)', 'secondary', 'dzb_pages', false );
 	echo '<p class="description">Les images ajoutent une photo aux slides et aux chantiers d\'exemple qui n\'en ont pas encore. Remplacez-les par les photos de vos vrais chantiers avant la mise en ligne.</p>';
 	echo '</form></div>';
 }
@@ -126,6 +132,7 @@ function dzb_seed_demo() {
 	update_option( 'blogname', 'Dz Build' );
 	update_option( 'blogdescription', 'Entreprise de construction' );
 	flush_rewrite_rules();
+	dzb_demo_create_pages();
 	dzb_demo_attach_images();
 	update_option( 'dzb_demo_done', 1 );
 	return 'Contenu de démonstration importé' . ( $pll ? ' (FR + AR).' : ' (FR uniquement, Polylang inactif).' );
@@ -141,6 +148,14 @@ function dzb_demo_images_map() {
 			'Gros œuvre et maçonnerie' => [ 'chantier-ingenieurs.jpg' ],
 			'Rénovation et extension'  => [ 'gros-oeuvre-maison.jpg' ],
 			'Promotion immobilière'    => [ 'residence-livree.jpg' ],
+		],
+		'service' => [
+			'Gros œuvre'              => [ 'chantier-grue.jpg' ],
+			'Construction de villas'  => [ 'gros-oeuvre-maison.jpg' ],
+			'Finitions'               => [ 'residence-livree.jpg' ],
+			'Rénovation'              => [ 'gros-oeuvre-detail.jpg' ],
+			'VRD & terrassement'      => [ 'grand-chantier.jpg' ],
+			'Études & suivi'          => [ 'chantier-ingenieurs.jpg' ],
 		],
 		'project' => [
 			'Villa Les Dunes'          => [ 'gros-oeuvre-maison.jpg', 'gros-oeuvre-detail.jpg' ],
@@ -195,4 +210,37 @@ function dzb_demo_attach_images() {
 		}
 	}
 	return $count;
+}
+
+/**
+ * Crée les pages À propos, Services et Contact (FR + AR liées par Polylang) si elles n'existent pas.
+ * Renvoie le nombre de pages créées.
+ */
+function dzb_demo_create_pages() {
+	$pll = function_exists( 'pll_set_post_language' ) && function_exists( 'pll_languages_list' ) && pll_languages_list();
+	$langs = $pll ? [ 'fr', 'ar' ] : [ 'fr' ];
+	$pages = [
+		'about'    => [ 'fr' => 'À propos', 'ar' => 'من نحن' ],
+		'services' => [ 'fr' => 'Nos services', 'ar' => 'خدماتنا' ],
+		'contact'  => [ 'fr' => 'Contact', 'ar' => 'اتصل بنا' ],
+	];
+	$created = 0;
+	foreach ( $pages as $key => $titles ) {
+		$tpl = 'template-' . $key . '.php';
+		$ids = [];
+		foreach ( $langs as $l ) {
+			$args = [ 'post_type' => 'page', 'numberposts' => 1, 'post_status' => 'any', 'meta_key' => '_wp_page_template', 'meta_value' => $tpl ];
+			if ( $pll ) $args['lang'] = $l;
+			$found = get_posts( $args );
+			if ( $found ) { $ids[ $l ] = $found[0]->ID; continue; }
+			$id = wp_insert_post( [ 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $titles[ $l ], 'post_content' => '' ] );
+			if ( ! $id || is_wp_error( $id ) ) continue;
+			update_post_meta( $id, '_wp_page_template', $tpl );
+			if ( $pll ) pll_set_post_language( $id, $l );
+			$ids[ $l ] = $id;
+			$created++;
+		}
+		if ( $pll && count( $ids ) > 1 ) pll_save_post_translations( $ids );
+	}
+	return $created;
 }

@@ -107,9 +107,63 @@
 		new Swiper(galEl, { speed: 700, pagination: { el: '.gallery-swiper .swiper-pagination', clickable: true }, navigation: { prevEl: '.gal-prev', nextEl: '.gal-next' } });
 	}
 
+	/* ---- Swiper : repères (timeline) ---- */
+	var tlEl = $('.timeline-swiper');
+	if (tlEl && window.Swiper) {
+		new Swiper(tlEl, {
+			slidesPerView: 1.12, spaceBetween: 18, speed: 700, grabCursor: true,
+			pagination: { el: '.timeline-progress', type: 'progressbar' },
+			navigation: { prevEl: '.tl-prev', nextEl: '.tl-next' },
+			breakpoints: { 640: { slidesPerView: 2.1 }, 1024: { slidesPerView: 3.2 } }
+		});
+	}
+
+	/* ---- Swiper : galerie coverflow (À propos) ---- */
+	var covEl = $('.cover-swiper');
+	if (covEl && window.Swiper) {
+		var nCov = $$('.swiper-slide', covEl).length;
+		new Swiper(covEl, {
+			effect: 'coverflow', centeredSlides: true, slidesPerView: 'auto', loop: nCov > 3, speed: 800, grabCursor: true,
+			coverflowEffect: { rotate: 0, stretch: 0, depth: 160, modifier: 1, scale: .86, slideShadows: false },
+			autoplay: reduce ? false : { delay: 4200, disableOnInteraction: false, pauseOnMouseEnter: true },
+			pagination: { el: '.cover-pagination', clickable: true }
+		});
+	}
+
+	/* ---- Filtres des chantiers ---- */
+	var filters = $$('.filter[data-filter]'), items = $$('#projects-grid .grid-item');
+	if (filters.length && items.length) {
+		filters.forEach(function (f) {
+			f.addEventListener('click', function (e) {
+				e.preventDefault();
+				var cat = f.getAttribute('data-filter');
+				filters.forEach(function (o) { var on = o === f; o.classList.toggle('is-active', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+				try { history.replaceState(null, '', f.href); } catch (err) {}
+				var show = items.filter(function (it) { return cat === '*' || (' ' + it.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') > -1; });
+				var hide = items.filter(function (it) { return show.indexOf(it) < 0; });
+				if (!hasGsap || reduce) {
+					hide.forEach(function (it) { it.classList.add('is-hidden'); });
+					show.forEach(function (it) { it.classList.remove('is-hidden'); it.style.opacity = 1; it.style.transform = 'none'; });
+					return;
+				}
+				var visibleHide = hide.filter(function (it) { return !it.classList.contains('is-hidden'); });
+				var reveal = function () {
+					hide.forEach(function (it) { it.classList.add('is-hidden'); });
+					show.forEach(function (it) { it.classList.remove('is-hidden'); });
+					gsap.fromTo(show, { opacity: 0, y: 24, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .55, ease: 'power3.out', stagger: .06, overwrite: true });
+					if (window.ScrollTrigger) ScrollTrigger.refresh();
+				};
+				if (visibleHide.length) gsap.to(visibleHide, { opacity: 0, scale: .92, duration: .28, ease: 'power2.in', onComplete: reveal });
+				else reveal();
+			});
+		});
+	}
+
 	/* ---- GSAP : apparition au scroll, compteurs, ligne de méthode ---- */
 	if (!hasGsap || !window.ScrollTrigger || reduce) {
-		$$('[data-reveal],[data-hero]').forEach(function (e) { e.style.opacity = 1; e.style.transform = 'none'; });
+		$$('[data-reveal],[data-hero],[data-anim],[data-slide-in]').forEach(function (e) { e.style.opacity = 1; e.style.transform = 'none'; });
+		$$('[data-img-reveal]').forEach(function (e) { e.style.clipPath = 'none'; });
+		$$('[data-parallax-img]').forEach(function (e) { e.style.transform = 'none'; });
 		$$('.count').forEach(function (c) { c.textContent = c.getAttribute('data-to'); });
 		var li = $('.steps-line i'); if (li) li.style.transform = 'none';
 		return;
@@ -137,5 +191,34 @@
 
 	$$('.service-icon').forEach(function (i) {
 		gsap.from(i, { scale: .6, rotate: -12, duration: .8, ease: 'back.out(1.8)', scrollTrigger: { trigger: i, start: 'top 90%', once: true } });
+	});
+
+	/* ---- Pages intérieures : titre, images, parallaxe ---- */
+	var heroIn = $$('[data-anim="hero-in"]');
+	if (heroIn.length) gsap.fromTo(heroIn, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .1, delay: .1 });
+
+	$$('[data-parallax]').forEach(function (el) {
+		var f = parseFloat(el.getAttribute('data-parallax')) || .2;
+		gsap.to(el, { yPercent: f * 40, ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top top', end: 'bottom top', scrub: true } });
+	});
+
+	$$('[data-img-reveal]').forEach(function (fig) {
+		var img = fig.querySelector('img');
+		var tl = gsap.timeline({ scrollTrigger: { trigger: fig, start: 'top 85%', once: true } });
+		tl.to(fig, { clipPath: 'inset(0% 0 0 0)', duration: 1.1, ease: 'power4.inOut' });
+		if (img) tl.to(img, { scale: 1.02, duration: 1.4, ease: 'power3.out' }, '<.15');
+	});
+	$$('[data-parallax-img]').forEach(function (img) {
+		var fig = img.closest('figure') || img.parentNode;
+		gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
+	});
+
+	var rtl = root.getAttribute('dir') === 'rtl';
+	$$('[data-slide-in]').forEach(function (el) {
+		gsap.fromTo(el, { x: rtl ? -60 : 60, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+	});
+
+	$$('.milestone-year').forEach(function (y) {
+		gsap.from(y, { y: 30, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: y, start: 'top 92%', once: true } });
 	});
 })();
