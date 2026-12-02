@@ -85,21 +85,53 @@
 		});
 	}
 
+	/* Réglages des sliders (Dz Build → Sliders), avec valeurs par défaut. */
+	var SL = window.DZB_SLIDER || {
+		hero: { auto: true, delay: 6000, speed: 1100, effect: 'fade', pauseHover: true },
+		projects: { auto: true, delay: 4000 }, testi: { auto: true, delay: 6000 }, gallery: { auto: true, delay: 4000 },
+		labels: { pause: 'Pause', play: 'Lecture' }
+	};
+
 	/* ---- Swiper : hero ---- */
 	var heroEl = $('.hero-swiper');
 	if (heroEl && window.Swiper) {
 		var n = $$('.swiper-slide', heroEl).length;
+		var H = SL.hero, auto = H.auto && n > 1;
+		var pag = $('.hero-pagination', heroEl), playBtn = $('.hero-play', heroEl);
 		var hero = new Swiper(heroEl, {
-			effect: 'fade', fadeEffect: { crossFade: true }, speed: 1100, loop: n > 2, rewind: n === 2,
+			effect: H.effect, fadeEffect: { crossFade: true }, speed: H.speed, loop: n > 2, rewind: n === 2,
 			allowTouchMove: n > 1,
-			autoplay: n > 1 && !reduce ? { delay: 6500, disableOnInteraction: false, pauseOnMouseEnter: true } : false,
+			// Mouvement réduit demandé par l'appareil : le diaporama démarre en pause (le bouton permet de le lancer).
+			autoplay: auto ? { delay: H.delay, disableOnInteraction: false, pauseOnMouseEnter: H.pauseHover } : false,
 			pagination: { el: '.hero-pagination', clickable: true },
 			navigation: { prevEl: '.hero-prev', nextEl: '.hero-next' },
 			on: {
 				init: function (s) { onlyActiveFocusable(s); animateHero(s.slides[s.activeIndex]); setTimeout(function () { loadNear(s); }, 1200); },
-				slideChangeTransitionStart: function (s) { onlyActiveFocusable(s); loadNear(s); animateHero(s.slides[s.activeIndex]); }
+				slideChangeTransitionStart: function (s) { onlyActiveFocusable(s); loadNear(s); animateHero(s.slides[s.activeIndex]); },
+				autoplayTimeLeft: function (s, ms, progress) {
+					var b = pag && pag.querySelector('.swiper-pagination-bullet-active');
+					if (b) b.style.setProperty('--p', (1 - progress).toFixed(3));
+				}
 			}
 		});
+		if (auto && hero.autoplay) {
+			if (pag) pag.classList.add('has-progress');
+			var setPlay = function (paused) {
+				playBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+				var l = paused ? SL.labels.play : SL.labels.pause;
+				playBtn.setAttribute('aria-label', l); playBtn.setAttribute('title', l);
+			};
+			var userPaused = false; // état choisi par le visiteur (indépendant de la pause au survol)
+			if (playBtn) {
+				playBtn.hidden = false; setPlay(false);
+				playBtn.addEventListener('click', function () {
+					userPaused = !userPaused;
+					if (userPaused) hero.autoplay.stop(); else hero.autoplay.start();
+					setPlay(userPaused);
+				});
+			}
+			if (reduce) { userPaused = true; hero.autoplay.stop(); setPlay(true); }
+		}
 		if (n < 2) { $$('.hero-controls', heroEl).forEach(function (e) { e.style.display = 'none'; }); animateHero($('.hero-slide', heroEl)); }
 	} else { $$('[data-hero]').forEach(function (e) { e.style.opacity = 1; }); }
 
@@ -107,7 +139,8 @@
 	var projEl = $('.proj-swiper');
 	if (projEl && window.Swiper) {
 		new Swiper(projEl, {
-			slidesPerView: 1.15, spaceBetween: 18, speed: 700, grabCursor: true,
+			slidesPerView: 1.15, spaceBetween: 18, speed: 700, grabCursor: true, rewind: true,
+			autoplay: SL.projects.auto && !reduce ? { delay: SL.projects.delay, disableOnInteraction: false, pauseOnMouseEnter: true } : false,
 			navigation: { prevEl: '.proj-prev', nextEl: '.proj-next' },
 			breakpoints: { 640: { slidesPerView: 2.1 }, 1024: { slidesPerView: 3 } }
 		});
@@ -118,7 +151,7 @@
 	if (testiEl && window.Swiper) {
 		new Swiper(testiEl, {
 			slidesPerView: 1, spaceBetween: 20, speed: 700, grabCursor: true,
-			autoplay: reduce ? false : { delay: 5500, disableOnInteraction: false },
+			autoplay: SL.testi.auto && !reduce ? { delay: SL.testi.delay, disableOnInteraction: false, pauseOnMouseEnter: true } : false,
 			pagination: { el: '.testi-pagination', clickable: true },
 			breakpoints: { 760: { slidesPerView: 2 }, 1100: { slidesPerView: 3 } }
 		});
@@ -148,7 +181,7 @@
 		new Swiper(covEl, {
 			effect: 'coverflow', centeredSlides: true, slidesPerView: 'auto', loop: nCov > 3, speed: 800, grabCursor: true,
 			coverflowEffect: { rotate: 0, stretch: 0, depth: 160, modifier: 1, scale: .86, slideShadows: false },
-			autoplay: reduce ? false : { delay: 4200, disableOnInteraction: false, pauseOnMouseEnter: true },
+			autoplay: SL.gallery.auto && !reduce ? { delay: SL.gallery.delay, disableOnInteraction: false, pauseOnMouseEnter: true } : false,
 			pagination: { el: '.cover-pagination', clickable: true }
 		});
 	}

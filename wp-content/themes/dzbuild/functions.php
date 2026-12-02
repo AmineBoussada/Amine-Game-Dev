@@ -15,6 +15,7 @@ require_once get_template_directory() . '/inc/contact.php';
 require_once get_template_directory() . '/inc/smtp.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/perf.php';
+require_once get_template_directory() . '/inc/slider.php';
 if ( is_admin() ) require_once get_template_directory() . '/inc/admin.php';
 require_once get_template_directory() . '/inc/demo.php';
 

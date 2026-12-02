@@ -136,6 +136,15 @@ body:not(.home) .site-header,.site-header.is-scrolled{background:linear-gradient
 .hero-controls>*{pointer-events:auto}
 .hero-arrows{display:flex;gap:10px}
 .swiper-pagination.hero-pagination{position:static;width:auto;display:flex;gap:8px}
+.hero-nav{display:flex;align-items:center;gap:16px}
+.hero-play{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(17,17,17,.45);color:#fff;cursor:pointer;backdrop-filter:blur(8px);transition:background .25s,color .25s}
+.hero-play:hover{background:var(--yellow);color:var(--on-accent);border-color:var(--yellow)}
+.hero-play .i-play{display:none}.hero-play[aria-pressed=true] .i-play{display:block}.hero-play[aria-pressed=true] .i-pause{display:none}
+/* Barre de progression dans la puce active : se remplit pendant la durée du slide */
+.hero-pagination .swiper-pagination-bullet{position:relative;overflow:hidden}
+.hero-pagination.has-progress .swiper-pagination-bullet-active{background:rgba(255,255,255,.4)}
+.hero-pagination.has-progress .swiper-pagination-bullet-active::after{content:"";position:absolute;inset:0;background:var(--yellow);transform-origin:left;transform:scaleX(var(--p,0))}
+[dir=rtl] .hero-pagination.has-progress .swiper-pagination-bullet-active::after{transform-origin:right}
 .hero-pagination .swiper-pagination-bullet,.testi-pagination .swiper-pagination-bullet,.gallery-swiper .swiper-pagination-bullet{width:30px;height:4px;border-radius:4px;background:rgba(255,255,255,.4);opacity:1;margin:0!important;transition:width .4s var(--ease),background .3s}
 .hero-pagination .swiper-pagination-bullet-active,.gallery-swiper .swiper-pagination-bullet-active{width:60px;background:var(--yellow)}
 .hero-word{position:absolute;inset-inline:0;bottom:-.2em;z-index:1;pointer-events:none;text-align:center;font-weight:800;letter-spacing:-.06em;line-height:.8;font-size:clamp(90px,21vw,340px);color:rgba(214,218,221,.16);white-space:nowrap;overflow:hidden;font-family:var(--font-fr)}

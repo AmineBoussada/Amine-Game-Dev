@@ -25,7 +25,8 @@ $stats = [
 				$img   = $s && has_post_thumbnail( $s ) ? get_the_post_thumbnail_url( $s, 'dzb-hero' ) : '';
 				$img_sm = $s && has_post_thumbnail( $s ) ? get_the_post_thumbnail_url( $s, 'dzb-card' ) : '';
 			?>
-			<div class="swiper-slide hero-slide" data-i="<?php echo (int) $i; ?>">
+			<?php $ms = $s ? dzb_slide_duration_ms( $s->ID ) : 0; ?>
+			<div class="swiper-slide hero-slide" data-i="<?php echo (int) $i; ?>"<?php echo $ms ? ' data-swiper-autoplay="' . (int) $ms . '"' : ''; ?>>
 				<div class="hero-bg<?php echo $img ? ( $i > 0 ? ' is-lazy' : '' ) : ' is-ph'; ?>"<?php if ( $img ) echo ' style="--bg:url(' . esc_url( $img ) . ');--bg-sm:url(' . esc_url( $img_sm ?: $img ) . ')"'; ?>></div>
 				<div class="hero-shade"></div>
 				<div class="container hero-inner">
@@ -41,7 +42,13 @@ $stats = [
 			<?php endforeach; ?>
 		</div>
 		<div class="hero-controls container">
-			<div class="swiper-pagination hero-pagination"></div>
+			<div class="hero-nav">
+				<button type="button" class="hero-play" aria-pressed="false" hidden>
+					<svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+					<svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+				</button>
+				<div class="swiper-pagination hero-pagination"></div>
+			</div>
 			<div class="hero-arrows">
 				<button class="arrow-btn hero-prev" aria-label="<?php echo dz_is_ar() ? 'السابق' : 'Précédent'; ?>">‹</button>
 				<button class="arrow-btn hero-next" aria-label="<?php echo dz_is_ar() ? 'التالي' : 'Suivant'; ?>">›</button>
