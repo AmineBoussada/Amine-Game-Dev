@@ -22,10 +22,10 @@ while ( have_posts() ) : the_post();
 			<?php if ( $gal ) : ?>
 			<div class="swiper gallery-swiper">
 				<div class="swiper-wrapper">
-					<?php foreach ( $gal as $aid ) : ?><div class="swiper-slide"><?php echo wp_get_attachment_image( $aid, 'dzb-hero' ); ?></div><?php endforeach; ?>
+					<?php foreach ( array_values( $gal ) as $gi => $aid ) : ?><div class="swiper-slide"><?php echo wp_get_attachment_image( $aid, 'dzb-hero', false, $gi === 0 ? [ 'loading' => 'eager', 'fetchpriority' => 'high' ] : [ 'loading' => 'lazy' ] ); ?></div><?php endforeach; ?>
 				</div>
 				<div class="swiper-pagination"></div>
-				<button class="arrow-btn gal-prev" aria-label="Prev">‹</button><button class="arrow-btn gal-next" aria-label="Next">›</button>
+				<button class="arrow-btn gal-prev" aria-label="<?php echo dz_is_ar() ? 'السابق' : 'Précédent'; ?>">‹</button><button class="arrow-btn gal-next" aria-label="<?php echo dz_is_ar() ? 'التالي' : 'Suivant'; ?>">›</button>
 			</div>
 			<?php else : ?>
 			<div class="gallery-ph"><?php echo dz_icon( 'building', 90 ); ?></div>

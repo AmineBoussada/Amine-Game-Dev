@@ -5,10 +5,10 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 the_post();
-$img = has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'dzb-hero' ) : dz_demo_img( 'chantier-grue.jpg' );
+$img_id = has_post_thumbnail() ? get_post_thumbnail_id() : dz_demo_media_id( 'chantier-grue.jpg' );
 $services = get_posts( [ 'post_type' => 'service', 'numberposts' => 20, 'orderby' => 'menu_order title', 'order' => 'ASC' ] );
 
-get_template_part( 'template-parts/page-hero', null, [ 'kicker' => dz_t( 'services_hero_kicker' ), 'title' => get_the_title(), 'sub' => dz_t( 'services_hero_sub' ), 'image' => $img ] );
+get_template_part( 'template-parts/page-hero', null, [ 'kicker' => dz_t( 'services_hero_kicker' ), 'title' => get_the_title(), 'sub' => dz_t( 'services_hero_sub' ), 'image_id' => $img_id, 'image' => $img_id ? '' : dz_demo_img( 'chantier-grue.jpg' ) ] );
 get_template_part( 'template-parts/marquee' );
 ?>
 
@@ -27,7 +27,7 @@ get_template_part( 'template-parts/marquee' );
 		?>
 		<article class="svc-row<?php echo $i % 2 ? ' is-flip' : ''; ?>" id="svc-<?php echo (int) $s->ID; ?>">
 			<figure class="img-reveal svc-media" data-img-reveal>
-				<?php if ( has_post_thumbnail( $s ) ) echo get_the_post_thumbnail( $s, 'dzb-card', [ 'loading' => 'lazy', 'data-parallax-img' => '' ] ); else echo '<div class="svc-ph">' . dz_icon( $icon, 72 ) . '</div>'; ?>
+				<?php if ( has_post_thumbnail( $s ) ) echo get_the_post_thumbnail( $s, 'dzb-card', [ 'loading' => 'lazy', 'sizes' => '(max-width: 1024px) 92vw, 620px', 'data-parallax-img' => '' ] ); else echo '<div class="svc-ph">' . dz_icon( $icon, 72 ) . '</div>'; ?>
 				<span class="svc-num"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
 			</figure>
 			<div class="svc-text" data-reveal>

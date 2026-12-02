@@ -122,6 +122,7 @@ function dz_strings() {
 		'map_title' => 'Nous trouver', 'map_open' => 'Ouvrir dans Google Maps',
 		'filter_all' => 'Tous', 'filter_label' => 'Filtrer les chantiers', 'projects_count' => 'chantiers',
 		'footer_links' => 'Liens',
+		'seo_desc' => 'Dz Build, entreprise de construction en Algérie : gros œuvre, villas clés en main, immeubles, rénovation et finitions. Devis gratuit sous 48 h.',
 	];
 	$s['ar'] += [
 		'nav_home' => 'الرئيسية', 'about_more' => 'اعرف المزيد', 'services_all' => 'كل خدماتنا',
@@ -157,6 +158,7 @@ function dz_strings() {
 		'map_title' => 'موقعنا', 'map_open' => 'فتح في خرائط Google',
 		'filter_all' => 'الكل', 'filter_label' => 'تصفية المشاريع', 'projects_count' => 'مشروع',
 		'footer_links' => 'روابط',
+		'seo_desc' => 'Dz Build، مؤسسة بناء في الجزائر: أشغال كبرى، فيلات جاهزة، عمارات، ترميم وتشطيبات. عرض سعر مجاني خلال 48 ساعة.',
 	];
 	return $s;
 }
@@ -211,3 +213,5 @@ function dz_projects_url() {
 }
 /** Image de démonstration du thème (assets/demo). */
 function dz_demo_img( $file ) { return get_template_directory_uri() . '/assets/demo/' . $file; }
+/** ID de la médiathèque d'une image de démo importée (0 sinon). */
+function dz_demo_media_id( $file ) { $c = get_option( 'dzb_demo_media', [] ); return ! empty( $c[ $file ] ) && get_post( $c[ $file ] ) ? (int) $c[ $file ] : 0; }

@@ -6,7 +6,7 @@ $cat = ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '';
 ?>
 <a class="card-project" href="<?php the_permalink(); ?>">
 	<div class="card-media<?php echo has_post_thumbnail() ? '' : ' is-ph'; ?>">
-		<?php if ( has_post_thumbnail() ) the_post_thumbnail( 'dzb-card', [ 'loading' => 'lazy' ] ); else echo dz_icon( 'building', 56 ); ?>
+		<?php if ( has_post_thumbnail() ) the_post_thumbnail( 'dzb-card', [ 'loading' => 'lazy', 'sizes' => '(max-width: 640px) 90vw, (max-width: 1024px) 46vw, 380px' ] ); else echo dz_icon( 'building', 56 ); ?>
 		<?php if ( $cat ) : ?><span class="chip"><?php echo esc_html( $cat ); ?></span><?php endif; ?>
 	</div>
 	<div class="card-body">

@@ -23,9 +23,10 @@ $stats = [
 				$title = $s ? get_the_title( $s ) : dz_t( 'hero_default_title' );
 				$sub   = $s ? get_the_excerpt( $s ) : dz_t( 'hero_default_sub' );
 				$img   = $s && has_post_thumbnail( $s ) ? get_the_post_thumbnail_url( $s, 'dzb-hero' ) : '';
+				$img_sm = $s && has_post_thumbnail( $s ) ? get_the_post_thumbnail_url( $s, 'dzb-card' ) : '';
 			?>
 			<div class="swiper-slide hero-slide" data-i="<?php echo (int) $i; ?>">
-				<div class="hero-bg<?php echo $img ? '' : ' is-ph'; ?>"<?php if ( $img ) echo ' style="background-image:url(' . esc_url( $img ) . ')"'; ?>></div>
+				<div class="hero-bg<?php echo $img ? ( $i > 0 ? ' is-lazy' : '' ) : ' is-ph'; ?>"<?php if ( $img ) echo ' style="--bg:url(' . esc_url( $img ) . ');--bg-sm:url(' . esc_url( $img_sm ?: $img ) . ')"'; ?>></div>
 				<div class="hero-shade"></div>
 				<div class="container hero-inner">
 					<span class="pill-tag" data-hero="tag"><i></i><?php dz_e( 'hero_tag' ); ?></span>
@@ -46,7 +47,7 @@ $stats = [
 				<button class="arrow-btn hero-next" aria-label="<?php echo dz_is_ar() ? 'التالي' : 'Suivant'; ?>">›</button>
 			</div>
 		</div>
-		<div class="hero-word" aria-hidden="true">Dz Build</div>
+		<div class="hero-word" aria-hidden="true" data-word="Dz Build"></div>
 		<div class="hero-badge"><i></i><?php dz_e( 'badge_guarantee' ); ?></div>
 	</div>
 </section>
@@ -95,8 +96,8 @@ $stats = [
 			<div class="head-actions">
 				<a class="btn btn--glass btn--sm" href="<?php echo esc_url( dz_projects_url() ); ?>"><?php dz_e( 'projects_all' ); ?></a>
 				<div class="hero-arrows">
-					<button class="arrow-btn proj-prev" aria-label="Prev">‹</button>
-					<button class="arrow-btn proj-next" aria-label="Next">›</button>
+					<button class="arrow-btn proj-prev" aria-label="<?php echo dz_is_ar() ? 'السابق' : 'Précédent'; ?>">‹</button>
+					<button class="arrow-btn proj-next" aria-label="<?php echo dz_is_ar() ? 'التالي' : 'Suivant'; ?>">›</button>
 				</div>
 			</div>
 		</header>

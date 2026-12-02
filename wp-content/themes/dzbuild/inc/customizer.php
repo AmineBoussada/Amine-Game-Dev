@@ -37,6 +37,7 @@ add_action( 'customize_register', function ( $wp ) {
 		[ 'hours_fr', 'Horaires (français)' ],
 		[ 'hours_ar', 'أوقات العمل (عربي)' ],
 		[ 'map_query', 'Adresse pour la carte (ex. Rue Didouche Mourad, Alger)' ],
+		[ 'og_image', 'Image de partage par défaut (URL, 1200×630)' ],
 		[ 'facebook', 'Facebook (URL)' ],
 		[ 'instagram', 'Instagram (URL)' ],
 		[ 'linkedin', 'LinkedIn (URL)' ],

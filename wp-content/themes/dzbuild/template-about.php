@@ -5,18 +5,22 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 the_post();
-$img = has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'dzb-hero' ) : dz_demo_img( 'residence-livree.jpg' );
+$img_id = has_post_thumbnail() ? get_post_thumbnail_id() : dz_demo_media_id( 'residence-livree.jpg' );
 $gallery = new WP_Query( [ 'post_type' => 'project', 'posts_per_page' => 10, 'meta_key' => '_thumbnail_id' ] );
 $stats = [ [ dz_opt( 'stat_years' ), 'stat_years', '+' ], [ dz_opt( 'stat_projects' ), 'stat_projects', '+' ], [ dz_opt( 'stat_team' ), 'stat_team', '+' ], [ dz_opt( 'stat_wilayas' ), 'stat_wilayas', '' ] ];
 
-get_template_part( 'template-parts/page-hero', null, [ 'kicker' => dz_t( 'about_hero_kicker' ), 'title' => get_the_title(), 'sub' => dz_t( 'about_hero_sub' ), 'image' => $img ] );
+get_template_part( 'template-parts/page-hero', null, [ 'kicker' => dz_t( 'about_hero_kicker' ), 'title' => get_the_title(), 'sub' => dz_t( 'about_hero_sub' ), 'image_id' => $img_id, 'image' => $img_id ? '' : dz_demo_img( 'residence-livree.jpg' ) ] );
 ?>
 
 <!-- HISTOIRE -->
 <section class="section">
 	<div class="container story">
 		<div class="story-media">
-			<figure class="img-reveal" data-img-reveal><img src="<?php echo esc_url( dz_demo_img( 'chantier-ingenieurs.jpg' ) ); ?>" alt="" loading="lazy" data-parallax-img></figure>
+			<figure class="img-reveal" data-img-reveal><?php
+				$sid = dz_demo_media_id( 'chantier-ingenieurs.jpg' );
+				if ( $sid ) echo wp_get_attachment_image( $sid, 'dzb-card', false, [ 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 1024px) 92vw, 560px', 'data-parallax-img' => '' ] );
+				else echo '<img src="' . esc_url( dz_demo_img( 'chantier-ingenieurs.jpg' ) ) . '" alt="" loading="lazy" data-parallax-img>';
+			?></figure>
 			<div class="years-badge" data-reveal><b><span class="count" data-to="<?php echo (int) dz_opt( 'stat_years' ); ?>">0</span>+</b><span><?php dz_e( 'years_badge' ); ?></span></div>
 		</div>
 		<div class="story-text" data-reveal>
@@ -94,7 +98,7 @@ get_template_part( 'template-parts/page-hero', null, [ 'kicker' => dz_t( 'about_
 			<?php while ( $gallery->have_posts() ) : $gallery->the_post(); ?>
 			<div class="swiper-slide">
 				<a class="cover-card" href="<?php the_permalink(); ?>">
-					<?php the_post_thumbnail( 'dzb-card', [ 'loading' => 'lazy' ] ); ?>
+					<?php the_post_thumbnail( 'dzb-card', [ 'loading' => 'lazy', 'sizes' => '(max-width: 640px) 86vw, 760px' ] ); ?>
 					<span class="cover-cap"><b><?php the_title(); ?></b><small><?php echo esc_html( get_post_meta( get_the_ID(), 'dzb_location', true ) ); ?></small></span>
 				</a>
 			</div>

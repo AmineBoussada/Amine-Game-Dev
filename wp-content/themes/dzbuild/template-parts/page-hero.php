@@ -3,11 +3,15 @@
  * En-tête des pages intérieures. $args : kicker, title, sub, image (URL, facultatif), crumb (bool).
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
-$a = wp_parse_args( $args ?? [], [ 'kicker' => '', 'title' => '', 'sub' => '', 'image' => '', 'crumb' => true ] );
+$a = wp_parse_args( $args ?? [], [ 'kicker' => '', 'title' => '', 'sub' => '', 'image' => '', 'image_id' => 0, 'crumb' => true ] );
+$has_img = $a['image_id'] || $a['image'];
 ?>
-<section class="page-hero<?php echo $a['image'] ? ' page-hero--img' : ''; ?>">
-	<?php if ( $a['image'] ) : ?>
-		<div class="page-hero-bg" data-parallax="0.25" style="background-image:url(<?php echo esc_url( $a['image'] ); ?>)"></div>
+<section class="page-hero<?php echo $has_img ? ' page-hero--img' : ''; ?>">
+	<?php if ( $a['image_id'] ) :
+		echo wp_get_attachment_image( $a['image_id'], 'full', false, [ 'class' => 'page-hero-bg', 'alt' => '', 'sizes' => '100vw', 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'data-parallax' => '0.25' ] ); ?>
+		<div class="page-hero-shade"></div>
+	<?php elseif ( $a['image'] ) : ?>
+		<img class="page-hero-bg" src="<?php echo esc_url( $a['image'] ); ?>" alt="" fetchpriority="high" decoding="async" data-parallax="0.25">
 		<div class="page-hero-shade"></div>
 	<?php endif; ?>
 	<div class="container">

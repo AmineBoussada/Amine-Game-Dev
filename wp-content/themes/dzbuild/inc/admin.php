@@ -21,6 +21,7 @@ function dzb_text_groups() {
 		'quote'         => [ 'Demande de devis', '/^(quote_|f_|t_)/' ],
 		'cta'           => [ 'Bandeau « Un projet en tête ? »', '/^cta_/' ],
 		'footer'        => [ 'Pied de page', '/^(footer_|rights$)/' ],
+		'seo'           => [ 'Référencement (Google, partage)', '/^seo_/' ],
 		'other'         => [ 'Divers', '/.*/' ],
 	];
 }

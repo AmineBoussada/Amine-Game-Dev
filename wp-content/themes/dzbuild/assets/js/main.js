@@ -54,12 +54,35 @@
 	window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 	/* ---- Texte du hero ---- */
+	var heroStarted = false;
 	function animateHero(slide) {
 		var els = $$('[data-hero]', slide);
 		if (!els.length) return;
 		if (!hasGsap || reduce) { els.forEach(function (e) { e.style.opacity = 1; }); return; }
 		gsap.killTweensOf(els);
+		if (!heroStarted) { heroStarted = true; gsap.from(els, { y: 28, duration: .9, ease: 'power3.out', stagger: .1 }); return; } // 1er affichage : déjà visible
 		gsap.fromTo(els, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .12, delay: .15 });
+	}
+
+	/* ---- Messages d'accessibilité des sliders (FR / AR) ---- */
+	var isAr = (root.getAttribute('lang') || '').indexOf('ar') === 0;
+	var a11y = isAr
+		? { prevSlideMessage: 'الشريحة السابقة', nextSlideMessage: 'الشريحة التالية', firstSlideMessage: 'هذه أول شريحة', lastSlideMessage: 'هذه آخر شريحة', paginationBulletMessage: 'الانتقال إلى الشريحة {{index}}' }
+		: { prevSlideMessage: 'Diapositive précédente', nextSlideMessage: 'Diapositive suivante', firstSlideMessage: 'Première diapositive', lastSlideMessage: 'Dernière diapositive', paginationBulletMessage: 'Aller à la diapositive {{index}}' };
+	if (window.Swiper && Swiper.extendDefaults) Swiper.extendDefaults({ a11y: a11y });
+	function loadNear(s) {
+		[s.activeIndex - 1, s.activeIndex, s.activeIndex + 1].forEach(function (k) {
+			var sl = s.slides[k]; var bg = sl && sl.querySelector('.hero-bg.is-lazy');
+			if (bg) bg.classList.remove('is-lazy');
+		});
+	}
+
+	/* Slides en fondu : les slides invisibles ne doivent pas recevoir le focus clavier. */
+	function onlyActiveFocusable(s) {
+		s.slides.forEach(function (sl, k) {
+			if (k === s.activeIndex) { sl.removeAttribute('inert'); sl.removeAttribute('aria-hidden'); }
+			else { sl.setAttribute('inert', ''); sl.setAttribute('aria-hidden', 'true'); }
+		});
 	}
 
 	/* ---- Swiper : hero ---- */
@@ -73,8 +96,8 @@
 			pagination: { el: '.hero-pagination', clickable: true },
 			navigation: { prevEl: '.hero-prev', nextEl: '.hero-next' },
 			on: {
-				init: function (s) { animateHero(s.slides[s.activeIndex]); },
-				slideChangeTransitionStart: function (s) { animateHero(s.slides[s.activeIndex]); }
+				init: function (s) { onlyActiveFocusable(s); animateHero(s.slides[s.activeIndex]); setTimeout(function () { loadNear(s); }, 1200); },
+				slideChangeTransitionStart: function (s) { onlyActiveFocusable(s); loadNear(s); animateHero(s.slides[s.activeIndex]); }
 			}
 		});
 		if (n < 2) { $$('.hero-controls', heroEl).forEach(function (e) { e.style.display = 'none'; }); animateHero($('.hero-slide', heroEl)); }
@@ -137,7 +160,7 @@
 			f.addEventListener('click', function (e) {
 				e.preventDefault();
 				var cat = f.getAttribute('data-filter');
-				filters.forEach(function (o) { var on = o === f; o.classList.toggle('is-active', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+				filters.forEach(function (o) { var on = o === f; o.classList.toggle('is-active', on); if (on) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current'); });
 				try { history.replaceState(null, '', f.href); } catch (err) {}
 				var show = items.filter(function (it) { return cat === '*' || (' ' + it.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') > -1; });
 				var hide = items.filter(function (it) { return show.indexOf(it) < 0; });
@@ -195,7 +218,7 @@
 
 	/* ---- Pages intérieures : titre, images, parallaxe ---- */
 	var heroIn = $$('[data-anim="hero-in"]');
-	if (heroIn.length) gsap.fromTo(heroIn, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .1, delay: .1 });
+	if (heroIn.length) gsap.from(heroIn, { y: 30, duration: .9, ease: 'power3.out', stagger: .08 });
 
 	$$('[data-parallax]').forEach(function (el) {
 		var f = parseFloat(el.getAttribute('data-parallax')) || .2;

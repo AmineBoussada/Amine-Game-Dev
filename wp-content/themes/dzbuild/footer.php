@@ -40,7 +40,7 @@ $social = array_filter( [ 'Facebook' => dz_opt( 'facebook' ), 'Instagram' => dz_
 			<?php endif; ?>
 		</div>
 	</div>
-	<div class="footer-word" aria-hidden="true">Dz Build</div>
+	<div class="footer-word" aria-hidden="true" data-word="Dz Build"></div>
 	<div class="container footer-bottom">
 		<span>© <?php echo esc_html( date( 'Y' ) ); ?> Dz Build. <?php dz_e( 'rights' ); ?></span>
 		<a href="#top" class="to-top"><?php echo dz_is_ar() ? 'للأعلى' : 'Haut de page'; ?> ↑</a>
