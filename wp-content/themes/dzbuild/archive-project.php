@@ -7,8 +7,8 @@ get_template_part( 'template-parts/page-hero', null, [
 	'kicker' => dz_t( 'projects_kicker' ),
 	'title'  => $current ? $current->name : dz_t( 'archive_title' ),
 	'sub'    => dz_t( 'archive_sub' ),
-	'image_id' => dz_demo_media_id( 'grand-chantier.jpg' ),
-	'image'  => dz_demo_media_id( 'grand-chantier.jpg' ) ? '' : dz_demo_img( 'grand-chantier.jpg' ),
+	'image_id' => dz_demo_media_id( 'grand-chantier.webp' ),
+	'image'  => dz_demo_media_id( 'grand-chantier.webp' ) ? '' : dz_demo_img( 'grand-chantier.webp' ),
 ] );
 ?>
 <section class="section">

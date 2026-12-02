@@ -145,25 +145,25 @@ function dzb_seed_demo() {
 function dzb_demo_images_map() {
 	return [
 		'hero_slide' => [
-			'Gros œuvre et maçonnerie' => [ 'chantier-ingenieurs.jpg' ],
-			'Rénovation et extension'  => [ 'gros-oeuvre-maison.jpg' ],
-			'Promotion immobilière'    => [ 'residence-livree.jpg' ],
+			'Gros œuvre et maçonnerie' => [ 'chantier-ingenieurs.webp' ],
+			'Rénovation et extension'  => [ 'gros-oeuvre-maison.webp' ],
+			'Promotion immobilière'    => [ 'residence-livree.webp' ],
 		],
 		'service' => [
-			'Gros œuvre'              => [ 'chantier-grue.jpg' ],
-			'Construction de villas'  => [ 'gros-oeuvre-maison.jpg' ],
-			'Finitions'               => [ 'residence-livree.jpg' ],
-			'Rénovation'              => [ 'gros-oeuvre-detail.jpg' ],
-			'VRD & terrassement'      => [ 'grand-chantier.jpg' ],
-			'Études & suivi'          => [ 'chantier-ingenieurs.jpg' ],
+			'Gros œuvre'              => [ 'chantier-grue.webp' ],
+			'Construction de villas'  => [ 'gros-oeuvre-maison.webp' ],
+			'Finitions'               => [ 'residence-livree.webp' ],
+			'Rénovation'              => [ 'gros-oeuvre-detail.webp' ],
+			'VRD & terrassement'      => [ 'grand-chantier.webp' ],
+			'Études & suivi'          => [ 'chantier-ingenieurs.webp' ],
 		],
 		'project' => [
-			'Villa Les Dunes'          => [ 'gros-oeuvre-maison.jpg', 'gros-oeuvre-detail.jpg' ],
-			'Résidence El Amel'        => [ 'residence-livree.jpg', 'chantier-grue.jpg', 'grand-chantier.jpg' ],
-			'Réhabilitation Casbah'    => [ 'chantier-ingenieurs.jpg', 'gros-oeuvre-detail.jpg' ],
-			'Centre d\'affaires Hodna' => [ 'chantier-grue.jpg', 'chantier-ingenieurs.jpg' ],
-			'Villa Zianides'           => [ 'gros-oeuvre-detail.jpg', 'gros-oeuvre-maison.jpg' ],
-			'Résidence Corniche'       => [ 'grand-chantier.jpg', 'residence-livree.jpg' ],
+			'Villa Les Dunes'          => [ 'gros-oeuvre-maison.webp', 'gros-oeuvre-detail.webp' ],
+			'Résidence El Amel'        => [ 'residence-livree.webp', 'chantier-grue.webp', 'grand-chantier.webp' ],
+			'Réhabilitation Casbah'    => [ 'chantier-ingenieurs.webp', 'gros-oeuvre-detail.webp' ],
+			'Centre d\'affaires Hodna' => [ 'chantier-grue.webp', 'chantier-ingenieurs.webp' ],
+			'Villa Zianides'           => [ 'gros-oeuvre-detail.webp', 'gros-oeuvre-maison.webp' ],
+			'Résidence Corniche'       => [ 'grand-chantier.webp', 'residence-livree.webp' ],
 		],
 	];
 }

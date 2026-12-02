@@ -5,10 +5,10 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 the_post();
-$img_id = has_post_thumbnail() ? get_post_thumbnail_id() : dz_demo_media_id( 'chantier-grue.jpg' );
+$img_id = has_post_thumbnail() ? get_post_thumbnail_id() : dz_demo_media_id( 'chantier-grue.webp' );
 $services = get_posts( [ 'post_type' => 'service', 'numberposts' => 20, 'orderby' => 'menu_order title', 'order' => 'ASC' ] );
 
-get_template_part( 'template-parts/page-hero', null, [ 'kicker' => dz_t( 'services_hero_kicker' ), 'title' => get_the_title(), 'sub' => dz_t( 'services_hero_sub' ), 'image_id' => $img_id, 'image' => $img_id ? '' : dz_demo_img( 'chantier-grue.jpg' ) ] );
+get_template_part( 'template-parts/page-hero', null, [ 'kicker' => dz_t( 'services_hero_kicker' ), 'title' => get_the_title(), 'sub' => dz_t( 'services_hero_sub' ), 'image_id' => $img_id, 'image' => $img_id ? '' : dz_demo_img( 'chantier-grue.webp' ) ] );
 get_template_part( 'template-parts/marquee' );
 ?>
 
