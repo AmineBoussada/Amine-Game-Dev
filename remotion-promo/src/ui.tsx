@@ -72,7 +72,8 @@ export const Words: React.FC<{
   readonly delay: number;
   readonly stagger?: number;
   readonly style?: React.CSSProperties;
-}> = ({ text, delay, stagger = 0.16, style }) => {
+  readonly accent?: string;
+}> = ({ text, delay, stagger = 0.16, style, accent = C.gold }) => {
   const lines = text.split("\n");
   let i = 0;
   return (
@@ -84,7 +85,7 @@ export const Words: React.FC<{
             const gold = raw.startsWith("*") && raw.endsWith("*");
             const w = gold ? raw.slice(1, -1) : raw;
             return (
-              <Word key={idx} delay={delay + idx * stagger} gold={gold}>
+              <Word key={idx} delay={delay + idx * stagger} color={gold ? accent : undefined}>
                 {w}
               </Word>
             );
@@ -97,9 +98,9 @@ export const Words: React.FC<{
 
 const Word: React.FC<{
   readonly delay: number;
-  readonly gold: boolean;
+  readonly color?: string;
   readonly children: string;
-}> = ({ delay, gold, children }) => {
+}> = ({ delay, color, children }) => {
   const p = useEnter(delay, 0.9);
   const latin = /^[A-Za-z0-9]/.test(children);
   return (
@@ -111,7 +112,7 @@ const Word: React.FC<{
         opacity: p,
         filter: `blur(${(1 - p) * 10}px)`,
         translate: `0px ${(1 - p) * 40}px`,
-        color: gold ? C.gold : undefined,
+        color,
       }}
     >
       {children}
