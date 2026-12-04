@@ -194,8 +194,9 @@ class FormRenderer {
 				$html        .= $label . '<input type="text" id="' . esc_attr( $id ) . '"' . $name . $ph . $req_attr . $aria . $autocomplete . $maxlength . '>' . $help . $err;
 				break;
 			case 'textarea':
-				$maxlength = null !== $field['max'] ? ' maxlength="' . (int) $field['max'] . '"' : '';
-				$html     .= $label . '<textarea id="' . esc_attr( $id ) . '" rows="3"' . $name . $ph . $req_attr . $aria . $maxlength . '></textarea>' . $help . $err;
+				$maxlength    = null !== $field['max'] ? ' maxlength="' . (int) $field['max'] . '"' : '';
+				$autocomplete = 'address' === $field['maps_to'] ? ' autocomplete="street-address"' : '';
+				$html        .= $label . '<textarea id="' . esc_attr( $id ) . '" rows="3"' . $name . $ph . $req_attr . $aria . $autocomplete . $maxlength . '></textarea>' . $help . $err;
 				break;
 			case 'phone':
 				$html .= $label . '<input type="tel" inputmode="tel" dir="ltr" autocomplete="tel" id="' . esc_attr( $id ) . '"' . $name . $ph . $req_attr . $aria . '>' . $help . $err;
@@ -239,7 +240,7 @@ class FormRenderer {
 				$html .= '</select>' . $help . $err;
 				break;
 			case 'commune':
-				$html .= $label . '<select id="' . esc_attr( $id ) . '"' . $name . $req_attr . $aria . ' disabled><option value="">' . esc_html__( 'اختر الولاية أولاً', 'deco-store-core' ) . '</option></select>' . $help . $err;
+				$html .= $label . '<select id="' . esc_attr( $id ) . '"' . $name . $req_attr . $aria . ' autocomplete="address-level2" disabled><option value="">' . esc_html__( 'اختر الولاية أولاً', 'deco-store-core' ) . '</option></select>' . $help . $err;
 				break;
 			case 'pickup_point':
 				$html .= $label . '<select id="' . esc_attr( $id ) . '"' . $name . $req_attr . $aria . ' disabled><option value="">' . esc_html__( 'اختر الولاية أولاً', 'deco-store-core' ) . '</option></select>' . $help . $err;

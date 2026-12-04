@@ -83,3 +83,13 @@ function ds_child_preload_fonts() {
 	}
 }
 add_action( 'wp_head', 'ds_child_preload_fonts', 2 );
+
+/**
+ * Browser bar colour on phones: the page background (white).
+ *
+ * @return void
+ */
+function ds_child_theme_color() {
+	echo '<meta name="theme-color" content="#ffffff">' . "\n";
+}
+add_action( 'wp_head', 'ds_child_theme_color', 3 );
