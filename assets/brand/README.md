@@ -1,8 +1,8 @@
 # Déco Store — brand files
 
-Logo supplied by the owner on 2026-11-29 (the "D" with a gold leaf, "Déco Store" below). The earlier logo (leaves only) is kept in `ancien-logo/`.
+Logo chosen by the owner on 2026-12-04 (the ribbon "D" with a gold leaf, "Déco Store" below; circled in their screenshot). Previous logos are kept in `ancien-logo/` (`ancien-logo/d-feuille/` = the 2026-11-29 "D and leaf" logo).
 
-White backgrounds were made transparent (shapes kept fully opaque, edges anti-aliased); colours and shapes are unchanged. The source is a JPEG of 818 px: enough for the web, not for large print. Ask the designer for the vector file (SVG, AI or PDF) for printing.
+The source is a **phone screenshot**: the logo is about 340 px wide there. White was made transparent, the red circle drawn around it was removed, and the image was enlarged 3x. It is sharp enough for the header and the browser icon, **not for print or large banners**: ask the designer for the original file (SVG, AI, PDF or a large PNG) and replace these files.
 
 | File | Use |
 |---|---|
