@@ -1,5 +1,12 @@
 {
   "skills": {
+    "agent-browser": {
+      "commit": "d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d",
+      "computedHash": "a0dfac7503f69bcf529b2660fc79964064c4f179eb65695904ddc45fc0d99d20",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github"
+    },
     "grill-me": {
       "commit": "e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1",
       "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
