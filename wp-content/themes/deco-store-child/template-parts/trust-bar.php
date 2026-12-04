@@ -7,12 +7,34 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$ds_items = array(
-	array( 'wallet', ds_child_get( 'trust_1' ) ),
-	array( 'truck', ds_child_get( 'trust_2' ) ),
-	array( 'store', ds_child_get( 'trust_3' ) ),
+/**
+ * Icon that matches the item's words (payment, delivery, support), else a tick.
+ *
+ * @param string $text Item text.
+ * @param string $fallback Icon when no word matches.
+ * @return string
+ */
+$ds_icon_for = static function ( $text, $fallback ) {
+	foreach ( array(
+		'دفع'    => 'wallet',
+		'توصيل'  => 'truck',
+		'شحن'    => 'truck',
+		'دعم'    => 'headset',
+		'مساعدة' => 'headset',
+		'مكتب'   => 'store',
+	) as $word => $icon ) {
+		if ( false !== mb_strpos( $text, $word ) ) {
+			return $icon;
+		}
+	}
+	return $fallback;
+};
+$ds_items    = array(
+	array( $ds_icon_for( (string) ds_child_get( 'trust_1' ), 'wallet' ), ds_child_get( 'trust_1' ) ),
+	array( $ds_icon_for( (string) ds_child_get( 'trust_2' ), 'truck' ), ds_child_get( 'trust_2' ) ),
+	array( $ds_icon_for( (string) ds_child_get( 'trust_3' ), 'check' ), ds_child_get( 'trust_3' ) ),
 );
-$ds_items = array_filter(
+$ds_items    = array_filter(
 	$ds_items,
 	static function ( $item ) {
 		return '' !== $item[1];

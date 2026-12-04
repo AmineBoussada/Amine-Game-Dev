@@ -101,13 +101,7 @@ Reference: the common Algerian COD landing pattern (owner-supplied
 screenshots). Structure only is reused; no third-party brand, images or claims.
 Prototype: `docs/design/prototype/product-longform.html`.
 
-**Colours: brand palette only** — Everglade `#014749` (primary),
-Whirlpool `#395C7A` (secondary), Aqua Cove `#53978A` (decoration), Cornfield
-`#C88928` (highlight, dark text only), Sisal Beige `#C0976B` (warm neutral,
-used as tints), White. No off-palette fills; text ink and form-feedback
-colours are the only additions (see `docs/design/DESIGN_SYSTEM.md`). The page
-is a single light theme so the palette never shifts. **No countdown /
-Black-Friday style urgency bar** (urgency only from real offer data, per §3).
+**Colours: brand palette only** (owner's colour board, 2026-12): Catamaran `#0D7A79` (primary, tuned from `#0F8382` for text contrast), deep Catamaran `#0A5857`, Island Teal `#5AB0B1` (decoration, never text), Orange Zest `#F89110` (order button and highlights, always dark text), Sunny Ochre `#F2B21D` (stars), Milky Jade tint `#EDF6F2`, Coconut Cream `#F8F3ED`, plus white. Orange text on cream uses `#C46700` (large text only). All colours come from the theme tokens in `main.css`.
 
 Section order (each section: show/hide + reorder per product, §4–§6):
 1. Header: menu · centred logo · search (theme header, compact variant).

@@ -45,6 +45,18 @@ function ds_child_enqueue_assets() {
 			array( 'ds-child-main' ),
 			ds_child_asset_version( 'assets/css/home.css' )
 		);
+		if ( count( ds_child_slides() ) > 1 ) {
+			wp_enqueue_script(
+				'ds-child-slider',
+				DS_CHILD_URI . '/assets/js/slider.js',
+				array(),
+				ds_child_asset_version( 'assets/js/slider.js' ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 	}
 
 	if ( class_exists( 'WooCommerce' ) ) {

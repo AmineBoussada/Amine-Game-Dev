@@ -10,9 +10,13 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <main id="content" class="ds-main ds-home">
 	<?php
-	get_template_part( 'template-parts/home/hero' );
+	if ( ds_child_slides() ) {
+		get_template_part( 'template-parts/home/slider' );
+	} else {
+		get_template_part( 'template-parts/home/hero' );
+	}
 	?>
-	<section class="ds-section ds-section--tight" aria-label="<?php esc_attr_e( 'مزايا التسوق', 'deco-store-child' ); ?>">
+	<section class="ds-section ds-section--tight ds-section--trust" aria-label="<?php esc_attr_e( 'مزايا التسوق', 'deco-store-child' ); ?>">
 		<div class="ds-container"><?php get_template_part( 'template-parts/trust-bar' ); ?></div>
 	</section>
 	<?php

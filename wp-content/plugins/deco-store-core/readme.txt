@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.10.2
+Stable tag: 0.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.11.0 =
+* New palette (with theme 0.4.0): the order button is Orange Zest with dark text; fallbacks follow the new theme tokens. Storefront polish: touch behaviour, steady price digits, address autofill.
 
 = 0.10.2 =
 * Clearer order-form messages: a sold-out product (stock status or the owner's "unavailable" setting) now says «نفدت الكمية» and the form is stopped; a rate limit no longer reads as "product unavailable". Settings > Status lists published products customers cannot order.

@@ -31,6 +31,9 @@ function ds_child_icon_paths() {
 		'wallet'    => '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/>',
 		'store'     => '<path d="M4 9l1.5-5h13L20 9M4 9v10h16V9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M10 19v-5h4v5"/>',
 		'check'     => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+		'headset'   => '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/>',
+		'pause'     => '<path d="M9 6v12M15 6v12"/>',
+		'play'      => '<path d="M8 5.5v13l11-6.5z"/>',
 	);
 }
 

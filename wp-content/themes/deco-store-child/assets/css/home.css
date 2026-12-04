@@ -78,3 +78,275 @@
 .ds-home > :first-child {
 	margin-block-start: 0;
 }
+
+/* ---------------------------------------------------------------- Slider */
+.ds-slider {
+	position: relative;
+	overflow: hidden;
+	background: var(--ds-surface);
+}
+
+/* Soft decoration in the palette (no stock images). */
+.ds-slider::before {
+	content: "";
+	position: absolute;
+	inset-block-start: -35%;
+	inset-inline-end: -25%;
+	width: 75%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(90, 176, 177, 0.22), rgba(90, 176, 177, 0) 70%);
+	pointer-events: none;
+}
+
+.ds-slider::after {
+	content: "";
+	position: absolute;
+	inset-block-end: -90px;
+	inset-inline-start: -15%;
+	width: 70%;
+	height: 180px;
+	border-block-start: 8px solid var(--ds-aqua);
+	border-radius: 50%;
+	opacity: 0.35;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.ds-slide {
+	position: relative;
+	z-index: 1;
+	display: none;
+}
+
+.ds-slide.is-active {
+	display: block;
+}
+
+/* Without JavaScript the dots are links: show the slide they point to. */
+.ds-slider:not(.is-ready) .ds-slide:target {
+	display: block;
+}
+
+.ds-slider:not(.is-ready):has(.ds-slide:target) .ds-slide.is-active:not(:target) {
+	display: none;
+}
+
+.ds-slider.is-ready .ds-slide.is-active {
+	animation: ds-slide-in 0.5s ease both;
+}
+
+@keyframes ds-slide-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+.ds-slide__inner {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+	align-items: center;
+	gap: 12px;
+	padding-block: 24px 104px;
+}
+
+.ds-slide__title {
+	margin: 0 0 10px;
+	color: var(--ds-brand);
+	font-family: var(--ds-font-display);
+	font-size: 24px;
+	line-height: 1.35;
+	text-wrap: balance;
+}
+
+.ds-slide__line {
+	display: block;
+}
+
+.ds-slide__line--accent {
+	color: var(--ds-accent-text);
+}
+
+.ds-slide__sub {
+	margin: 0 0 18px;
+	color: var(--ds-ink);
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+.ds-slide__cta {
+	gap: 10px;
+	border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+	.ds-slide__cta.ds-btn--lg {
+		min-height: 48px;
+		padding-inline: 20px;
+		font-size: 16px;
+	}
+
+	.ds-slide__sub {
+		font-size: 14px;
+	}
+}
+
+.ds-slide__media {
+	min-width: 0;
+}
+
+.ds-slide__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border-radius: 24px 24px 24px 72px;
+	box-shadow: 0 12px 30px rgba(13, 42, 44, 0.15);
+}
+
+.ds-slider__controls {
+	position: absolute;
+	z-index: 2;
+	inset-inline: 0;
+	inset-block-end: 52px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+
+.ds-slider__dots {
+	display: flex;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ds-slider__dot {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+}
+
+.ds-slider__dot::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border-radius: 999px;
+	background: var(--ds-sisal);
+	transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.ds-slider__dot.is-active::before {
+	width: 24px;
+	background: var(--ds-brand);
+}
+
+.ds-slider__toggle {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid var(--ds-line);
+	border-radius: 50%;
+	background: #fff;
+	color: var(--ds-brand);
+	cursor: pointer;
+}
+
+.ds-slider__toggle[hidden] {
+	display: none;
+}
+
+.ds-slider__toggle .ds-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.ds-slider__icon-play,
+.ds-slider.is-stopped .ds-slider__icon-pause {
+	display: none;
+}
+
+.ds-slider.is-stopped .ds-slider__icon-play {
+	display: inline-flex;
+}
+
+.ds-slider__dot:focus-visible,
+.ds-slider__toggle:focus-visible {
+	outline: 3px solid var(--ds-brand);
+	outline-offset: 2px;
+	border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ds-slider.is-ready .ds-slide.is-active {
+		animation: none;
+	}
+
+	.ds-slider__dot::before {
+		transition: none;
+	}
+}
+
+@media (min-width: 768px) {
+	.ds-slide__inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 40px;
+		padding-block: 48px 96px;
+	}
+
+	.ds-slide__title {
+		font-size: 40px;
+	}
+
+	.ds-slide__sub {
+		font-size: 18px;
+	}
+
+	.ds-slide__image {
+		aspect-ratio: 4 / 3;
+		border-radius: 32px 32px 32px 120px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.ds-slide__title {
+		font-size: 52px;
+	}
+}
+
+/* Trust strip: a white card overlapping the bottom of the slider. */
+.ds-section--trust {
+	position: relative;
+	z-index: 2;
+	margin-block-start: -36px;
+	padding-block-start: 0;
+}
+
+.ds-section--trust .ds-trust {
+	gap: 0;
+	padding: 6px;
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: var(--ds-shadow);
+}
+
+.ds-section--trust .ds-trust__item {
+	background: transparent;
+}
+
+.ds-section--trust .ds-trust__item + .ds-trust__item {
+	border-inline-start: 1px solid var(--ds-line);
+	border-radius: 0;
+}

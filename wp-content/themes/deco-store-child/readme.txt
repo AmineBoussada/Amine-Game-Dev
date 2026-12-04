@@ -3,7 +3,7 @@ Contributors: decostore
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.4
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,11 @@ Bundled fonts, licensed under the SIL Open Font License 1.1:
 * Noto Kufi Arabic, (C) 2019-2022 Google LLC. (assets/fonts/LICENSE-Noto-Kufi-Arabic.txt)
 
 == Changelog ==
+
+= 0.4.0 =
+* New palette from the owner's colour board (Catamaran, Orange Zest, Sunny Ochre, Island Teal, Milky Jade, Coconut Cream).
+* Homepage slider: up to 3 slides (headline, coloured second line, text, button, image) in Customizer > Déco Store > سلايد الصفحة الرئيسية. Auto-advances every 6 s, pauses on hover/focus/hidden tab, pause button, dots, swipe, keyboard arrows; no motion under reduced-motion; works without JavaScript. A slide needs a headline and an image.
+* Trust strip as a white card under the slider; icons follow the item's words (payment, delivery, support).
 
 = 0.3.4 =
 * Footer: the legal pages (privacy, terms, returns, delivery, contact) published with the Déco Store plugin are linked in the footer bottom bar, whether or not a footer menu is set. Pages already in the footer menu are not repeated.

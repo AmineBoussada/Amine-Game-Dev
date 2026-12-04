@@ -75,6 +75,7 @@
 	--ds-brand-d: #0a6160; /* Catamaran, darker: hover / pressed */
 	--ds-accent: var(--ds-cornfield);
 	--ds-accent-d: #ffa02e; /* Orange Zest, lighter: hover */
+	--ds-accent-text: #c46700; /* Orange Zest darkened for text on cream: 3.6:1, large bold text only */
 	--ds-star: var(--ds-ochre);
 	/* Feedback only (not brand). */
 	--ds-ok: #266a42;
