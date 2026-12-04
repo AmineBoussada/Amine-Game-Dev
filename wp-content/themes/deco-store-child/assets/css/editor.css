@@ -45,20 +45,20 @@ h6 {
 }
 
 a {
-	color: #014749;
+	color: #0d7a79;
 	text-decoration: underline;
 }
 
 blockquote {
 	padding: 8px 20px;
-	border-inline-start: 4px solid #c88928;
-	background: #f6f0ea;
+	border-inline-start: 4px solid #f89110;
+	background: #f8f3ed;
 	color: #42585a;
 }
 
 .wp-block-button__link {
 	border-radius: 8px;
-	background: #014749;
+	background: #0d7a79;
 	color: #fff;
 	font-weight: 700;
 }

@@ -202,12 +202,12 @@ function ds_child_elementor_sync_kit() {
 			array(
 				'_id'   => 'primary',
 				'title' => __( 'أساسي — إيفرغليد', 'deco-store-child' ),
-				'color' => '#014749',
+				'color' => '#0d7a79',
 			),
 			array(
 				'_id'   => 'secondary',
 				'title' => __( 'ثانوي — ويربول', 'deco-store-child' ),
-				'color' => '#395C7A',
+				'color' => '#0A5857',
 			),
 			array(
 				'_id'   => 'text',
@@ -217,7 +217,7 @@ function ds_child_elementor_sync_kit() {
 			array(
 				'_id'   => 'accent',
 				'title' => __( 'الأزرار — إيفرغليد', 'deco-store-child' ),
-				'color' => '#014749',
+				'color' => '#0d7a79',
 			),
 		);
 		$changed                   = true;
@@ -228,17 +228,17 @@ function ds_child_elementor_sync_kit() {
 			array(
 				'_id'   => 'ds_cornfield',
 				'title' => __( 'كورنفيلد (نص داكن فقط)', 'deco-store-child' ),
-				'color' => '#C88928',
+				'color' => '#F89110',
 			),
 			array(
 				'_id'   => 'ds_aqua',
 				'title' => __( 'أكوا كوف (للزخرفة فقط)', 'deco-store-child' ),
-				'color' => '#53978A',
+				'color' => '#5AB0B1',
 			),
 			array(
 				'_id'   => 'ds_sisal',
 				'title' => __( 'سيزال بيج', 'deco-store-child' ),
-				'color' => '#C0976B',
+				'color' => '#E6DDD1',
 			),
 			array(
 				'_id'   => 'ds_white',

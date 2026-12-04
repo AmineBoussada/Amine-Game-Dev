@@ -55,26 +55,27 @@
 :root {
 	/* Colour: see the brand palette below. */
 	--ds-bg: #fff;
-	/* Brand palette (sampled from the owner's palette image) + white. */
-	--ds-everglade: #014749; /* primary: buttons, links, footer. White text on it = 10.5:1 */
-	--ds-whirlpool: #395c7a; /* secondary: hero, step numbers, info notices. White text = 7.0:1 */
-	--ds-aqua: #53978a; /* supporting: decoration, tiles, icons. NOT for text (3.4:1) */
-	--ds-cornfield: #c88928; /* highlight: announcement, sale badge, hero button. Always dark text (5.1:1), never white (3.0:1) */
-	--ds-sisal: #c0976b; /* warm neutral: tints become surfaces and borders */
-	/* Tints of the palette (palette colour mixed with white). */
-	--ds-surface: #f6f0ea; /* Sisal Beige 14% */
-	--ds-surface-2: #efe4d9; /* Sisal Beige 26% */
-	--ds-tint: #e0ecea; /* Aqua Cove 18%: selected states, icon circles */
-	--ds-line: #e3d0bc; /* Sisal Beige 45% */
+	/* Brand palette (owner's colour board, sampled from the image) + white. Names kept from earlier versions so components do not change. */
+	--ds-everglade: #0d7a79; /* Catamaran, tuned for text: buttons, links, footer. White text 5.2:1, on cream 4.7:1 */
+	--ds-whirlpool: #0a5857; /* deep Catamaran: hero, step numbers, info notices. White text 7.9:1 */
+	--ds-aqua: #5ab0b1; /* Island Teal: decoration, tiles, icons. NOT for text */
+	--ds-cornfield: #f89110; /* Orange Zest: order button, announcement, sale badge. Always dark text (6.5:1), never white (2.4:1) */
+	--ds-ochre: #f2b21d; /* Sunny Ochre: stars and small highlights. Dark text only */
+	--ds-sisal: #e6ddd1; /* warm neutral for borders */
+	/* Tints. */
+	--ds-surface: #f8f3ed; /* Coconut Cream */
+	--ds-surface-2: #f0e8de; /* Coconut Cream, deeper */
+	--ds-tint: #edf6f2; /* Milky Jade, light: selected states, icon circles */
+	--ds-line: #e6ddd1; /* Coconut Cream border */
 	/* Text. */
 	--ds-ink: #0d2a2c;
 	--ds-ink-2: #42585a;
 	/* Roles used by components (do not hard-code colours in components). */
 	--ds-brand: var(--ds-everglade);
-	--ds-brand-d: #013234; /* Everglade, darker: hover / pressed */
+	--ds-brand-d: #0a6160; /* Catamaran, darker: hover / pressed */
 	--ds-accent: var(--ds-cornfield);
-	--ds-accent-d: #d4983a; /* Cornfield, lighter: hover */
-	--ds-star: var(--ds-cornfield);
+	--ds-accent-d: #ffa02e; /* Orange Zest, lighter: hover */
+	--ds-star: var(--ds-ochre);
 	/* Feedback only (not brand). */
 	--ds-ok: #266a42;
 	--ds-ok-bg: #e3f1e8;

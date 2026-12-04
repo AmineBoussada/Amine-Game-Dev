@@ -5,13 +5,14 @@
  * (RTL). No countdown / urgency decoration.
  */
 .ds-lp {
-	--lp-brand: var(--ds-brand, #014749);
-	--lp-brand-d: var(--ds-brand-d, #013234);
-	--lp-whirlpool: var(--ds-whirlpool, #395c7a);
-	--lp-accent: var(--ds-cornfield, #c88928);
-	--lp-surface: var(--ds-surface, #f6f0ea);
-	--lp-tint: var(--ds-tint, #e0ecea);
-	--lp-line: var(--ds-line, #e3d0bc);
+	--lp-brand: var(--ds-brand, #0d7a79);
+	--lp-brand-d: var(--ds-brand-d, #0a6160);
+	--lp-whirlpool: var(--ds-whirlpool, #0a5857);
+	--lp-accent: var(--ds-cornfield, #f89110);
+	--lp-star: var(--ds-ochre, #f2b21d);
+	--lp-surface: var(--ds-surface, #f8f3ed);
+	--lp-tint: var(--ds-tint, #edf6f2);
+	--lp-line: var(--ds-line, #e6ddd1);
 	--lp-ink: var(--ds-ink, #0d2a2c);
 	--lp-ink-2: var(--ds-ink-2, #42585a);
 	--lp-ok: var(--ds-ok, #266a42);
@@ -215,7 +216,7 @@
 }
 
 .ds-lp-proof__rating {
-	color: var(--lp-accent);
+	color: var(--lp-star);
 }
 
 /* Order form card */
