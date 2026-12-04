@@ -3,7 +3,7 @@ Contributors: decostore
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,12 @@ Bundled fonts, licensed under the SIL Open Font License 1.1:
 * Noto Kufi Arabic, (C) 2019-2022 Google LLC. (assets/fonts/LICENSE-Noto-Kufi-Arabic.txt)
 
 == Changelog ==
+
+= 0.5.0 =
+* Cream backgrounds replaced by white and a light neutral (#F5F7F7), as the owner asked.
+* Dark footer (deep Catamaran, white text, gold icons) with an optional footer logo in Customizer > Déco Store > التذييل (e.g. the gold logo); without it the main logo shows in white.
+* WhatsApp number and the support item are passed to the plugin's product page.
+* WooCommerce star ratings: readable hidden text, stars in Sunny Ochre.
 
 = 0.4.0 =
 * New palette from the owner's colour board (Catamaran, Orange Zest, Sunny Ochre, Island Teal, Milky Jade, Coconut Cream).

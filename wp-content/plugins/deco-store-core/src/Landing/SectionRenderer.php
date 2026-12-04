@@ -53,6 +53,10 @@ class SectionRenderer {
 			'up'    => '<path d="M6 14l6-6 6 6"/>',
 			'x'     => '<path d="M7 7l10 10M17 7L7 17"/>',
 			'star'  => '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+			'next'  => '<path d="M15 6l-6 6 6 6"/>',
+			'prev'  => '<path d="M9 6l6 6-6 6"/>',
+			'help'  => '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/>',
+			'tag'   => '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
 		);
 		return '<svg class="ds-lp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . ( isset( $paths[ $name ] ) ? $paths[ $name ] : '' ) . '</svg>';
 	}
@@ -127,6 +131,9 @@ class SectionRenderer {
 	 * @return string
 	 */
 	private static function render_hero( array $vm, array $d, $tid ) {
+		if ( 'deco' === $vm['template'] ) {
+			return self::render_hero_deco( $vm, $d, $tid );
+		}
 		$p     = $vm['product'];
 		$img   = $d['image']['id'] ? self::img( $d['image']['id'], $d['image']['alt'], 'large', 'ds-lp-hero__img' ) : self::img( $p['image_id'], $p['name'], 'large', 'ds-lp-hero__img' );
 		$html  = '<div class="ds-lp-hero__text"><h1 class="ds-lp-hero__title" id="' . esc_attr( $tid ) . '">' . esc_html( '' !== $d['headline'] ? $d['headline'] : $p['name'] ) . '</h1>';
@@ -136,6 +143,125 @@ class SectionRenderer {
 		}
 		$html .= '<p class="ds-lp-fine">' . esc_html__( 'الدفع عند الاستلام', 'deco-store-core' ) . '</p></div>';
 		return ( '' !== $img ? '<div class="ds-lp-hero__media">' . $img . '</div>' : '' ) . $html;
+	}
+
+	/**
+	 * Hero of the "deco" template: gallery with thumbnails and the real sale
+	 * badge, title, features from the short description, real rating, price
+	 * with the real saving.
+	 *
+	 * @param array  $vm  View model.
+	 * @param array  $d   Data.
+	 * @param string $tid Title id.
+	 * @return string
+	 */
+	private static function render_hero_deco( array $vm, array $d, $tid ) {
+		$p    = $vm['product'];
+		$ids  = array_values( array_unique( array_filter( array_merge( array( $d['image']['id'] ? $d['image']['id'] : $p['image_id'] ), $p['gallery_ids'] ) ) ) );
+		$disc = 'simple' === $p['type'] ? ProductFacts::discount( $p['regular'], $p['price'] ) : null;
+		$html = '';
+		if ( $ids ) {
+			$html .= '<div class="ds-lp-gal" data-ds-gallery><div class="ds-lp-gal__main">';
+			if ( $disc ) {
+				/* translators: %d: discount percentage. */
+				$html .= '<span class="ds-lp-gal__badge">' . esc_html( sprintf( __( '-%d%%', 'deco-store-core' ), $disc['percent'] ) ) . '</span>';
+			}
+			foreach ( $ids as $i => $id ) {
+				$alt   = 0 === $i ? $p['name'] : trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+				$html .= '<figure class="ds-lp-gal__slide' . ( 0 === $i ? ' is-active' : '' ) . '" data-ds-gal-slide>' . self::img( $id, '' !== $alt ? $alt : $p['name'], 'large' ) . '</figure>';
+			}
+			if ( count( $ids ) > 1 ) {
+				$html .= '<button type="button" class="ds-lp-gal__arrow ds-lp-gal__arrow--prev" data-ds-gal-step="-1" aria-label="' . esc_attr__( 'الصورة السابقة', 'deco-store-core' ) . '" hidden>' . self::icon( 'prev' ) . '</button>';
+				$html .= '<button type="button" class="ds-lp-gal__arrow ds-lp-gal__arrow--next" data-ds-gal-step="1" aria-label="' . esc_attr__( 'الصورة التالية', 'deco-store-core' ) . '" hidden>' . self::icon( 'next' ) . '</button>';
+			}
+			$html .= '</div>';
+			if ( count( $ids ) > 1 ) {
+				$html .= '<div class="ds-lp-gal__thumbs">';
+				foreach ( $ids as $i => $id ) {
+					/* translators: %d: image number. */
+					$html .= '<button type="button" class="ds-lp-gal__thumb' . ( 0 === $i ? ' is-active' : '' ) . '" data-ds-gal-to="' . esc_attr( (string) $i ) . '" aria-label="' . esc_attr( sprintf( __( 'الصورة %d', 'deco-store-core' ), $i + 1 ) ) . '" aria-pressed="' . ( 0 === $i ? 'true' : 'false' ) . '">' . wp_get_attachment_image(
+						(int) $id,
+						'thumbnail',
+						false,
+						array(
+							'alt'     => '',
+							'loading' => 'lazy',
+						)
+					) . '</button>';
+				}
+				$html .= '</div>';
+			}
+			$html .= '</div>';
+		}
+		$html   .= '<div class="ds-lp-hero__text"><h1 class="ds-lp-hero__title" id="' . esc_attr( $tid ) . '">' . esc_html( '' !== $d['headline'] ? $d['headline'] : $p['name'] ) . '</h1>';
+		$bullets = '' !== $d['subheadline'] ? ProductFacts::bullets( $d['subheadline'] ) : ProductFacts::bullets( $p['short'] );
+		if ( $bullets ) {
+			$html .= '<ul class="ds-lp-bullets">';
+			foreach ( $bullets as $b ) {
+				$html .= '<li>' . esc_html( $b ) . '</li>';
+			}
+			$html .= '</ul>';
+		}
+		if ( $vm['reviews']['count'] ) {
+			$avg   = (float) $vm['reviews']['average'];
+			$html .= '<p class="ds-lp-stars"><span class="ds-lp-stars__icons" style="--ds-rating:' . esc_attr( (string) round( $avg / 5 * 100 ) ) . '%" aria-hidden="true">★★★★★</span> <b>' . esc_html( number_format_i18n( $avg, 1 ) ) . '</b> <span>';
+			/* translators: %d: number of reviews. */
+			$html .= esc_html( sprintf( _n( '(%d تقييم)', '(%d تقييمات)', $vm['reviews']['count'], 'deco-store-core' ), $vm['reviews']['count'] ) ) . '</span></p>';
+		}
+		if ( $d['show_price'] && '' !== $p['price_html'] ) {
+			$html .= '<div class="ds-lp-price">';
+			if ( $disc ) {
+				$html .= '<span class="ds-lp-price__now">' . wp_kses_post( wc_price( $p['price'] ) ) . '</span><del class="ds-lp-price__was">' . wp_kses_post( wc_price( $p['regular'] ) ) . '</del>';
+				/* translators: %s: amount saved. */
+				$html .= '<span class="ds-lp-price__save">' . self::icon( 'tag' ) . sprintf( esc_html__( 'وفّر %s', 'deco-store-core' ), wp_kses_post( wc_price( $disc['saving'] ) ) ) . '</span>';
+			} else {
+				$html .= '<span class="ds-lp-price__now">' . wp_kses_post( $p['price_html'] ) . '</span>';
+			}
+			$html .= '</div>';
+		}
+		return $html . '</div>';
+	}
+
+	/**
+	 * Description, specifications and reviews as tabs (all panels show without JavaScript).
+	 *
+	 * @param array  $vm  View model.
+	 * @param array  $d   Data.
+	 * @param string $tid Title id.
+	 * @return string
+	 */
+	private static function render_details_tabs( array $vm, array $d, $tid ) {
+		$tabs = array();
+		$desc = trim( $vm['product']['description'] );
+		if ( '' !== $desc ) {
+			$tabs['desc'] = array( __( 'الوصف', 'deco-store-core' ), '<div class="ds-lp-prose">' . wpautop( wp_kses_post( $desc ) ) . '</div>' );
+		}
+		if ( $vm['product']['attributes'] ) {
+			$rows = '';
+			foreach ( $vm['product']['attributes'] as $row ) {
+				$rows .= '<tr><th scope="row">' . esc_html( $row['label'] ) . '</th><td>' . esc_html( $row['value'] ) . '</td></tr>';
+			}
+			$tabs['specs'] = array( __( 'المواصفات', 'deco-store-core' ), '<table class="ds-lp-specs"><tbody>' . $rows . '</tbody></table>' );
+		}
+		$reviews = self::render_reviews( $vm, array(), $tid );
+		if ( '' !== $reviews ) {
+			$tabs['reviews'] = array( __( 'آراء العملاء', 'deco-store-core' ), $reviews );
+		}
+		if ( ! $tabs ) {
+			return '';
+		}
+		$html  = '<div class="ds-lp-tabs" data-ds-tabs>';
+		$html .= '<div class="ds-lp-tabs__list" role="tablist" aria-label="' . esc_attr__( 'تفاصيل المنتج', 'deco-store-core' ) . '" hidden>';
+		$first = true;
+		foreach ( $tabs as $key => $tab ) {
+			$html .= '<button type="button" role="tab" id="' . esc_attr( $tid . '-tab-' . $key ) . '" aria-controls="' . esc_attr( $tid . '-panel-' . $key ) . '" aria-selected="' . ( $first ? 'true' : 'false' ) . '"' . ( $first ? '' : ' tabindex="-1"' ) . '>' . esc_html( $tab[0] ) . '</button>';
+			$first = false;
+		}
+		$html .= '</div>';
+		foreach ( $tabs as $key => $tab ) {
+			$html .= '<div class="ds-lp-tabs__panel" role="tabpanel" id="' . esc_attr( $tid . '-panel-' . $key ) . '" aria-labelledby="' . esc_attr( $tid . '-tab-' . $key ) . '" tabindex="0"><h2 class="ds-lp-tabs__heading">' . esc_html( $tab[0] ) . '</h2>' . $tab[1] . '</div>';
+		}
+		return $html . '</div>';
 	}
 
 	/**
@@ -326,7 +452,13 @@ class SectionRenderer {
 		foreach ( $vm['delivery'] as $m ) {
 			$badges[] = array( 'home' === $m['id'] ? 'truck' : 'store', $m['label'] );
 		}
-		$html = self::title( $d['title'], $tid ) . '<ul class="ds-lp-badges">';
+		/**
+		 * Extra trust badges as [icon, text] (icon: cash, truck, store, help, check), e.g. owner-confirmed support hours from the theme.
+		 *
+		 * @param array $badges Badges.
+		 */
+		$badges = (array) apply_filters( 'ds_core_landing_trust_badges', $badges );
+		$html   = self::title( $d['title'], $tid ) . '<ul class="ds-lp-badges">';
 		foreach ( $badges as $b ) {
 			$html .= '<li><span class="ds-lp-badges__ring">' . self::icon( $b[0] ) . '</span><span>' . esc_html( $b[1] ) . '</span></li>';
 		}

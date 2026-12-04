@@ -48,10 +48,36 @@ class OrderWidget {
 			'too_many'         => __( 'محاولات كثيرة. انتظر بضع دقائق ثم أعد المحاولة.', 'deco-store-core' ),
 			'unavailable'      => __( 'هذا المنتج غير متاح للطلب حالياً.', 'deco-store-core' ),
 			'sold_out'         => __( 'نفدت الكمية من هذا المنتج.', 'deco-store-core' ),
+			'qty_less'         => __( 'إنقاص الكمية', 'deco-store-core' ),
+			'qty_more'         => __( 'زيادة الكمية', 'deco-store-core' ),
 			'network'          => __( 'تعذّر الاتصال. تحقق من الإنترنت ثم اضغط مرة أخرى (لن يُسجَّل الطلب مرتين).', 'deco-store-core' ),
 			'server'           => __( 'حدث خطأ أثناء تسجيل الطلب. أعد المحاولة. رقم المرجع:', 'deco-store-core' ),
 			'rejected'         => __( 'تعذّر قبول الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى.', 'deco-store-core' ),
 		);
+	}
+
+	/**
+	 * Round WhatsApp button beside the order button, to the number the owner set
+	 * (filter `ds_core_whatsapp_number`, filled by the theme). '' when there is none.
+	 *
+	 * @param \WC_Product $product Product.
+	 * @return string HTML (escaped).
+	 */
+	private static function whatsapp_link( $product ) {
+		/**
+		 * WhatsApp number with the country code (any format; digits are kept).
+		 *
+		 * @param string $number Number.
+		 */
+		$digits = preg_replace( '/\D+/', '', (string) apply_filters( 'ds_core_whatsapp_number', '' ) );
+		$digits = 0 === strpos( $digits, '00' ) ? substr( $digits, 2 ) : $digits;
+		if ( strlen( $digits ) < 8 ) {
+			return '';
+		}
+		/* translators: 1: product name, 2: product link. */
+		$text = sprintf( __( 'مرحباً، أريد الاستفسار عن هذا المنتج: %1$s %2$s', 'deco-store-core' ), wp_strip_all_tags( $product->get_name() ), get_permalink( $product->get_id() ) );
+		$svg  = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.2 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.4-.3z"/></svg>';
+		return '<a class="ds-wa" href="' . esc_url( 'https://wa.me/' . $digits . '?text=' . rawurlencode( $text ) ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr__( 'اسألنا على واتساب', 'deco-store-core' ) . '">' . $svg . '</a>';
 	}
 
 	/**
@@ -188,6 +214,7 @@ class OrderWidget {
 				'before_submit' => '<div class="ds-order__top">' . $top . '</div>' . $summary,
 				'submit_label'  => (string) $args['submit_label'],
 				'after_submit'  => self::agreement_line(),
+				'actions_start' => self::whatsapp_link( $product ),
 				'attrs'         => array(
 					'data-ds-order'   => '1',
 					'data-product'    => (string) $product->get_id(),

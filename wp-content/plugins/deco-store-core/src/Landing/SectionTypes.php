@@ -195,6 +195,10 @@ class SectionTypes {
 				'multiple' => false,
 				'fields'   => array( 'title' => $title ),
 			),
+			'details_tabs'  => array(
+				'multiple' => false,
+				'fields'   => array(),
+			),
 			'gallery'       => array(
 				'multiple' => false,
 				'fields'   => array( 'title' => $title ),
@@ -259,6 +263,7 @@ class SectionTypes {
 			'trust'         => __( 'شارات الثقة (الدفع عند الاستلام، التوصيل)', 'deco-store-core' ),
 			'faq'           => __( 'الأسئلة الشائعة', 'deco-store-core' ),
 			'description'   => __( 'الوصف (من ووكومرس)', 'deco-store-core' ),
+			'details_tabs'  => __( 'تفاصيل المنتج في تبويبات (الوصف، المواصفات، الآراء)', 'deco-store-core' ),
 			'gallery'       => __( 'معرض الصور (من ووكومرس)', 'deco-store-core' ),
 			'image'         => __( 'صورة كاملة العرض', 'deco-store-core' ),
 			'video'         => __( 'فيديو', 'deco-store-core' ),

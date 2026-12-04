@@ -68,7 +68,7 @@ const setTemplate = (pid, tpl) => execFileSync('php', ['-r', `$_SERVER["HTTP_HOS
     // Each template on phone and desktop
     const desk = await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'ar' });
     const d = await desk.newPage(); d.on('pageerror', e => errors.push(e.message));
-    for (const tpl of ['longform', 'standard', 'promo', 'premium']) {
+    for (const tpl of ['deco', 'longform', 'standard', 'promo', 'premium']) {
       setTemplate(fx.product, tpl);
       for (const [pg, label] of [[p, 'phone'], [d, 'desktop']]) {
         await pg.goto(fx.url, { waitUntil: 'load' });

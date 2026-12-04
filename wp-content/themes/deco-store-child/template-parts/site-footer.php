@@ -25,7 +25,23 @@ $ds_has_contact = '' !== $ds_phone_url || '' !== $ds_wa_url || '' !== $ds_email 
 <footer class="ds-footer" id="site-footer">
 	<div class="ds-container ds-footer__grid">
 		<div class="ds-footer__col ds-footer__brand">
-			<?php ds_child_the_logo( 'ds-logo--footer' ); ?>
+			<?php
+			$ds_footer_logo = (int) get_theme_mod( 'ds_footer_logo', 0 );
+			if ( $ds_footer_logo && wp_attachment_is_image( $ds_footer_logo ) ) {
+				echo '<a class="ds-logo ds-logo--footer" href="' . esc_url( home_url( '/' ) ) . '" rel="home">' . wp_get_attachment_image(
+					$ds_footer_logo,
+					'full',
+					false,
+					array(
+						'class'   => 'ds-logo__img',
+						'alt'     => get_bloginfo( 'name' ),
+						'loading' => 'lazy',
+					)
+				) . '</a>';
+			} else {
+				ds_child_the_logo( 'ds-logo--footer ds-logo--auto-light' );
+			}
+			?>
 			<?php if ( '' !== $ds_about ) : ?>
 				<p class="ds-footer__about"><?php echo esc_html( $ds_about ); ?></p>
 			<?php endif; ?>

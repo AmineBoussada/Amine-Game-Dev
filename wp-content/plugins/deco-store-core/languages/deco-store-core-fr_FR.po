@@ -62,6 +62,12 @@ msgstr "%s (copie)"
 msgid "%s مقارنة بالفترة السابقة"
 msgstr "%s par rapport à la période précédente"
 
+#: src/Landing/SectionRenderer.php:209
+msgid "(%d تقييم)"
+msgid_plural "(%d تقييمات)"
+msgstr[0] "(%d avis)"
+msgstr[1] "(%d avis)"
+
 #: src/Admin/ReportsPage.php:544
 msgid "(%d سطر بلا سعر)"
 msgstr "(%d ligne(s) sans prix)"
@@ -93,6 +99,10 @@ msgstr "+ Nouveau fournisseur"
 #: src/Admin/ReportsPage.php:590
 msgid "+%d بلا سعر شراء"
 msgstr "+%d sans prix d'achat"
+
+#: src/Landing/SectionRenderer.php:167
+msgid "-%d%%"
+msgstr "-%d%%"
 
 #: src/Admin/SettingsPage.php:362
 msgid "Cloudflare (CF-Connecting-IP)"
@@ -186,7 +196,7 @@ msgstr "Dernier solde du journal"
 msgid "آخر عملية شراء مستلمة"
 msgstr "Dernier achat reçu"
 
-#: src/Landing/SectionRenderer.php:157
+#: src/Landing/SectionRenderer.php:248 src/Landing/SectionRenderer.php:283
 msgid "آراء العملاء"
 msgstr "Avis clients"
 
@@ -394,7 +404,7 @@ msgstr "Afficher les caractéristiques WooCommerce du produit (dimensions, mati�
 msgid "إغلاق"
 msgstr "Fermer"
 
-#: src/Forms/FormRenderer.php:183 src/Admin/FormsPage.php:304 src/Admin/FormsPage.php:320
+#: src/Forms/FormRenderer.php:185 src/Admin/FormsPage.php:304 src/Admin/FormsPage.php:320
 msgid "إلزامي"
 msgstr "Obligatoire"
 
@@ -442,6 +452,10 @@ msgstr "Créer un achat pour les lignes sélectionnées"
 msgid "إنشاء منطقة الشحن"
 msgstr "Créer la zone d'expédition"
 
+#: src/Orders/OrderWidget.php:51
+msgid "إنقاص الكمية"
+msgstr "Diminuer la quantité"
+
 #: src/Admin/DashboardPage.php:140
 msgid "إيرادات اليوم"
 msgstr "Revenus du jour"
@@ -454,7 +468,7 @@ msgstr "Revenus de ces commandes"
 msgid "إيقاف"
 msgstr "Désactivé"
 
-#: src/Orders/OrderWidget.php:211
+#: src/Orders/OrderWidget.php:238
 msgid "ابتداءً من"
 msgstr "À partir de"
 
@@ -478,7 +492,7 @@ msgstr "Calculer"
 msgid "اختبر السعر الذي سيظهر للعميل. هذه الصفحة لا تغيّر أي بيانات."
 msgstr "Testez le prix que verra le client. Cette page ne modifie aucune donnée."
 
-#: src/Forms/FormRenderer.php:40 src/Forms/FormRenderer.php:211 src/Orders/OrderWidget.php:124
+#: src/Forms/FormRenderer.php:40 src/Forms/FormRenderer.php:214 src/Orders/OrderWidget.php:150
 msgid "اختر"
 msgstr "Choisir"
 
@@ -490,7 +504,7 @@ msgstr "Choisissez « Titre de la publication » dans Réglages → Permaliens."
 msgid "اختر «حسب شرط» لكن لم تُضَف أي قاعدة"
 msgstr "« Selon une condition » est choisi mais aucune règle n'a été ajoutée"
 
-#: src/Orders/OrderWidget.php:143
+#: src/Orders/OrderWidget.php:169
 msgid "اختر العرض"
 msgstr "Choisir l'offre"
 
@@ -498,11 +512,11 @@ msgstr "Choisir l'offre"
 msgid "اختر النوع أولاً."
 msgstr "Choisissez d'abord le type."
 
-#: src/Forms/FormRenderer.php:235
+#: src/Forms/FormRenderer.php:238
 msgid "اختر الولاية"
 msgstr "Choisir la wilaya"
 
-#: src/Forms/FormRenderer.php:39 src/Forms/FormRenderer.php:242 src/Forms/FormRenderer.php:245
+#: src/Forms/FormRenderer.php:39 src/Forms/FormRenderer.php:245 src/Forms/FormRenderer.php:248
 msgid "اختر الولاية أولاً"
 msgstr "Choisissez d'abord la wilaya"
 
@@ -530,7 +544,7 @@ msgstr "Choisissez au moins un produit ou une catégorie, ou appliquez l'offre �
 msgid "اختر مورداً نشطاً."
 msgstr "Choisissez un fournisseur actif."
 
-#: src/Landing/SectionRenderer.php:208
+#: src/Landing/SectionRenderer.php:334
 msgid "اختر هذا العرض"
 msgstr "Choisir cette offre"
 
@@ -549,6 +563,10 @@ msgstr "Facultatives :"
 #: src/Admin/SuppliersPage.php:365
 msgid "اربط المنتجات من شاشة المنتج، تبويب «المورد والتكلفة»."
 msgstr "Liez les produits depuis la fiche produit, onglet « Fournisseur et coût »."
+
+#: src/Orders/OrderWidget.php:80
+msgid "اسألنا على واتساب"
+msgstr "Posez-nous la question sur WhatsApp"
 
 #: src/Admin/SettingsPage.php:265
 msgid "استخدام صفحة الهبوط لكل المنتجات"
@@ -618,11 +636,11 @@ msgstr "Le nom du formulaire est obligatoire."
 msgid "اسم الولاية ناقص"
 msgstr "Nom de la wilaya manquant"
 
-#: src/Forms/FormRenderer.php:99 src/Forms/DefaultForm.php:36 src/Admin/ProductLandingBox.php:408
+#: src/Forms/FormRenderer.php:101 src/Forms/DefaultForm.php:36 src/Admin/ProductLandingBox.php:408
 msgid "اطلب الآن"
 msgstr "Commander"
 
-#: src/Landing/SectionRenderer.php:186
+#: src/Landing/SectionRenderer.php:312
 msgid "اطلب الآن والدفع عند الاستلام"
 msgstr "Commander, paiement à la livraison"
 
@@ -638,7 +656,7 @@ msgstr "Donnez un nom au nouveau formulaire."
 msgid "اكتب المدة كما تعدها فعلاً. لا نكتب أي مدة من عندنا."
 msgstr "Écrivez le délai tel que vous le tenez réellement. Nous n'inventons aucun délai."
 
-#: src/Landing/ViewModel.php:121
+#: src/Landing/ViewModel.php:124
 msgid "الأبعاد"
 msgstr "Dimensions"
 
@@ -654,7 +672,7 @@ msgstr "Événements : vue du produit, début de commande, commande terminée. L
 msgid "الأربعاء"
 msgstr "Mercredi"
 
-#: src/Landing/SectionTypes.php:260 src/Landing/SectionRenderer.php:345
+#: src/Landing/SectionTypes.php:264 src/Landing/SectionRenderer.php:477
 msgid "الأسئلة الشائعة"
 msgstr "Questions fréquentes"
 
@@ -674,7 +692,7 @@ msgstr "La plus élevée l'emporte. À égalité, la plus forte remise, puis la 
 msgid "الأقسام"
 msgstr "Sections"
 
-#: src/Orders/OrderWidget.php:149 src/Landing/SectionRenderer.php:204
+#: src/Orders/OrderWidget.php:175 src/Landing/SectionRenderer.php:330
 msgid "الأكثر توفيراً"
 msgstr "Le plus avantageux"
 
@@ -954,7 +972,7 @@ msgstr "Options : une par ligne. Format valeur|libellé ou seulement le libellé
 msgid "الدفع"
 msgstr "Paiement"
 
-#: src/Forms/FormRenderer.php:100 src/Admin/StatusChecks.php:108 src/Orders/OrderFactory.php:165
+#: src/Forms/FormRenderer.php:102 src/Admin/StatusChecks.php:108 src/Orders/OrderFactory.php:165
 msgid "الدفع عند الاستلام"
 msgstr "Paiement à la livraison"
 
@@ -994,7 +1012,7 @@ msgstr "Ligne"
 msgid "السطر %d"
 msgstr "Ligne %d"
 
-#: src/Admin/DeliveryPage.php:781 src/Orders/OrderWidget.php:33 src/Orders/OrderWidget.php:211
+#: src/Admin/DeliveryPage.php:781 src/Orders/OrderWidget.php:33 src/Orders/OrderWidget.php:238
 msgid "السعر"
 msgstr "Prix"
 
@@ -1046,9 +1064,21 @@ msgstr "Pages légales"
 msgid "الصفحة"
 msgstr "Page"
 
+#: src/Landing/SectionRenderer.php:182
+msgid "الصورة %d"
+msgstr "Image %d"
+
 #: src/Admin/ProductLandingBox.php:296
 msgid "الصورة (فارغ = صورة المنتج)"
 msgstr "Image (vide = image du produit)"
+
+#: src/Landing/SectionRenderer.php:175
+msgid "الصورة التالية"
+msgstr "Image suivante"
+
+#: src/Landing/SectionRenderer.php:174
+msgid "الصورة السابقة"
+msgstr "Image précédente"
 
 #: src/Admin/ProductLandingBox.php:310
 msgid "الضغط على الصورة ينقل إلى نموذج الطلب"
@@ -1122,7 +1152,7 @@ msgstr "Offres appliquées"
 msgid "العروض المطبّقة:"
 msgstr "Offres appliquées :"
 
-#: src/Landing/TemplateRegistry.php:66
+#: src/Landing/TemplateRegistry.php:71
 msgid "العروض والتوفير في المقدمة مباشرة تحت الواجهة."
 msgstr "Les offres et les économies en premier, juste sous l'en-tête."
 
@@ -1334,7 +1364,7 @@ msgstr "Référence"
 msgid "المرجع (رقم الفاتورة…)"
 msgstr "Référence (n° de facture…)"
 
-#: src/Landing/SectionTypes.php:254
+#: src/Landing/SectionTypes.php:258
 msgid "المزايا"
 msgstr "Avantages"
 
@@ -1354,7 +1384,7 @@ msgstr "Reçue"
 msgid "المسودة والمؤرشف لا يُطبَّقان أبداً."
 msgstr "Les brouillons et les offres archivées ne sont jamais appliqués."
 
-#: src/Landing/SectionTypes.php:253
+#: src/Landing/SectionTypes.php:257
 msgid "المشاكل التي يحلها المنتج"
 msgstr "Problèmes résolus par le produit"
 
@@ -1430,7 +1460,7 @@ msgstr "Produits non commandables"
 msgid "المنطقة"
 msgstr "Zone"
 
-#: src/Landing/SectionTypes.php:255 src/Landing/SectionRenderer.php:258
+#: src/Landing/SectionTypes.php:259 src/Landing/SectionRenderer.php:244 src/Landing/SectionRenderer.php:384
 msgid "المواصفات"
 msgstr "Caractéristiques"
 
@@ -1514,7 +1544,7 @@ msgstr "Formulaire par défaut"
 msgid "النموذج غير موجود."
 msgstr "Formulaire introuvable."
 
-#: src/Admin/OffersPage.php:300 src/Orders/OrderWidget.php:123
+#: src/Admin/OffersPage.php:300 src/Orders/OrderWidget.php:149
 msgid "النوع"
 msgstr "Type"
 
@@ -1538,19 +1568,19 @@ msgstr "Cadeau"
 msgid "الهدية غير متوفرة في المخزون"
 msgstr "Cadeau en rupture de stock"
 
-#: src/Landing/SectionTypes.php:249
+#: src/Landing/SectionTypes.php:253
 msgid "الواجهة (العنوان والصورة)"
 msgstr "En-tête (titre et image)"
 
-#: src/Landing/ViewModel.php:115
+#: src/Landing/ViewModel.php:118
 msgid "الوزن"
 msgstr "Poids"
 
-#: src/Admin/ProductLandingBox.php:433 src/Landing/SectionRenderer.php:365
+#: src/Admin/ProductLandingBox.php:433 src/Landing/SectionRenderer.php:237 src/Landing/SectionRenderer.php:497
 msgid "الوصف"
 msgstr "Description"
 
-#: src/Landing/SectionTypes.php:261
+#: src/Landing/SectionTypes.php:265
 msgid "الوصف (من ووكومرس)"
 msgstr "Description (depuis WooCommerce)"
 
@@ -1598,7 +1628,7 @@ msgstr "La page a expiré. Nous avons actualisé les données, appuyez de nouvea
 msgid "انتهى"
 msgstr "Terminé"
 
-#: src/Orders/OrderWidget.php:71
+#: src/Orders/OrderWidget.php:97
 msgid "بإرسال الطلب فأنت توافق على %1$s و%2$s."
 msgstr "En envoyant la commande, vous acceptez les %1$s et la %2$s."
 
@@ -1630,7 +1660,7 @@ msgstr "Rechercher un produit"
 msgid "بدون شريط: يعمل دائماً. تأكد أن هذا يناسب القانون في بلدك"
 msgstr "Sans bandeau : fonctionne toujours. Vérifiez que cela convient à la loi de votre pays"
 
-#: src/Orders/OrderWidget.php:144
+#: src/Orders/OrderWidget.php:170
 msgid "بدون عرض"
 msgstr "Sans offre"
 
@@ -1638,7 +1668,7 @@ msgstr "Sans offre"
 msgid "بدون مورد افتراضي"
 msgstr "Sans fournisseur par défaut"
 
-#: src/Landing/SectionRenderer.php:279
+#: src/Landing/SectionRenderer.php:405
 msgid "بعد"
 msgstr "Après"
 
@@ -1770,7 +1800,7 @@ msgstr "Modifié depuis la fiche produit"
 msgid "تعديل يدوي"
 msgstr "Modification manuelle"
 
-#: src/Orders/OrderWidget.php:51
+#: src/Orders/OrderWidget.php:53
 msgid "تعذّر الاتصال. تحقق من الإنترنت ثم اضغط مرة أخرى (لن يُسجَّل الطلب مرتين)."
 msgstr "Connexion impossible. Vérifiez Internet puis appuyez de nouveau (la commande ne sera pas enregistrée deux fois)."
 
@@ -1790,7 +1820,7 @@ msgstr "Impossible de charger la liste. Réessayez."
 msgid "تعذّر تغيير الحالة (العرض غير صالح؟ افتحه وصحّحه)."
 msgstr "Impossible de changer l'état (offre invalide ? ouvrez-la et corrigez-la)."
 
-#: src/Orders/OrderWidget.php:53
+#: src/Orders/OrderWidget.php:55
 msgid "تعذّر قبول الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى."
 msgstr "Commande non acceptée. Rechargez la page puis réessayez."
 
@@ -1834,6 +1864,14 @@ msgstr "Changer de modèle réordonne les sections à l'enregistrement sans supp
 msgid "تغيّر المبلغ الإجمالي. راجع المبلغ الجديد ثم اضغط مرة أخرى للتأكيد."
 msgstr "Le montant total a changé. Vérifiez le nouveau montant puis appuyez de nouveau pour confirmer."
 
+#: src/Landing/SectionRenderer.php:254
+msgid "تفاصيل المنتج"
+msgstr "Détails du produit"
+
+#: src/Landing/SectionTypes.php:266
+msgid "تفاصيل المنتج في تبويبات (الوصف، المواصفات، الآراء)"
+msgstr "Détails du produit en onglets (description, caractéristiques, avis)"
+
 #: src/Admin/DeliveryPage.php:570 src/Admin/DeliveryPage.php:717 src/Admin/OffersPage.php:344
 msgid "تفعيل"
 msgstr "Activer"
@@ -1846,13 +1884,13 @@ msgstr "Activer le pixel et les événements"
 msgid "تقرير فقط: لا يُصحَّح شيء تلقائياً. الفرق يعني أن المخزون تغيّر خارج WooCommerce (تعديل مباشر في قاعدة البيانات أو أداة أخرى)."
 msgstr "Rapport uniquement : rien n'est corrigé automatiquement. Un écart signifie que le stock a changé hors de WooCommerce (modification directe de la base de données ou autre outil)."
 
-#: src/Landing/SectionRenderer.php:155
+#: src/Landing/SectionRenderer.php:281
 msgid "تقييم من %d عميل"
 msgid_plural "تقييم من %d عملاء"
 msgstr[0] "Note de %d client"
 msgstr[1] "Note de %d clients"
 
-#: src/Landing/SectionTypes.php:250
+#: src/Landing/SectionTypes.php:254
 msgid "تقييمات العملاء (من ووكومرس)"
 msgstr "Avis clients (depuis WooCommerce)"
 
@@ -2142,7 +2180,7 @@ msgstr "Seuil d'alerte"
 msgid "حد التوصيل المجاني غير صالح: اكتب مبلغاً أكبر من صفر أو اتركه فارغاً. تم حفظ باقي الإعدادات."
 msgstr "Seuil de livraison gratuite invalide : saisissez un montant supérieur à zéro ou laissez vide. Les autres réglages ont été enregistrés."
 
-#: src/Orders/OrderWidget.php:52
+#: src/Orders/OrderWidget.php:54
 msgid "حدث خطأ أثناء تسجيل الطلب. أعد المحاولة. رقم المرجع:"
 msgstr "Une erreur est survenue lors de l'enregistrement de la commande. Réessayez. Référence :"
 
@@ -2306,7 +2344,7 @@ msgstr "Remises au niveau de la commande"
 msgid "خصومات هذه الطلبات"
 msgstr "Remises de ces commandes"
 
-#: src/Landing/SectionTypes.php:258
+#: src/Landing/SectionTypes.php:262
 msgid "خطوات الطلب"
 msgstr "Étapes de commande"
 
@@ -2317,6 +2355,10 @@ msgstr "Options"
 #: src/Admin/FormsPage.php:311
 msgid "دائماً"
 msgstr "Toujours"
+
+#: src/Landing/TemplateRegistry.php:68
+msgid "ديكو (الافتراضي)"
+msgstr "Déco (par défaut)"
 
 #: src/Admin/ProductLandingBox.php:97
 msgid "رابط الفيديو غير مقبول: يوتيوب أو فيميو فقط (https)."
@@ -2433,6 +2475,10 @@ msgstr "Liens rapides"
 #: src/Admin/StatusChecks.php:169
 msgid "روابط مقروءة مفعّلة."
 msgstr "Permaliens lisibles activés."
+
+#: src/Orders/OrderWidget.php:52
+msgid "زيادة الكمية"
+msgstr "Augmenter la quantité"
 
 #: src/Legal/Templates.php:32 src/Legal/Templates.php:173
 msgid "ساعات العمل"
@@ -2570,7 +2616,7 @@ msgstr "Politique de livraison"
 msgid "سياسة الخصوصية"
 msgstr "Politique de confidentialité"
 
-#: src/Landing/SectionTypes.php:259
+#: src/Landing/SectionTypes.php:263
 msgid "شارات الثقة (الدفع عند الاستلام، التوصيل)"
 msgstr "Badges de confiance (paiement à la livraison, livraison)"
 
@@ -2610,7 +2656,7 @@ msgstr "Les conditions d'affichage tournent en boucle (un champ dépend d'un cha
 msgid "شريحتان بنفس الكمية"
 msgstr "Deux paliers ont la même quantité"
 
-#: src/Landing/SectionTypes.php:257
+#: src/Landing/SectionTypes.php:261
 msgid "شريط «اطلب الآن»"
 msgstr "Barre « Commander »"
 
@@ -2654,11 +2700,15 @@ msgstr "La page de vente de ce produit est invalide, la page produit standard es
 msgid "صفحة الهبوط منشورة."
 msgstr "Page de vente publiée."
 
-#: src/Landing/TemplateRegistry.php:64
+#: src/Landing/TemplateRegistry.php:69
 msgid "صفحة طويلة (الدفع عند الاستلام)"
 msgstr "Page longue (paiement à la livraison)"
 
-#: src/Landing/TemplateRegistry.php:65
+#: src/Landing/TemplateRegistry.php:68
+msgid "صفحة منتج على تصميم المتجر: معرض صور مع صور مصغّرة، شارة الخصم الحقيقي، المزايا من الوصف المختصر، السعر والتوفير، ثم الطلب والتفاصيل في تبويبات."
+msgstr "Page produit au design de la boutique : galerie avec vignettes, badge de la remise réelle, atouts tirés de la description courte, prix et économie, puis commande et détails en onglets."
+
+#: src/Landing/TemplateRegistry.php:70
 msgid "صفحة منتج واضحة، عمودان على الحاسوب."
 msgstr "Page produit claire, deux colonnes sur ordinateur."
 
@@ -2682,11 +2732,11 @@ msgstr "Image « avant »"
 msgid "صورة المنتج الرئيسية"
 msgstr "Image principale du produit"
 
-#: src/Landing/SectionTypes.php:263
+#: src/Landing/SectionTypes.php:268
 msgid "صورة كاملة العرض"
 msgstr "Image pleine largeur"
 
-#: src/Landing/TemplateRegistry.php:67
+#: src/Landing/TemplateRegistry.php:72
 msgid "صورة كبيرة ومساحات واسعة، العروض أقل بروزاً."
 msgstr "Grande image et beaucoup d'espace, offres plus discrètes."
 
@@ -2782,7 +2832,7 @@ msgstr "Afficher"
 msgid "عرض البيانات كجدول"
 msgstr "Afficher les données en tableau"
 
-#: src/Landing/TemplateRegistry.php:66
+#: src/Landing/TemplateRegistry.php:71
 msgid "عرض ترويجي"
 msgstr "Promotion"
 
@@ -2814,7 +2864,7 @@ msgstr "La devise actuelle de la boutique est %s. La boutique est algérienne : 
 msgid "عملية شراء جديدة"
 msgstr "Nouvel achat"
 
-#: src/Landing/TemplateRegistry.php:64
+#: src/Landing/TemplateRegistry.php:69
 msgid "عمود واحد بعرض الهاتف، نموذج الطلب في الأعلى ثم أقسام الإقناع. الأنسب للإعلانات."
 msgstr "Une colonne à la largeur d'un téléphone, formulaire de commande en haut puis sections de persuasion. Idéal pour les publicités."
 
@@ -2930,7 +2980,7 @@ msgstr "Activez « Paiement à la livraison » dans WooCommerce → Réglages �
 msgid "فعّل قالب Déco Store Child (قالب فرعي من Hello Elementor)."
 msgstr "Activez le thème Déco Store Child (thème enfant de Hello Elementor)."
 
-#: src/Landing/SectionTypes.php:264
+#: src/Landing/SectionTypes.php:269
 msgid "فيديو"
 msgstr "Vidéo"
 
@@ -2958,11 +3008,11 @@ msgstr "Règle personnalisée"
 msgid "قالب Déco Store Child مفعّل."
 msgstr "Le thème Déco Store Child est activé."
 
-#: src/Landing/SectionRenderer.php:277
+#: src/Landing/SectionRenderer.php:403
 msgid "قبل"
 msgstr "Avant"
 
-#: src/Landing/SectionTypes.php:256
+#: src/Landing/SectionTypes.php:260
 msgid "قبل / بعد"
 msgstr "Avant / après"
 
@@ -3430,6 +3480,10 @@ msgstr "Délai de livraison"
 msgid "مرتبط بـ %d سطر طلب"
 msgstr "Lié à %d ligne(s) de commande"
 
+#: src/Orders/OrderWidget.php:78
+msgid "مرحباً، أريد الاستفسار عن هذا المنتج: %1$s %2$s"
+msgstr "Bonjour, j'ai une question sur ce produit : %1$s %2$s"
+
 #: src/Inventory/PurchaseService.php:47
 msgid "مستلم"
 msgstr "Reçu"
@@ -3490,7 +3544,7 @@ msgstr "Aperçu du brouillon"
 msgid "معاينة: البيانات صحيحة ولم يُرسَل أي طلب."
 msgstr "Aperçu : les données sont correctes et aucune commande n'a été envoyée."
 
-#: src/Landing/SectionTypes.php:262
+#: src/Landing/SectionTypes.php:267
 msgid "معرض الصور (من ووكومرس)"
 msgstr "Galerie d'images (depuis WooCommerce)"
 
@@ -3506,7 +3560,7 @@ msgstr "Identifiant du pixel Facebook (Pixel ID)"
 msgid "معطّلة (صفحة ووكومرس العادية)"
 msgstr "Désactivée (page WooCommerce standard)"
 
-#: src/Landing/SectionTypes.php:265
+#: src/Landing/SectionTypes.php:270
 msgid "معلومات التوصيل"
 msgstr "Informations de livraison"
 
@@ -3638,7 +3692,7 @@ msgstr "Qui paie l'expédition du retour"
 msgid "منتج الهدية غير صالح"
 msgstr "Produit offert invalide"
 
-#: src/Landing/TemplateRegistry.php:65
+#: src/Landing/TemplateRegistry.php:70
 msgid "منتج عادي"
 msgstr "Produit standard"
 
@@ -3646,7 +3700,7 @@ msgstr "Produit standard"
 msgid "منتج غير صالح في أحد السطور."
 msgstr "Produit invalide sur l'une des lignes."
 
-#: src/Landing/TemplateRegistry.php:67
+#: src/Landing/TemplateRegistry.php:72
 msgid "منتج فاخر"
 msgstr "Produit haut de gamme"
 
@@ -3806,7 +3860,7 @@ msgstr "Stock épuisé pour ce produit."
 msgid "نقطة بداية"
 msgstr "Point de départ"
 
-#: src/Admin/ProductLandingBox.php:342 src/Admin/ProductLandingBox.php:395 src/Landing/SectionTypes.php:251
+#: src/Admin/ProductLandingBox.php:342 src/Admin/ProductLandingBox.php:395 src/Landing/SectionTypes.php:255
 msgid "نموذج الطلب"
 msgstr "Formulaire de commande"
 
@@ -3894,7 +3948,7 @@ msgstr "Intermédiaire de l'hébergeur (X-Real-IP)"
 msgid "وصف الصورة (إلزامي)"
 msgstr "Description de l'image (obligatoire)"
 
-#: src/Orders/OrderWidget.php:154 src/Landing/SectionRenderer.php:207
+#: src/Orders/OrderWidget.php:180 src/Landing/SectionRenderer.php:216 src/Landing/SectionRenderer.php:333
 msgid "وفّر %s"
 msgstr "Économisez %s"
 
@@ -3938,7 +3992,7 @@ msgstr "Déco Store Core nécessite WordPress %s ou plus récent."
 msgid "يتطلب Déco Store Core ووكومرس %s أو أحدث."
 msgstr "Déco Store Core nécessite WooCommerce %s ou plus récent."
 
-#: src/Orders/OrderWidget.php:181
+#: src/Orders/OrderWidget.php:207
 msgid "يتطلب الطلب تفعيل JavaScript في المتصفح."
 msgstr "La commande nécessite JavaScript activé dans le navigateur."
 

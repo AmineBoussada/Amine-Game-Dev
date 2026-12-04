@@ -40,7 +40,7 @@ $url  = get_permalink( $pid );
 
 // 1. Default: every product uses the landing page, built from WooCommerce data only.
 list( $code, $html ) = fetch( $url );
-check( 200 === $code && false !== strpos( $html, 'ds-lp--longform' ), 'default: landing page (longform) without any setup' );
+check( 200 === $code && false !== strpos( $html, 'ds-lp--deco' ), 'default: landing page (deco) without any setup' );
 check( 1 === count_h1( $html ) && false !== strpos( $html, 'منتج صفحة هبوط تجريبي' ), 'one h1 = product name' );
 check( false !== strpos( $html, 'application/ld+json' ) && false !== strpos( $html, '"@type":"Product"' ), 'WooCommerce product JSON-LD kept' );
 check( (bool) preg_match( '/rel=.canonical. href=.' . preg_quote( esc_url( $url ), '/' ) . '/', $html ), 'canonical = product permalink' );

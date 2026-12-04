@@ -252,6 +252,35 @@ function ds_child_customize_slider_images( $wp_customize ) {
 add_action( 'customize_register', 'ds_child_customize_slider_images', 20 );
 
 /**
+ * Footer logo for the dark footer (e.g. the gold logo). Empty = the main logo in white.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer manager.
+ * @return void
+ */
+function ds_child_customize_footer_logo( $wp_customize ) {
+	$wp_customize->add_setting(
+		'ds_footer_logo',
+		array(
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'ds_footer_logo',
+			array(
+				'section'     => 'ds_footer',
+				'label'       => __( 'شعار التذييل (للخلفية الداكنة)', 'deco-store-child' ),
+				'description' => __( 'مثلاً النسخة الذهبية من الشعار. بدونه يظهر الشعار الرئيسي باللون الأبيض.', 'deco-store-child' ),
+				'mime_type'   => 'image',
+			)
+		)
+	);
+}
+add_action( 'customize_register', 'ds_child_customize_footer_logo', 20 );
+
+/**
  * Slides that have a headline and an image, in order.
  *
  * @return array[]

@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,11 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.12.0 =
+* New default product page template «ديكو» from the owner's design: gallery with thumbnails, arrows and swipe; sale badge and «وفّر» computed from the real regular and sale prices; features from the short description; real rating; trust row; details in tabs (description, specifications, reviews). Products already set up keep their template.
+* Quantity − / + buttons; round WhatsApp button beside the pinned order button (number from the theme's Customizer, filter ds_core_whatsapp_number).
+* Neutral light surfaces instead of cream.
 
 = 0.11.0 =
 * New palette (with theme 0.4.0): the order button is Orange Zest with dark text; fallbacks follow the new theme tokens. Storefront polish: touch behaviour, steady price digits, address autofill.

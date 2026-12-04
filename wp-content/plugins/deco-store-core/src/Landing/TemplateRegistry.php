@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class TemplateRegistry {
 
-	const DEFAULT_ID = 'longform';
+	const DEFAULT_ID = 'deco';
 
 	/**
 	 * Templates: id => [order (section types), class].
@@ -25,6 +25,10 @@ class TemplateRegistry {
 	 */
 	public static function all() {
 		return array(
+			'deco'     => array(
+				'order' => array( 'hero', 'trust', 'offers', 'order_form', 'details_tabs', 'faq', 'delivery_info' ),
+				'class' => 'ds-lp--deco',
+			),
 			'longform' => array(
 				'order' => array( 'hero', 'reviews', 'order_form', 'pain_points', 'benefits', 'specs', 'before_after', 'description', 'gallery', 'steps', 'trust', 'faq', 'delivery_info' ),
 				'class' => 'ds-lp--longform',
@@ -61,6 +65,7 @@ class TemplateRegistry {
 	 */
 	public static function labels() {
 		return array(
+			'deco'     => array( __( 'ديكو (الافتراضي)', 'deco-store-core' ), __( 'صفحة منتج على تصميم المتجر: معرض صور مع صور مصغّرة، شارة الخصم الحقيقي، المزايا من الوصف المختصر، السعر والتوفير، ثم الطلب والتفاصيل في تبويبات.', 'deco-store-core' ) ),
 			'longform' => array( __( 'صفحة طويلة (الدفع عند الاستلام)', 'deco-store-core' ), __( 'عمود واحد بعرض الهاتف، نموذج الطلب في الأعلى ثم أقسام الإقناع. الأنسب للإعلانات.', 'deco-store-core' ) ),
 			'standard' => array( __( 'منتج عادي', 'deco-store-core' ), __( 'صفحة منتج واضحة، عمودان على الحاسوب.', 'deco-store-core' ) ),
 			'promo'    => array( __( 'عرض ترويجي', 'deco-store-core' ), __( 'العروض والتوفير في المقدمة مباشرة تحت الواجهة.', 'deco-store-core' ) ),

@@ -162,6 +162,37 @@
 			} );
 		}
 
+		// Quantity: − / + buttons around the number field (the field keeps working on its own).
+		Array.prototype.forEach.call( form.querySelectorAll( '[name="ds_qty"], .ds-field[data-maps-to="quantity"] input' ), function ( input ) {
+			var wrap = document.createElement( 'div' );
+			wrap.className = 'ds-qty';
+			wrap.setAttribute( 'dir', 'ltr' );
+			input.parentNode.insertBefore( wrap, input );
+			[ [ -1, '−', t.qty_less ], [ 1, '+', t.qty_more ] ].forEach( function ( b, i ) {
+				var btn = document.createElement( 'button' );
+				btn.type = 'button';
+				btn.className = 'ds-qty__btn';
+				btn.textContent = b[ 1 ];
+				btn.setAttribute( 'aria-label', b[ 2 ] || b[ 1 ] );
+				btn.addEventListener( 'click', function () {
+					var min = parseInt( input.min, 10 ) || 1;
+					var max = parseInt( input.max, 10 ) || 999;
+					var v = Math.min( max, Math.max( min, ( parseInt( input.value, 10 ) || min ) + b[ 0 ] ) );
+					if ( String( v ) !== input.value ) {
+						input.value = String( v );
+						input.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+						input.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+					}
+				} );
+				if ( 0 === i ) {
+					wrap.appendChild( btn );
+					wrap.appendChild( input );
+				} else {
+					wrap.appendChild( btn );
+				}
+			} );
+		} );
+
 		form.addEventListener( 'change', function ( ev ) {
 			var t2 = ev.target;
 			if ( t2 && 'ds_offer' === t2.name && t2.getAttribute( 'data-qty' ) ) {

@@ -53,7 +53,8 @@ class FormRenderer {
 	 *                    before_submit (string): HTML built and escaped by the caller (order widget);
 	 *                    attrs (array): extra attributes for the form element;
 	 *                    submit_label (string): overrides the form's button text;
-	 *                    after_submit (string): HTML built and escaped by the caller, printed under the button.
+	 *                    after_submit (string): HTML built and escaped by the caller, printed under the button;
+	 *                    actions_start (string): HTML built and escaped by the caller, placed beside the button (pinned with it).
 	 * @return string HTML (escaped).
 	 */
 	public static function render( array $form, array $args = array() ) {
@@ -64,6 +65,7 @@ class FormRenderer {
 				'attrs'         => array(),
 				'submit_label'  => '',
 				'after_submit'  => '',
+				'actions_start' => '',
 			),
 			$args
 		);
@@ -97,7 +99,7 @@ class FormRenderer {
 		$html .= $args['before_submit'];
 		$label = '' !== (string) $args['submit_label'] ? (string) $args['submit_label'] : $form['settings']['submit_label'];
 		$label = '' !== $label ? $label : __( 'اطلب الآن', 'deco-store-core' );
-		$html .= '<div class="ds-form-dock" data-ds-dock><div class="ds-form-actions"><button type="submit" class="ds-submit">' . esc_html( $label ) . '</button><small class="ds-form-actions__note" hidden>' . esc_html__( 'الدفع عند الاستلام', 'deco-store-core' ) . '</small></div></div>' . $args['after_submit'];
+		$html .= '<div class="ds-form-dock" data-ds-dock><div class="ds-form-actions">' . $args['actions_start'] . '<button type="submit" class="ds-submit">' . esc_html( $label ) . '</button><small class="ds-form-actions__note" hidden>' . esc_html__( 'الدفع عند الاستلام', 'deco-store-core' ) . '</small></div></div>' . $args['after_submit'];
 		$html .= '<p class="ds-preview-note" role="status" aria-live="polite" hidden></p>';
 		$html .= '</form>';
 		return $html;

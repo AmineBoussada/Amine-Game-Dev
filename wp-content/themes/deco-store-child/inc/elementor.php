@@ -238,7 +238,7 @@ function ds_child_elementor_sync_kit() {
 			array(
 				'_id'   => 'ds_sisal',
 				'title' => __( 'سيزال بيج', 'deco-store-child' ),
-				'color' => '#E6DDD1',
+				'color' => '#e3e8e8',
 			),
 			array(
 				'_id'   => 'ds_white',

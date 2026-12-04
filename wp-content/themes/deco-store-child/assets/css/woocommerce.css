@@ -308,7 +308,14 @@ ul.products li.product .button {
 	line-height: 1.8;
 }
 
-.woocommerce .star-rating {
+/* Stars in Sunny Ochre; the hidden "Rated x out of 5" text keeps the ink colour (screen readers, contrast checks). */
+.woocommerce .star-rating,
+.woocommerce .star-rating span {
+	color: var(--ds-ink);
+}
+
+.woocommerce .star-rating::before,
+.woocommerce .star-rating span::before {
 	color: var(--ds-star);
 }
 

@@ -61,12 +61,12 @@
 	--ds-aqua: #5ab0b1; /* Island Teal: decoration, tiles, icons. NOT for text */
 	--ds-cornfield: #f89110; /* Orange Zest: order button, announcement, sale badge. Always dark text (6.5:1), never white (2.4:1) */
 	--ds-ochre: #f2b21d; /* Sunny Ochre: stars and small highlights. Dark text only */
-	--ds-sisal: #e6ddd1; /* warm neutral for borders */
+	--ds-sisal: #e3e8e8; /* neutral for borders */
 	/* Tints. */
-	--ds-surface: #f8f3ed; /* Coconut Cream */
-	--ds-surface-2: #f0e8de; /* Coconut Cream, deeper */
+	--ds-surface: #f5f7f7; /* light grey-teal (owner asked for no cream, 2026-12-04) */
+	--ds-surface-2: #edf1f1; /* light grey-teal, deeper */
 	--ds-tint: #edf6f2; /* Milky Jade, light: selected states, icon circles */
-	--ds-line: #e6ddd1; /* Coconut Cream border */
+	--ds-line: #e3e8e8; /* light border */
 	/* Text. */
 	--ds-ink: #0d2a2c;
 	--ds-ink-2: #42585a;
@@ -1590,4 +1590,30 @@ h3 {
 .amount,
 .woocommerce-Price-amount {
 	font-variant-numeric: tabular-nums;
+}
+
+/* Dark footer (owner's design): deep Catamaran with white text and gold accents.
+   The colour tokens are redefined inside the footer, so every footer part follows. */
+.ds-footer {
+	--ds-ink: #fff;
+	--ds-ink-2: rgba(255, 255, 255, 0.86); /* 6.6:1 on the footer */
+	--ds-brand: var(--ds-ochre); /* icons */
+	--ds-brand-d: #fff; /* links on hover, COD line, legal links */
+	--ds-line: rgba(255, 255, 255, 0.2);
+	background: var(--ds-whirlpool);
+	color: #fff;
+}
+
+.ds-footer a:focus-visible {
+	outline: 3px solid var(--ds-ochre);
+	outline-offset: 2px;
+}
+
+/* Logo on the dark footer: the footer logo from the Customizer, else the main logo in white. */
+.ds-logo--auto-light .ds-logo__img {
+	filter: brightness(0) invert(1);
+}
+
+.ds-logo--footer .ds-logo__text {
+	color: #fff;
 }

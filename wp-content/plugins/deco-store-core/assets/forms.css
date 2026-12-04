@@ -7,8 +7,8 @@
 	--tsf-brand: var(--ds-brand, #0d7a79);
 	--tsf-brand-d: var(--ds-brand-d, #0a6160);
 	--tsf-tint: var(--ds-tint, #edf6f2);
-	--tsf-line: var(--ds-line, #e6ddd1);
-	--tsf-surface: var(--ds-surface, #f8f3ed);
+	--tsf-line: var(--ds-line, #e3e8e8);
+	--tsf-surface: var(--ds-surface, #f5f7f7);
 	--tsf-ink: var(--ds-ink, #0d2a2c);
 	--tsf-ink-2: var(--ds-ink-2, #42585a);
 	--tsf-bad: var(--ds-bad, #b3261e);
@@ -408,7 +408,7 @@ body.ds-has-dock {
 	max-width: 640px;
 	margin: 32px auto;
 	padding: 24px;
-	border: 1px solid var(--ds-line, #e6ddd1);
+	border: 1px solid var(--ds-line, #e3e8e8);
 	border-radius: 14px;
 	background: #fff;
 	color: var(--ds-ink, #0d2a2c);
@@ -440,7 +440,7 @@ body.ds-has-dock {
 .ds-confirmation .ds-confirmation__table th,
 .ds-confirmation .ds-confirmation__table td {
 	padding: 10px 4px;
-	border-block-end: 1px solid var(--ds-line, #e6ddd1);
+	border-block-end: 1px solid var(--ds-line, #e3e8e8);
 	font-weight: 400;
 	text-align: start;
 	vertical-align: top;
@@ -605,4 +605,98 @@ body.ds-has-dock {
 .ds-order__lines dd,
 .woocommerce-Price-amount {
 	font-variant-numeric: tabular-nums;
+}
+
+/* Order actions: the round WhatsApp button sits beside the order button (pinned with it). */
+.ds-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.ds-form-actions .ds-submit {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.ds-form-actions__note {
+	flex-basis: 100%;
+	order: 3;
+}
+
+.ds-form-front .ds-wa {
+	order: 2; /* After the order button: on the left in Arabic, as in the design. */
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--ds-brand, #0d7a79);
+	color: #fff;
+	box-shadow: 0 2px 10px rgba(13, 42, 44, 0.18);
+}
+
+.ds-wa svg {
+	width: 28px;
+	height: 28px;
+}
+
+.ds-wa:hover,
+.ds-wa:focus-visible {
+	background: var(--ds-brand-d, #0a6160);
+	color: #fff;
+}
+
+.ds-wa:focus-visible {
+	outline: 3px solid var(--ds-brand-d, #0a6160);
+	outline-offset: 2px;
+}
+
+/* Quantity stepper (added by order.js around the number field). */
+.ds-qty {
+	display: inline-grid;
+	grid-template-columns: 44px 64px 44px;
+	align-items: stretch;
+	overflow: hidden;
+	border: 1px solid var(--tsf-line);
+	border-radius: 999px;
+	background: #fff;
+}
+
+.ds-qty input {
+	width: 100%;
+	min-height: 44px;
+	border: 0 !important;
+	border-radius: 0 !important;
+	text-align: center;
+	-moz-appearance: textfield;
+}
+
+.ds-qty input::-webkit-inner-spin-button,
+.ds-qty input::-webkit-outer-spin-button {
+	margin: 0;
+	-webkit-appearance: none;
+}
+
+.ds-form-front .ds-qty__btn {
+	border: 0;
+	background: transparent;
+	color: var(--tsf-ink);
+	font: inherit;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.ds-form-front .ds-qty__btn:hover,
+.ds-form-front .ds-qty__btn:focus-visible {
+	background: var(--tsf-tint);
+}
+
+.ds-form-front .ds-qty__btn:focus-visible {
+	outline: 2px solid var(--tsf-brand);
+	outline-offset: -2px;
 }
