@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فيديو ترويجي - مواقع الوكالات العقارية</title>
+<style>
+  /* ====== قابل للتعديل ====== */
+  :root{
+    --gold:#e8b44c; --gold2:#ffd98a; --navy:#0a1226; --navy2:#12214a; --teal:#2ec4b6; --white:#f6f8ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy)}
+  body{font-family:"DejaVu Sans","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--white);position:relative}
+  .bg{position:absolute;inset:0;background:
+      radial-gradient(900px 600px at 15% 20%,rgba(232,180,76,.18),transparent 60%),
+      radial-gradient(1000px 700px at 90% 90%,rgba(46,196,182,.16),transparent 60%),
+      linear-gradient(135deg,var(--navy),var(--navy2));
+      animation:bgmove 30s linear both}
+  @keyframes bgmove{from{transform:scale(1.0)}to{transform:scale(1.15) translate(-30px,-20px)}}
+  .grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:80px 80px}
+
+  .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+         opacity:0;animation:scene var(--dur) linear var(--s) both}
+  @keyframes scene{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0}}
+  .a{animation:rise .9s cubic-bezier(.2,.8,.2,1) calc(var(--s) + var(--d,0s)) both}
+  @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
+  .pop{animation:pop .7s cubic-bezier(.3,1.5,.5,1) calc(var(--s) + var(--d,0s)) both}
+  @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+  .slide{animation:slide .9s cubic-bezier(.2,.8,.2,1) calc(var(--s) + var(--d,0s)) both}
+  @keyframes slide{from{opacity:0;transform:translateX(-200px)}to{opacity:1;transform:none}}
+
+  h1{font-size:104px;line-height:1.35;font-weight:800}
+  h2{font-size:78px;line-height:1.35;font-weight:800}
+  p.sub{font-size:44px;opacity:.85;margin-top:28px;line-height:1.6}
+  .gold{color:var(--gold)}
+  .teal{color:var(--teal)}
+  .tag{display:inline-block;padding:10px 30px;border:2px solid var(--gold);color:var(--gold);border-radius:60px;font-size:30px;margin-bottom:36px;letter-spacing:1px}
+
+  /* مشهد 2: المشكلة */
+  .problems{display:flex;gap:50px;margin-top:70px}
+  .pc{width:480px;padding:46px 30px;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+  .pc .ic{font-size:96px}
+  .pc .t{font-size:38px;margin-top:20px;line-height:1.5}
+  .cross{position:relative}
+  .cross::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:6px;background:#ff5a5f;border-radius:4px;
+       transform-origin:right;animation:strike .6s ease-out calc(var(--s) + var(--c)) both}
+  @keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* مشهد 3: المتصفح */
+  .browser{width:1360px;height:760px;border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 60px 120px rgba(0,0,0,.55);color:#14203f;text-align:right;position:relative;left:190px}
+  .bar{height:64px;background:#e9edf6;display:flex;align-items:center;gap:12px;padding:0 24px;direction:ltr}
+  .dot{width:16px;height:16px;border-radius:50%}
+  .url{margin-left:20px;flex:1;height:36px;border-radius:18px;background:#fff;color:#7a869f;font-size:22px;display:flex;align-items:center;padding:0 20px;direction:ltr}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-bottom:1px solid #e5e9f3}
+  .nav b{font-size:30px;color:#12214a}
+  .nav span{font-size:22px;color:#55627f;margin-right:30px}
+  .hero{height:250px;margin:26px 40px 0;border-radius:20px;background:linear-gradient(120deg,#12214a,#2a4a9a);position:relative;color:#fff;padding:40px 50px}
+  .hero h3{font-size:44px}
+  .hero .btn{position:absolute;left:50px;bottom:36px;background:var(--gold);color:#12214a;padding:14px 34px;border-radius:40px;font-size:26px;font-weight:700}
+  .cards{display:flex;gap:26px;margin:26px 40px}
+  .card{flex:1;border-radius:18px;border:1px solid #e5e9f3;overflow:hidden;background:#fff}
+  .card .img{height:150px}
+  .card .in{padding:14px 18px}
+  .card .p{font-size:26px;font-weight:800;color:#12214a}
+  .card .l{font-size:20px;color:#7a869f;margin-top:4px}
+
+  .chips{position:absolute;display:flex;flex-direction:column;gap:22px}
+  .chip{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#12214a;font-size:34px;font-weight:800;padding:18px 40px;border-radius:50px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+
+  /* مشهد 4: المزايا */
+  .feat{display:grid;grid-template-columns:repeat(2,780px);gap:36px;margin-top:60px}
+  .f{display:flex;align-items:center;gap:30px;padding:36px 40px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(232,180,76,.35);text-align:right}
+  .f .ic{font-size:84px;flex:none}
+  .f .t{font-size:42px;font-weight:800}
+  .f .d{font-size:28px;opacity:.75;margin-top:6px}
+
+  /* مشهد 5: الأرقام */
+  .stats{display:flex;gap:70px;margin-top:70px}
+  .st .n{font-size:150px;font-weight:800;color:var(--gold);line-height:1}
+  .st .k{font-size:40px;opacity:.85;margin-top:14px}
+
+  /* مشهد 6: CTA */
+  .cta{margin-top:50px;display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#12214a;font-size:60px;font-weight:800;padding:30px 90px;border-radius:80px;box-shadow:0 0 0 0 rgba(232,180,76,.6);animation:rise .9s cubic-bezier(.2,.8,.2,1) calc(var(--s) + var(--d,0s)) both, pulse 1.4s ease-out calc(var(--s) + 1.8s) infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,180,76,.6)}100%{box-shadow:0 0 0 50px rgba(232,180,76,0)}}
+  .contact{font-size:40px;margin-top:44px;opacity:.9;direction:ltr}
+  .logo{position:absolute;top:50px;right:70px;font-size:34px;font-weight:800;color:var(--gold);z-index:5}
+  .progress{position:absolute;bottom:0;right:0;height:8px;background:linear-gradient(90deg,var(--teal),var(--gold));transform-origin:right;animation:prog 30s linear both;width:100%}
+  @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<div class="logo">🏠 مواقع عقارية</div>
+<div class="progress"></div>
+
+<!-- مشهد 1 : الافتتاح (0-4ث) -->
+<section class="scene" style="--s:0s;--dur:4s">
+  <div class="tag a" style="--d:.2s">للوكالات العقارية</div>
+  <h1 class="a" style="--d:.5s">عقاراتك تستحق<br><span class="gold">موقعاً يبيع عنك</span></h1>
+  <p class="sub a" style="--d:1.3s">على مدار الساعة… طوال أيام الأسبوع</p>
+</section>
+
+<!-- مشهد 2 : المشكلة (4-9ث) -->
+<section class="scene" style="--s:4s;--dur:5s">
+  <h2 class="a" style="--d:.2s">ما زلت تعتمد على <span class="gold">الإعلانات المتفرقة؟</span></h2>
+  <div class="problems">
+    <div class="pc pop" style="--d:.8s"><div class="ic">📉</div><div class="t cross" style="--c:1.8s">عملاء يضيعون<br>بين المنصات</div></div>
+    <div class="pc pop" style="--d:1.1s"><div class="ic">🕵️</div><div class="t cross" style="--c:2.2s">لا هوية<br>ولا ثقة</div></div>
+    <div class="pc pop" style="--d:1.4s"><div class="ic">⏳</div><div class="t cross" style="--c:2.6s">رسائل بلا رد<br>بعد ساعات العمل</div></div>
+  </div>
+</section>
+
+<!-- مشهد 3 : الحل (9-17ث) -->
+<section class="scene" style="--s:9s;--dur:8s">
+  <div class="browser a" style="--d:.2s">
+    <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><div class="url">🔒 www.your-agency.com</div></div>
+    <div class="nav"><b>🏠 وكالتك العقارية</b><div><span>الرئيسية</span><span>للبيع</span><span>للإيجار</span><span>تواصل</span></div></div>
+    <div class="hero a" style="--d:1s"><h3>ابحث عن منزل أحلامك</h3><div style="font-size:26px;opacity:.85;margin-top:12px">أكثر من 250 عقاراً مختاراً بعناية</div><div class="btn">ابدأ البحث</div></div>
+    <div class="cards">
+      <div class="card pop" style="--d:1.8s"><div class="img" style="background:linear-gradient(135deg,#7fb3ff,#c3dcff)"></div><div class="in"><div class="p">850,000 ر.س</div><div class="l">فيلا · 4 غرف · الرياض</div></div></div>
+      <div class="card pop" style="--d:2.2s"><div class="img" style="background:linear-gradient(135deg,#ffcf8a,#ffe8c4)"></div><div class="in"><div class="p">420,000 ر.س</div><div class="l">شقة · 3 غرف · جدة</div></div></div>
+      <div class="card pop" style="--d:2.6s"><div class="img" style="background:linear-gradient(135deg,#8fe0c9,#cdf5ea)"></div><div class="in"><div class="p">1,200,000 ر.س</div><div class="l">أرض تجارية · الدمام</div></div></div>
+    </div>
+  </div>
+  <div class="chips" style="left:60px;top:300px">
+    <div class="chip slide" style="--d:3.4s">✅ تصميم عصري</div>
+    <div class="chip slide" style="--d:4.2s">📱 متوافق مع الجوال</div>
+    <div class="chip slide" style="--d:5s">💬 واتساب مباشر</div>
+  </div>
+</section>
+
+<!-- مشهد 4 : المزايا (17-23ث) -->
+<section class="scene" style="--s:17s;--dur:6s">
+  <h2 class="a" style="--d:.1s">كل ما تحتاجه <span class="gold">في موقع واحد</span></h2>
+  <div class="feat">
+    <div class="f pop" style="--d:.6s"><div class="ic">🏘️</div><div><div class="t">إدارة العقارات</div><div class="d">أضف وعدّل إعلاناتك بسهولة</div></div></div>
+    <div class="f pop" style="--d:1s"><div class="ic">🗺️</div><div><div class="t">خرائط وصور 360°</div><div class="d">جولات افتراضية تقنع العميل</div></div></div>
+    <div class="f pop" style="--d:1.4s"><div class="ic">🔎</div><div><div class="t">ظهور في جوجل</div><div class="d">تحسين محركات البحث SEO</div></div></div>
+    <div class="f pop" style="--d:1.8s"><div class="ic">📞</div><div><div class="t">جمع بيانات العملاء</div><div class="d">نماذج طلب ومتابعة فورية</div></div></div>
+  </div>
+</section>
+
+<!-- مشهد 5 : الأرقام (23-27ث) -->
+<section class="scene" style="--s:23s;--dur:4s">
+  <h2 class="a" style="--d:.1s">نتائج <span class="gold">تتحدث عنك</span></h2>
+  <div class="stats">
+    <div class="st pop" style="--d:.5s"><div class="n">7</div><div class="k">أيام حتى إطلاق موقعك</div></div>
+    <div class="st pop" style="--d:.9s"><div class="n">24/7</div><div class="k">عرض عقاراتك دائماً</div></div>
+    <div class="st pop" style="--d:1.3s"><div class="n">3×</div><div class="k">استفسارات أكثر</div></div>
+  </div>
+</section>
+
+<!-- مشهد 6 : الدعوة لاتخاذ إجراء (27-30ث) -->
+<section class="scene" style="--s:27s;--dur:3.01s">
+  <h1 class="a" style="--d:.1s">ابدأ بيع عقاراتك<br><span class="gold">أونلاين اليوم</span></h1>
+  <div class="cta" style="--d:.6s">احجز عرضك المجاني</div>
+  <div class="contact a" style="--d:1.2s">www.your-agency.com &nbsp;·&nbsp; +000 000 000 000</div>
+</section>
+</body>
+</html>
