@@ -443,33 +443,42 @@ export const ScenePhotos: React.FC = () => {
 export const SceneModels: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const f1 = Math.sin(frame / fps * 1.6) * 14;
-  const f2 = Math.sin(frame / fps * 1.6 + 1.5) * 14;
-  const inL = interpolate(frame, [1.2 * fps, 2.2 * fps], [-500, 0], { ...clamp, easing: SMOOTH });
-  const inR = interpolate(frame, [1.5 * fps, 2.5 * fps], [500, 0], { ...clamp, easing: SMOOTH });
+  const swap = 3.0;
+  const rise = interpolate(frame, [0.3 * fps, 1.2 * fps], [700, 0], { ...clamp, easing: SMOOTH });
+  const rotY = interpolate(frame, [0, 6.5 * fps], [-7, 7], clamp);
+  const slide = interpolate(frame, [(swap - 0.25) * fps, (swap + 0.35) * fps], [0, 1], {
+    ...clamp,
+    easing: Easing.bezier(0.65, 0, 0.35, 1),
+  });
   return (
     <>
-      <Stage justify="flex-start" pad={170}>
+      <Stage justify="flex-start" pad={140}>
         <Words
           text={"إذا كنتم مهتمين، لدينا *عدة* *نماذج*\nلوكالات عقارية ومشاريع للاطلاع عليها"}
-          delay={0.2}
-          stagger={0.1}
+          delay={0.1}
+          stagger={0.08}
           accent={A}
-          style={{ ...H, fontSize: 60 }}
+          style={{ ...H, fontSize: 46 }}
         />
       </Stage>
-      <div style={{ position: "absolute", top: 520, left: 70, translate: `${inL}px ${f1}px` }}>
-        <Phone width={420} rotY={18} rotX={4}>
-          <Video src={staticFile("vid/nova.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <div style={{ position: "absolute", top: 330, left: 0, right: 0, display: "flex", justifyContent: "center", translate: `0px ${rise}px` }}>
+        <Phone width={660} rotY={rotY} rotX={3} glow={1}>
+          <div style={{ position: "absolute", inset: 0, translate: `${-slide * 100}% 0px` }}>
+            <Video src={staticFile("vid/nova.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          </div>
+          <Sequence from={Math.round((swap - 0.25) * fps)} layout="none">
+            <div style={{ position: "absolute", inset: 0, translate: `${(1 - slide) * 100}% 0px` }}>
+              <Video src={staticFile("vid/tasili-listing.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            </div>
+          </Sequence>
         </Phone>
       </div>
-      <div style={{ position: "absolute", top: 620, right: 70, translate: `${inR}px ${f2}px` }}>
-        <Phone width={420} rotY={-18} rotX={4}>
-          <Video src={staticFile("vid/tasili-listing.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        </Phone>
-      </div>
-      <Tag delay={2.4} icon="🏛️" style={{ top: 1470, left: 110 }}><span dir="ltr">NOVA</span></Tag>
-      <Tag delay={2.7} icon="⛰️" style={{ top: 1570, right: 120 }}><span dir="ltr">Tasili</span></Tag>
+      <Sequence durationInFrames={Math.round(swap * fps)} layout="none">
+        <Tag delay={1.0} icon="🏛️" style={{ top: 420, right: 70 }}><span dir="ltr">NOVA Immobilier</span></Tag>
+      </Sequence>
+      <Sequence from={Math.round(swap * fps)} layout="none">
+        <Tag delay={0.2} icon="⛰️" style={{ top: 420, right: 70 }}><span dir="ltr">Tasili</span></Tag>
+      </Sequence>
     </>
   );
 };

@@ -1,7 +1,8 @@
 import { Audio } from "@remotion/media";
 import { TransitionSeries } from "@remotion/transitions";
 import React from "react";
-import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, Sequence, staticFile, useVideoConfig } from "remotion";
+import { TOTAL_FRAMES } from "./timing";
 import "../fonts";
 import { FONT } from "../fonts";
 import { FilmLook, LightLeakOverlay, Particles, ProgressBar } from "../fx";
@@ -27,11 +28,27 @@ const Voice: React.FC<{ readonly file: string; readonly at: number; readonly nam
   );
 };
 
+/** Background music: quiet bed under the voice, fades in and out. */
+const Music: React.FC = () => (
+  <Audio
+    name="Music"
+    src={staticFile("music.wav")}
+    volume={(f) =>
+      0.13 *
+      interpolate(f, [0, 20, TOTAL_FRAMES - 60, TOTAL_FRAMES], [0, 1, 1, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
+    }
+  />
+);
+
 // Scene lengths come from ./timing (fitted to the voice-over). Overlays do not shorten the timeline.
 export const PromoTS: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ fontFamily: FONT, color: T.white, backgroundColor: T.bg }}>
+      <Music />
       <BrandBackground />
       <Particles />
       <TransitionSeries name="Scenes">
