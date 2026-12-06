@@ -1,7 +1,7 @@
 /** Scene lengths in seconds, fitted tightly to the recorded voice-over. */
 export const S = {
-  search: 9.3,
-  stat: 8.0,
+  search: 7.9,
+  stat: 9.1,
   question: 4.4,
   solution: 7.5,
   customers: 3.6,
@@ -9,7 +9,7 @@ export const S = {
   photosA: 3.8,
   photosB: 3.5,
   models: 6.2,
-  contact: 7.6,
+  contact: 7.7,
 };
 
 export const TOTAL_SECONDS =

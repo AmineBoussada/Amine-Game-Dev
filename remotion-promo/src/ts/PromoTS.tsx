@@ -34,7 +34,7 @@ const Music: React.FC = () => (
     name="Music"
     src={staticFile("music.wav")}
     volume={(f) =>
-      0.13 *
+      0.2 *
       interpolate(f, [0, 20, TOTAL_FRAMES - 60, TOTAL_FRAMES], [0, 1, 1, 0], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
