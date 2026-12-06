@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { Promo } from "./Promo";
 import { PromoTS } from "./ts/PromoTS";
+import { TOTAL_FRAMES } from "./ts/timing";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -8,7 +9,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PromoTS"
         component={PromoTS}
-        durationInFrames={1740}
+        durationInFrames={TOTAL_FRAMES}
         fps={30}
         width={1080}
         height={1920}

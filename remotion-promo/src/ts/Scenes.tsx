@@ -14,6 +14,7 @@ import { CustomersChart, VisibilityChart } from "./Charts";
 import { City3D } from "./City3D";
 import { clamp, FadeOut, Glass, SMOOTH, Stage, T, Tag } from "./kit";
 import { Phone } from "./Phone";
+import { S } from "./timing";
 
 const H: React.CSSProperties = { fontSize: 80, fontWeight: 800, lineHeight: 1.45 };
 const SUB: React.CSSProperties = { fontSize: 46, fontWeight: 400, lineHeight: 1.55 };
@@ -150,11 +151,11 @@ export const SceneCity: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <>
-      <City3D beamsFrom={6.7 * fps} />
+      <City3D beamsFrom={(S.search + 0.2) * fps} />
       <Scrim top />
       <Scrim />
-      <Sequence name="Searches" durationInFrames={6.5 * fps} layout="none">
-        <FadeOut at={6.0}>
+      <Sequence name="Searches" durationInFrames={Math.round(S.search * fps)} layout="none">
+        <FadeOut at={S.search - 0.5}>
           <Stage justify="flex-start" pad={210}>
             <Reveal delay={0.3}>
               <Glass
@@ -187,7 +188,7 @@ export const SceneCity: React.FC = () => {
           </Stage>
         </FadeOut>
       </Sequence>
-      <Sequence name="Statistic" from={6.5 * fps} durationInFrames={6.5 * fps} layout="none">
+      <Sequence name="Statistic" from={Math.round(S.search * fps)} durationInFrames={Math.round(S.stat * fps)} layout="none">
         <Stage justify="flex-start" pad={210}>
           <Words text="تشير تقديرات إلى تسجيل" delay={0.3} style={SUB} />
         </Stage>
@@ -411,8 +412,8 @@ export const ScenePhotos: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <>
-      <Sequence name="Professional" durationInFrames={3.5 * fps} layout="none">
-        <FadeOut at={3.1}>
+      <Sequence name="Professional" durationInFrames={Math.round(S.photosA * fps)} layout="none">
+        <FadeOut at={S.photosA - 0.4}>
           <Stage justify="flex-start" pad={190}>
             <Words text={"عرض عقاراتكم بطريقة\n*احترافية* *ومنظمة*"} delay={0.2} accent={A} style={H} />
           </Stage>
@@ -423,7 +424,7 @@ export const ScenePhotos: React.FC = () => {
           <Tag delay={2.4} icon="📐" style={{ top: 1380, right: 90 }}><span dir="ltr">45 m²</span></Tag>
         </FadeOut>
       </Sequence>
-      <Sequence name="Trust" from={3.5 * fps} durationInFrames={3.5 * fps} layout="none">
+      <Sequence name="Trust" from={Math.round(S.photosA * fps)} durationInFrames={Math.round(S.photosB * fps)} layout="none">
         <Stage justify="flex-start" pad={190}>
           <Words text={"التميز عن المنافسين\nوتعزيز *ثقة* *العملاء*"} delay={0.2} accent={A} style={H} />
         </Stage>
