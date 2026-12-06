@@ -1,16 +1,16 @@
-/** Scene lengths in seconds, fitted to the recorded voice-over. */
+/** Scene lengths in seconds, fitted tightly to the recorded voice-over. */
 export const S = {
-  logo: 3.5,
-  search: 9.6,
-  stat: 8.3,
-  question: 6,
-  solution: 7.8,
-  customers: 5.5,
-  visibility: 6,
-  photosA: 3.9,
-  photosB: 3.7,
-  models: 6.5,
-  contact: 7.3,
+  logo: 2.3,
+  search: 9.3,
+  stat: 8.0,
+  question: 4.4,
+  solution: 7.5,
+  customers: 3.6,
+  visibility: 4.3,
+  photosA: 3.8,
+  photosB: 3.5,
+  models: 6.2,
+  contact: 7.6,
 };
 
 export const TOTAL_SECONDS =

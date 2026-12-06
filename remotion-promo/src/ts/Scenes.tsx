@@ -283,17 +283,17 @@ export const SceneQuestion: React.FC = () => {
             <div style={{ position: "absolute", inset: 0, background: "#fff" }}>
               <GoogleScreen />
               <div style={{ position: "absolute", top: 330, left: 0, width: 1080, zoom: 0.405, padding: "0 50px", display: "flex", flexDirection: "column", gap: 30 }}>
-                <Result delay={1.4} url="www.agence-1.dz" title="وكالة عقارية – شقق للبيع" />
-                <Result delay={1.8} url="www.immo-2.dz" title="فيلات ومنازل للبيع والكراء" />
-                <Result delay={2.2} url="www.annonces-3.dz" title="عقارات للكراء في الجزائر" />
-                <Missing delay={2.8} />
+                <Result delay={0.8} url="www.agence-1.dz" title="وكالة عقارية – شقق للبيع" />
+                <Result delay={1.05} url="www.immo-2.dz" title="فيلات ومنازل للبيع والكراء" />
+                <Result delay={1.3} url="www.annonces-3.dz" title="عقارات للكراء في الجزائر" />
+                <Missing delay={1.7} />
               </div>
             </div>
           </Phone>
         </div>
       </Stage>
       <Stage justify="flex-end" pad={150}>
-        <Words text="هل يجد *وكالتكم؟*" delay={3.6} accent={A} style={{ ...H, fontSize: 96 }} />
+        <Words text="هل يجد *وكالتكم؟*" delay={2.4} accent={A} style={{ ...H, fontSize: 96 }} />
       </Stage>
     </>
   );
@@ -340,7 +340,7 @@ export const SceneCustomers: React.FC = () => (
     </Stage>
     <Stage>
       <div style={{ marginTop: 300 }}>
-        <CustomersChart delay={1.3} />
+        <CustomersChart delay={0.6} dur={2.3} />
       </div>
     </Stage>
   </>
@@ -359,7 +359,7 @@ export const SceneVisibility: React.FC = () => (
     </Stage>
     <Stage>
       <div style={{ marginTop: 300 }}>
-        <VisibilityChart delay={1.4} />
+        <VisibilityChart delay={0.7} step={0.2} />
       </div>
     </Stage>
   </>

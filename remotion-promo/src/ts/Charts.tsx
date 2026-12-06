@@ -52,17 +52,17 @@ const LegendItem: React.FC<{ readonly color: string; readonly label: string }> =
 );
 
 /** Customers over time, with and without a website. */
-export const CustomersChart: React.FC<{ readonly delay: number }> = ({ delay }) => {
+export const CustomersChart: React.FC<{ readonly delay: number; readonly dur?: number }> = ({ delay, dur = 3 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = interpolate(frame, [delay * fps, (delay + 3) * fps], [0, 1], {
+  const p = interpolate(frame, [delay * fps, (delay + dur) * fps], [0, 1], {
     ...clamp,
     easing: Easing.bezier(0.45, 0, 0.25, 1),
   });
   const show = interpolate(frame, [(delay - 0.6) * fps, delay * fps], [0, 1], clamp);
   const endX = x(p * (WITH.length - 1));
   const endY = y(at(WITH, p));
-  const tagIn = interpolate(frame, [(delay + 2.8) * fps, (delay + 3.4) * fps], [0, 1], clamp);
+  const tagIn = interpolate(frame, [(delay + dur - 0.2) * fps, (delay + dur + 0.3) * fps], [0, 1], clamp);
   return (
     <Glass style={{ padding: "34px 30px 24px", opacity: show, width: 920 }}>
       <div
@@ -160,13 +160,14 @@ export const CustomersChart: React.FC<{ readonly delay: number }> = ({ delay }) 
 const BARS = [8, 12, 17, 23, 30, 38, 47, 57, 68, 80];
 
 /** Chances of appearing in Google results, growing month by month. */
-export const VisibilityChart: React.FC<{ readonly delay: number }> = ({ delay }) => {
+export const VisibilityChart: React.FC<{ readonly delay: number; readonly step?: number }> = ({ delay, step = 0.28 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const show = interpolate(frame, [(delay - 0.6) * fps, delay * fps], [0, 1], clamp);
   const bw = 58;
   const gap = (W - PAD.l - PAD.r - BARS.length * bw) / (BARS.length - 1);
-  const badge = interpolate(frame, [(delay + 3.1) * fps, (delay + 3.8) * fps], [0, 1], {
+  const badgeAt = delay + step * BARS.length + 0.2;
+  const badge = interpolate(frame, [badgeAt * fps, (badgeAt + 0.6) * fps], [0, 1], {
     ...clamp,
     easing: Easing.bezier(0.34, 1.56, 0.64, 1),
   });
@@ -185,7 +186,7 @@ export const VisibilityChart: React.FC<{ readonly delay: number }> = ({ delay })
         </defs>
         <line x1={PAD.l} x2={W - PAD.r} y1={y(0)} y2={y(0)} stroke="rgba(255,255,255,.35)" strokeWidth={2} />
         {BARS.map((v, i) => {
-          const s = (delay + i * 0.28) * fps;
+          const s = (delay + i * step) * fps;
           const k = interpolate(frame, [s, s + 0.7 * fps], [0, 1], {
             ...clamp,
             easing: Easing.bezier(0.16, 1, 0.3, 1),

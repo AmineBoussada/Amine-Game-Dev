@@ -52,49 +52,49 @@ export const PromoTS: React.FC = () => {
         </TransitionSeries.Overlay>
         <TransitionSeries.Sequence name="Question" durationInFrames={Math.round(S.question * fps)}>
           <SceneQuestion />
-          <Voice name="Voice: question" file="v3-question.wav" at={0.4} />
+          <Voice name="Voice: question" file="v3-question.wav" at={0.3} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Overlay durationInFrames={30}>
           <LightLeakOverlay seed={8} />
         </TransitionSeries.Overlay>
         <TransitionSeries.Sequence name="Solution" durationInFrames={Math.round(S.solution * fps)}>
           <SceneSolution />
-          <Voice name="Voice: solution" file="v4-solution.wav" at={0.4} />
+          <Voice name="Voice: solution" file="v4-solution.wav" at={0.3} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Overlay durationInFrames={30}>
           <LightLeakOverlay seed={1} />
         </TransitionSeries.Overlay>
         <TransitionSeries.Sequence name="Customers chart" durationInFrames={Math.round(S.customers * fps)}>
           <SceneCustomers />
-          <Voice name="Voice: customers" file="v5-customers.wav" at={0.3} />
+          <Voice name="Voice: customers" file="v5-customers.wav" at={0.2} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Overlay durationInFrames={24}>
           <LightLeakOverlay seed={6} />
         </TransitionSeries.Overlay>
         <TransitionSeries.Sequence name="Visibility chart" durationInFrames={Math.round(S.visibility * fps)}>
           <SceneVisibility />
-          <Voice name="Voice: visibility" file="v6-visibility.wav" at={0.3} />
+          <Voice name="Voice: visibility" file="v6-visibility.wav" at={0.2} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Overlay durationInFrames={30}>
           <LightLeakOverlay seed={2} />
         </TransitionSeries.Overlay>
         <TransitionSeries.Sequence name="Photos" durationInFrames={Math.round((S.photosA + S.photosB) * fps)}>
           <ScenePhotos />
-          <Voice name="Voice: photos" file="v7-photos.wav" at={0.3} />
+          <Voice name="Voice: photos" file="v7-photos.wav" at={0.2} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Overlay durationInFrames={30}>
           <LightLeakOverlay seed={9} />
         </TransitionSeries.Overlay>
         <TransitionSeries.Sequence name="Models" durationInFrames={Math.round(S.models * fps)}>
           <SceneModels />
-          <Voice name="Voice: models" file="v8-models.wav" at={0.3} />
+          <Voice name="Voice: models" file="v8-models.wav" at={0.2} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Overlay durationInFrames={24}>
           <LightLeakOverlay seed={4} />
         </TransitionSeries.Overlay>
         <TransitionSeries.Sequence name="Contact" durationInFrames={Math.round(S.contact * fps)}>
           <SceneContact />
-          <Voice name="Voice: contact" file="v9-contact.wav" at={0.4} />
+          <Voice name="Voice: contact" file="v9-contact.wav" at={0.3} />
         </TransitionSeries.Sequence>
       </TransitionSeries>
       <FilmLook />
