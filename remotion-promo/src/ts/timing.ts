@@ -1,6 +1,5 @@
 /** Scene lengths in seconds, fitted tightly to the recorded voice-over. */
 export const S = {
-  logo: 2.3,
   search: 9.3,
   stat: 8.0,
   question: 4.4,
@@ -14,7 +13,7 @@ export const S = {
 };
 
 export const TOTAL_SECONDS =
-  S.logo + S.search + S.stat + S.question + S.solution + S.customers +
+  S.search + S.stat + S.question + S.solution + S.customers +
   S.visibility + S.photosA + S.photosB + S.models + S.contact;
 
 export const FPS = 30;

@@ -10,7 +10,6 @@ import {
   SceneCity,
   SceneContact,
   SceneCustomers,
-  SceneLogo,
   SceneModels,
   ScenePhotos,
   SceneQuestion,
@@ -36,12 +35,6 @@ export const PromoTS: React.FC = () => {
       <BrandBackground />
       <Particles />
       <TransitionSeries name="Scenes">
-        <TransitionSeries.Sequence name="Logo" durationInFrames={Math.round(S.logo * fps)}>
-          <SceneLogo />
-        </TransitionSeries.Sequence>
-        <TransitionSeries.Overlay durationInFrames={30}>
-          <LightLeakOverlay seed={3} />
-        </TransitionSeries.Overlay>
         <TransitionSeries.Sequence name="City" durationInFrames={Math.round((S.search + S.stat) * fps)}>
           <SceneCity />
           <Voice name="Voice: city" file="v1-city.wav" at={0.4} />
