@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.12.0
+Stable tag: 0.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.12.1 =
+* Fix: on sites with plain permalinks (?p=123) the order form showed «هذا المنتج غير متاح للطلب حالياً» and communes never loaded, because query parameters were appended to a REST base that already holds ?rest_route=. URLs are now built correctly for both permalink styles.
 
 = 0.12.0 =
 * New default product page template «ديكو» from the owner's design: gallery with thumbnails, arrows and swipe; sale badge and «وفّر» computed from the real regular and sale prices; features from the short description; real rating; trust row; details in tabs (description, specifications, reviews). Products already set up keep their template.

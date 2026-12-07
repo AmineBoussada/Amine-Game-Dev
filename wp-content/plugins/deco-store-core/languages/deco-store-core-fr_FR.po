@@ -496,10 +496,6 @@ msgstr "Testez le prix que verra le client. Cette page ne modifie aucune donnée
 msgid "اختر"
 msgstr "Choisir"
 
-#: src/Admin/StatusChecks.php:171
-msgid "اختر «اسم المقالة» من الإعدادات ← الروابط الدائمة."
-msgstr "Choisissez « Titre de la publication » dans Réglages → Permaliens."
-
 #: src/Admin/FormsPage.php:123
 msgid "اختر «حسب شرط» لكن لم تُضَف أي قاعدة"
 msgstr "« Selon une condition » est choisi mais aucune règle n'a été ajoutée"
@@ -1103,6 +1099,10 @@ msgstr "Commande et paiement"
 #: src/Admin/ProductLandingBox.php:392
 msgid "الطلب والعروض"
 msgstr "Commande et offres"
+
+#: src/Admin/StatusChecks.php:171
+msgid "الطلب يعمل بالروابط البسيطة، لكن «اسم المقالة» أفضل لمحركات البحث والإعلانات: الإعدادات ← الروابط الدائمة."
+msgstr "Les commandes fonctionnent avec les liens simples, mais « Titre de la publication » est meilleur pour le référencement et la publicité : Réglages → Permaliens."
 
 #: src/Admin/SettingsPage.php:30 src/Admin/ReportsPage.php:360 src/Admin/ReportsPage.php:387
 msgid "الطلبات"

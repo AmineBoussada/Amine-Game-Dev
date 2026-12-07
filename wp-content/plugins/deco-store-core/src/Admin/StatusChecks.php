@@ -168,7 +168,7 @@ class StatusChecks {
 		if ( '' !== (string) get_option( 'permalink_structure' ) ) {
 			return self::row( 'permalinks', $label, self::OK, __( 'روابط مقروءة مفعّلة.', 'deco-store-core' ) );
 		}
-		return self::row( 'permalinks', $label, self::WARN, __( 'اختر «اسم المقالة» من الإعدادات ← الروابط الدائمة.', 'deco-store-core' ) );
+		return self::row( 'permalinks', $label, self::WARN, __( 'الطلب يعمل بالروابط البسيطة، لكن «اسم المقالة» أفضل لمحركات البحث والإعلانات: الإعدادات ← الروابط الدائمة.', 'deco-store-core' ) );
 	}
 
 	/**

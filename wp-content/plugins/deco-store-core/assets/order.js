@@ -22,6 +22,18 @@
 		return btoa( s ).replace( /\+/g, '-' ).replace( /\//g, '_' ).replace( /=+$/, '' );
 	}
 
+	// REST URL with query parameters. With plain permalinks the base already holds
+	// a query string (?rest_route=/ds-core/v1/), so the parameters join with "&".
+	function endpoint( base, path, params ) {
+		var url = base + path;
+		var query = Object.keys( params || {} ).filter( function ( k ) {
+			return '' !== params[ k ] && null !== params[ k ] && undefined !== params[ k ];
+		} ).map( function ( k ) {
+			return encodeURIComponent( k ) + '=' + encodeURIComponent( params[ k ] );
+		} ).join( '&' );
+		return query ? url + ( -1 === url.indexOf( '?' ) ? '?' : '&' ) + query : url;
+	}
+
 	function json( url, method, body ) {
 		var opts = { method: method, credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } };
 		if ( body ) {
@@ -145,7 +157,7 @@
 		}
 
 		function loadToken() {
-			return json( rest + 'token?product=' + productId + '&form=' + formId, 'GET' ).then( function ( res ) {
+			return json( endpoint( rest, 'token', { product: productId, form: formId } ), 'GET' ).then( function ( res ) {
 				if ( 200 === res.status && res.data.token ) {
 					token = res.data.token;
 				} else if ( 429 === res.status ) {

@@ -513,10 +513,6 @@ msgstr ""
 msgid "اختر"
 msgstr ""
 
-#: src/Admin/StatusChecks.php:171
-msgid "اختر «اسم المقالة» من الإعدادات ← الروابط الدائمة."
-msgstr ""
-
 #: src/Admin/FormsPage.php:123
 msgid "اختر «حسب شرط» لكن لم تُضَف أي قاعدة"
 msgstr ""
@@ -1124,6 +1120,10 @@ msgstr ""
 
 #: src/Admin/ProductLandingBox.php:392
 msgid "الطلب والعروض"
+msgstr ""
+
+#: src/Admin/StatusChecks.php:171
+msgid "الطلب يعمل بالروابط البسيطة، لكن «اسم المقالة» أفضل لمحركات البحث والإعلانات: الإعدادات ← الروابط الدائمة."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:30 src/Admin/ReportsPage.php:360 src/Admin/ReportsPage.php:387 src/Admin/ReportsPage.php:402 src/Admin/ReportsPage.php:407

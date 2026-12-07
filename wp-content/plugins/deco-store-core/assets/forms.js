@@ -134,6 +134,18 @@
 	}
 
 	/* ------------------------------------------------------ dependent data */
+	// REST URL with query parameters. With plain permalinks the base already holds
+	// a query string (?rest_route=/ds-core/v1/), so the parameters join with "&".
+	function endpoint( base, path, params ) {
+		var url = base + path;
+		var query = Object.keys( params || {} ).filter( function ( k ) {
+			return '' !== params[ k ] && null !== params[ k ] && undefined !== params[ k ];
+		} ).map( function ( k ) {
+			return encodeURIComponent( k ) + '=' + encodeURIComponent( params[ k ] );
+		} ).join( '&' );
+		return query ? url + ( -1 === url.indexOf( '?' ) ? '?' : '&' ) + query : url;
+	}
+
 	function fetchJson( url ) {
 		if ( cache[ url ] ) {
 			return cache[ url ];
@@ -207,7 +219,7 @@
 		fillSelect( select, [], state.i18n.loading );
 		select.removeAttribute( 'data-loaded' );
 		select.disabled = true;
-		return fetchJson( state.rest + 'communes?wilaya=' + encodeURIComponent( wilaya ) ).then( function ( items ) {
+		return fetchJson( endpoint( state.rest, 'communes', { wilaya: wilaya } ) ).then( function ( items ) {
 			if ( token !== state.communeToken ) {
 				return;
 			}
@@ -246,7 +258,7 @@
 		state.pickupKey = key;
 		var token = ( state.pickupToken = ( state.pickupToken || 0 ) + 1 );
 		select.disabled = true;
-		return fetchJson( state.rest + 'pickups?wilaya=' + encodeURIComponent( wilaya ) + ( commune ? '&commune=' + encodeURIComponent( commune ) : '' ) ).then( function ( items ) {
+		return fetchJson( endpoint( state.rest, 'pickups', { wilaya: wilaya, commune: commune } ) ).then( function ( items ) {
 			if ( token !== state.pickupToken ) {
 				return;
 			}
