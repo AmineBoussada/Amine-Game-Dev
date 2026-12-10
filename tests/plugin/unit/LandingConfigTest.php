@@ -161,4 +161,24 @@ class LandingConfigTest extends TestCase {
 		$this->assertFalse( PreviewToken::verify( '10-3-99999999-' . str_repeat( 'a', 32 ), 10, 3, 1000, $s ), 'forged' );
 		$this->assertFalse( PreviewToken::verify( array(), 10, 3, 1000, $s ) );
 	}
+
+	public function test_sections_covered_by_the_tabs() {
+		$this->assertTrue( LandingConfig::covered_by_tabs( $this->section( 'description' ) ) );
+		$this->assertTrue( LandingConfig::covered_by_tabs( $this->section( 'reviews' ) ) );
+		$this->assertTrue( LandingConfig::covered_by_tabs( $this->section( 'specs', array( 'rows' => array() ) ) ) );
+		$this->assertFalse( LandingConfig::covered_by_tabs( $this->section( 'specs', array( 'rows' => array( array( 'label' => 'a', 'value' => 'b' ) ) ) ) ) );
+		$this->assertFalse( LandingConfig::covered_by_tabs( $this->section( 'faq' ) ) );
+		$this->assertFalse( LandingConfig::has_visible_tabs( array( $this->section( 'description' ), $this->section( 'details_tabs', array(), null, false ) ) ) );
+		$this->assertTrue( LandingConfig::has_visible_tabs( array( $this->section( 'details_tabs' ) ) ) );
+	}
+
+	public function test_switching_to_deco_keeps_old_sections_for_switching_back() {
+		$deco = LandingConfig::switch_template( LandingConfig::defaults( 'longform' ), 'deco' );
+		$types = array_column( $deco['sections'], 'type' );
+		$this->assertContains( 'details_tabs', $types );
+		$this->assertContains( 'description', $types ); // Kept (the page shows it only once, in the tabs).
+		$back = LandingConfig::switch_template( $deco, 'longform' );
+		$this->assertSame( 'longform', $back['template'] );
+		$this->assertContains( 'description', array_column( $back['sections'], 'type' ) );
+	}
 }

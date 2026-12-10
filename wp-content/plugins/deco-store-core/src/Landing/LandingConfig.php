@@ -83,12 +83,40 @@ class LandingConfig {
 	}
 
 	/**
-	 * Switch template: keep every section and its content, reorder by the
-	 * new template, add the new template's missing section types.
+	 * Does the page show the details tabs?
 	 *
-	 * @param array  $config   Normalised config.
-	 * @param string $template New template id.
-	 * @return array Normalised config.
+	 * @param array $sections Sections.
+	 * @return bool
+	 */
+	public static function has_visible_tabs( array $sections ) {
+		foreach ( $sections as $s ) {
+			if ( 'details_tabs' === $s['type'] && ! empty( $s['visible'] ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Is this section already shown inside the details tabs (description,
+	 * reviews, attribute-only specifications)? Then it is not shown twice.
+	 *
+	 * @param array $section Section.
+	 * @return bool
+	 */
+	public static function covered_by_tabs( array $section ) {
+		if ( in_array( $section['type'], array( 'description', 'reviews' ), true ) ) {
+			return true;
+		}
+		return 'specs' === $section['type'] && empty( $section['data']['rows'] );
+	}
+
+	/**
+	 * Switch template (keeps every section; adds the new template's missing ones).
+	 *
+	 * @param array  $config   Config.
+	 * @param string $template Template id.
+	 * @return array
 	 */
 	public static function switch_template( array $config, $template ) {
 		if ( ! TemplateRegistry::exists( $template ) ) {

@@ -110,6 +110,10 @@ class SectionRenderer {
 		if ( ! $section['visible'] || ! LandingConfig::has_content( $section ) ) {
 			return '';
 		}
+		// Pages saved before the tabs existed: never show the description, reviews or plain specs twice.
+		if ( LandingConfig::covered_by_tabs( $section ) && LandingConfig::has_visible_tabs( $vm['config']['sections'] ) ) {
+			return '';
+		}
 		$method = 'render_' . $section['type'];
 		if ( ! method_exists( __CLASS__, $method ) ) {
 			return '';

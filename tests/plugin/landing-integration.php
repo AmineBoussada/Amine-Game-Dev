@@ -141,6 +141,21 @@ $res  = rest_do_request( new WP_REST_Request( 'GET', '/wc/v3/products/' . $pid )
 $keys = wp_list_pluck( $res->get_data()['meta_data'], 'key' );
 check( 200 === $res->get_status() && ! preg_grep( '/^_ds_/', $keys ), 'WooCommerce REST shows no _ds_lp_ meta' );
 
+// 8. A page saved with an older template, then switched to «ديكو»: the description shows once.
+$dp = new WC_Product_Simple();
+$dp->set_name( 'منتج وصف مكرر' );
+$dp->set_regular_price( '1000' );
+$dp->set_description( '<p>نص الوصف الفريد للاختبار ZQX</p>' );
+$did = $dp->save();
+Repository::save_draft( wc_get_product( $did ), 'yes', LandingConfig::defaults( 'longform' ) );
+Repository::publish( wc_get_product( $did ) );
+Repository::save_draft( wc_get_product( $did ), 'yes', LandingConfig::switch_template( Repository::draft( wc_get_product( $did ) )['config'], 'deco' ) );
+Repository::publish( wc_get_product( $did ) );
+list( , $dhtml ) = fetch( get_permalink( $did ) );
+$dhtml = preg_replace( '#<script\b[^>]*>.*?</script>#is', '', $dhtml ); // Structured data for search engines is not visible text.
+check( false !== strpos( $dhtml, 'ds-lp--deco' ) && 1 === substr_count( $dhtml, 'ZQX' ), 'older page switched to deco: description shown once (' . substr_count( $dhtml, 'ZQX' ) . ')' );
+wp_delete_post( $did, true );
+
 wp_delete_post( $pid, true );
 update_option( Settings::OPTION, $settings_backup );
 echo $failed ? "FAILED $failed\n" : "ALL OK\n";
