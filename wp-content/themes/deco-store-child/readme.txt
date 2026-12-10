@@ -3,7 +3,7 @@ Contributors: decostore
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,9 @@ Bundled fonts, licensed under the SIL Open Font License 1.1:
 * Noto Kufi Arabic, (C) 2019-2022 Google LLC. (assets/fonts/LICENSE-Noto-Kufi-Arabic.txt)
 
 == Changelog ==
+
+= 0.5.1 =
+* Clean-up, no visible change: the filters passed to the Déco Store plugin live in inc/plugin-bridge.php; README describes the current palette.
 
 = 0.5.0 =
 * Cream backgrounds replaced by white and a light neutral (#F5F7F7), as the owner asked.

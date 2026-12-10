@@ -22,18 +22,6 @@
 		return btoa( s ).replace( /\+/g, '-' ).replace( /\//g, '_' ).replace( /=+$/, '' );
 	}
 
-	// REST URL with query parameters. With plain permalinks the base already holds
-	// a query string (?rest_route=/ds-core/v1/), so the parameters join with "&".
-	function endpoint( base, path, params ) {
-		var url = base + path;
-		var query = Object.keys( params || {} ).filter( function ( k ) {
-			return '' !== params[ k ] && null !== params[ k ] && undefined !== params[ k ];
-		} ).map( function ( k ) {
-			return encodeURIComponent( k ) + '=' + encodeURIComponent( params[ k ] );
-		} ).join( '&' );
-		return query ? url + ( -1 === url.indexOf( '?' ) ? '?' : '&' ) + query : url;
-	}
-
 	function json( url, method, body ) {
 		var opts = { method: method, credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } };
 		if ( body ) {
@@ -53,7 +41,9 @@
 		var t = {};
 		try {
 			t = JSON.parse( form.getAttribute( 'data-order-i18n' ) || '{}' );
-		} catch ( e ) {}
+		} catch {
+			// Unreadable texts: the form still works, messages fall back to empty.
+		}
 		var rest = form.getAttribute( 'data-rest' );
 		var productId = parseInt( form.getAttribute( 'data-product' ), 10 );
 		var formId = parseInt( form.getAttribute( 'data-form-id' ), 10 );
@@ -157,7 +147,7 @@
 		}
 
 		function loadToken() {
-			return json( endpoint( rest, 'token', { product: productId, form: formId } ), 'GET' ).then( function ( res ) {
+			return json( window.DecoStoreForms.endpoint( rest, 'token', { product: productId, form: formId } ), 'GET' ).then( function ( res ) {
 				if ( 200 === res.status && res.data.token ) {
 					token = res.data.token;
 				} else if ( 429 === res.status ) {

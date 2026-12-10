@@ -78,14 +78,17 @@ Recommended: Settings > Permalinks > "Post name".
 | `languages/` | Reserved. Arabic is the source language of theme strings (text domain `deco-store-child`). |
 
 ## Design tokens (`:root` in `main.css`)
-`--ds-bg #fff`, `--ds-surface-2`, `--ds-ink`,
-`--ds-ink-2`, and the palette: `--ds-everglade #014749` (primary: buttons,
-links, footer), `--ds-whirlpool #395c7a` (secondary), `--ds-aqua #53978a`
-(decoration only), `--ds-cornfield #c88928` (highlights, always dark text),
-`--ds-sisal #c0976b` (warm neutral; its tints are `--ds-surface`,
-`--ds-surface-2`, `--ds-line`). Components use the role tokens `--ds-brand`,
-`--ds-accent`, `--ds-tint`. Colours were supplied by the owner (palette
-image); see `docs/design/DESIGN_SYSTEM.md` for the contrast table.
+Palette from the owner's colour board (theme 0.4.0+; names kept from earlier
+versions so components did not change): `--ds-everglade #0d7a79` (Catamaran,
+primary: buttons, links, headings), `--ds-whirlpool #0a5857` (deep Catamaran:
+hero, dark footer), `--ds-aqua #5ab0b1` (Island Teal, decoration only),
+`--ds-cornfield #f89110` (Orange Zest: order button, announcement, always dark
+text), `--ds-ochre #f2b21d` (Sunny Ochre: stars), `--ds-accent-text #c46700`
+(orange for large text on light backgrounds). Surfaces are white and a light
+neutral (`--ds-surface #f5f7f7`, `--ds-surface-2 #edf1f1`, `--ds-line
+#e3e8e8`); `--ds-tint #edf6f2` (Milky Jade, light) marks selected states.
+Components use the role tokens `--ds-brand`, `--ds-accent`, `--ds-tint`,
+`--ds-star`. The footer redefines the tokens locally for its dark background.
 
 ## Customizer (Appearance > Customize > Déco Store)
 Contact data (phone, WhatsApp, email, address, hours), header (announcement,

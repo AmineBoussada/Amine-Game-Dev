@@ -24,7 +24,6 @@
 	}
 
 	function loadFacebook( id ) {
-		/* eslint-disable */
 		! function ( f, b, e, v, n, t, s ) {
 			if ( f.fbq ) { return; }
 			n = f.fbq = function () { n.callMethod ? n.callMethod.apply( n, arguments ) : n.queue.push( arguments ); };
@@ -33,12 +32,10 @@
 			t = b.createElement( e ); t.async = true; t.src = v;
 			s = b.getElementsByTagName( e )[ 0 ]; s.parentNode.insertBefore( t, s );
 		}( window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js' );
-		/* eslint-enable */
 		window.fbq( 'init', id );
 	}
 
 	function loadTikTok( id ) {
-		/* eslint-disable */
 		! function ( w, d, t ) {
 			w.TiktokAnalyticsObject = t;
 			var ttq = w[ t ] = w[ t ] || [];
@@ -54,7 +51,6 @@
 			};
 			ttq.load( id );
 		}( window, document, 'ttq' );
-		/* eslint-enable */
 	}
 
 	function track( fbName, fbData, ttName, ttData, eventId ) {
@@ -95,11 +91,11 @@
 
 		if ( 'confirmation' === cfg.page && cfg.order ) {
 			var o = cfg.order, key = 'ds_trk_' + o.id, done = false;
-			try { done = !! window.localStorage.getItem( key ); } catch ( e ) {}
+			try { done = !! window.localStorage.getItem( key ); } catch { /* Storage blocked (private browsing): count it once per page view. */ }
 			if ( ! done ) {
 				track( 'Purchase', { value: o.value, currency: o.currency, content_ids: o.ids, content_type: 'product', num_items: o.num_items },
 					'CompletePayment', { value: o.value, currency: o.currency, content_type: 'product', contents: o.ids.map( function ( id ) { return { content_id: id }; } ) }, o.event_id );
-				try { window.localStorage.setItem( key, '1' ); } catch ( e ) {}
+				try { window.localStorage.setItem( key, '1' ); } catch { /* Storage blocked: nothing to remember. */ }
 			}
 		}
 	}

@@ -301,7 +301,7 @@
 			return required || 'quantity' === type ? 'required' : null;
 		}
 		if ( 'phone' === type ) {
-			var cleaned = westernDigits( value ).replace( /[\s\-.()\/]+/g, '' );
+			var cleaned = westernDigits( value ).replace( /[\s\-.()/]+/g, '' );
 			if ( state.phonePrefix ) {
 				cleaned = cleaned.replace( new RegExp( state.phonePrefix ), '0' );
 			}
@@ -480,7 +480,7 @@
 		form.__dsState = state;
 		try {
 			state.i18n = JSON.parse( form.getAttribute( 'data-i18n' ) || '{}' );
-		} catch ( e ) {
+		} catch {
 			state.i18n = {};
 		}
 		all( form, '.ds-field[data-key]' ).forEach( function ( wrapper ) {
@@ -494,7 +494,7 @@
 			if ( rules ) {
 				try {
 					state.rules[ key ] = JSON.parse( rules );
-				} catch ( e ) {
+				} catch {
 					state.rules[ key ] = [ { field: '', op: 'eq', value: '' } ]; // Unknown rule: stay hidden.
 				}
 			}
@@ -553,7 +553,7 @@
 		all( document, '[data-ds-form]' ).forEach( init );
 	}
 
-	window.DecoStoreForms = { getValues: getValues, setErrors: setErrors, init: boot };
+	window.DecoStoreForms = { getValues: getValues, setErrors: setErrors, init: boot, endpoint: endpoint };
 	if ( 'loading' === document.readyState ) {
 		document.addEventListener( 'DOMContentLoaded', boot );
 	} else {

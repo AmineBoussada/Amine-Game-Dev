@@ -96,7 +96,7 @@
 		} );
 	}
 
-	function renderRules( f, idx, panel ) {
+	function renderRules( f, idx ) {
 		var box = el( 'fieldset', { 'class': 'ds-b-rules' } );
 		box.appendChild( el( 'legend', {}, t.visibility ) );
 		var core = isCore( f );
@@ -281,7 +281,7 @@
 			panel.appendChild( labelFor( p + 'opts', t.options, op ) );
 		}
 
-		panel.appendChild( renderRules( f, idx, panel ) );
+		panel.appendChild( renderRules( f, idx ) );
 		return panel;
 	}
 
