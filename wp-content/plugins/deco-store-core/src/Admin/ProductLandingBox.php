@@ -134,8 +134,7 @@ class ProductLandingBox {
 			'sections' => is_array( $sections ) ? $sections : $current['sections'],
 			'form'     => array( 'form_id' => isset( $raw['form_id'] ) ? $raw['form_id'] : 0 ),
 			'cta'      => array(
-				'label'  => isset( $raw['cta_label'] ) ? $raw['cta_label'] : '',
-				'sticky' => ! empty( $raw['cta_sticky'] ),
+				'label' => isset( $raw['cta_label'] ) ? $raw['cta_label'] : '',
 			),
 			'offers'   => array( 'preselect' => isset( $raw['preselect'] ) ? $raw['preselect'] : 0 ),
 			'seo'      => array(

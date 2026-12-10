@@ -21,7 +21,6 @@ use DecoStore\Core\Logger;
 use DecoStore\Core\Settings;
 use DecoStore\Delivery\DeliveryService;
 use DecoStore\Delivery\Money;
-use DecoStore\Forms\FieldTypes;
 use DecoStore\Forms\FormRenderer;
 use DecoStore\Forms\FormRepository;
 use DecoStore\Forms\SubmissionValidator;
@@ -642,15 +641,5 @@ class Checkout {
 			$order->add_order_note( __( 'تنبيه: نفد المخزون أثناء إنشاء هذا الطلب (طلبان في نفس اللحظة). تحقق من التوفر قبل الشحن.', 'deco-store-core' ) );
 			$order->save();
 		}
-	}
-
-	/**
-	 * Is a field type an input field? (Used by the widget.)
-	 *
-	 * @param string $type Type.
-	 * @return bool
-	 */
-	public static function is_input( $type ) {
-		return FieldTypes::exists( $type ) && FieldTypes::all()[ $type ]['input'];
 	}
 }

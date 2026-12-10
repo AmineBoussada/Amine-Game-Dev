@@ -6,7 +6,7 @@
  *
  * Shape:
  *   schema 1, template, sections[{id,type,visible,data}],
- *   form{form_id}, cta{label,sticky}, offers{preselect}, seo{title,description}
+ *   form{form_id}, cta{label}, offers{preselect}, seo{title,description}
  *
  * The order form section always exists and is always visible: a landing
  * page must stay orderable.
@@ -219,8 +219,7 @@ class LandingConfig {
 				'sections' => $sections,
 				'form'     => array( 'form_id' => self::id( isset( $form['form_id'] ) ? $form['form_id'] : 0 ) ),
 				'cta'      => array(
-					'label'  => Text::line( isset( $cta['label'] ) ? $cta['label'] : '', 40 ),
-					'sticky' => ! isset( $cta['sticky'] ) || self::truthy( $cta['sticky'] ),
+					'label' => Text::line( isset( $cta['label'] ) ? $cta['label'] : '', 40 ),
 				),
 				'offers'   => array( 'preselect' => self::id( isset( $offer['preselect'] ) ? $offer['preselect'] : 0 ) ),
 				'seo'      => array(

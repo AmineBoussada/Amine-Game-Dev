@@ -44,7 +44,7 @@ class LandingConfigTest extends TestCase {
 		$this->assertSame( 'عنوان تجريبي', $once['sections'][0]['data']['headline'] );
 		$this->assertSame( 12, $once['sections'][0]['data']['image']['id'] );
 		$this->assertCount( 1, $once['sections'][1]['data']['items'] ); // Empty row dropped.
-		$this->assertFalse( $once['cta']['sticky'] );
+		$this->assertSame( array( 'label' => 'اطلب' ), $once['cta'] ); // The retired "sticky" key of old configs is dropped.
 		$this->assertSame( 70, mb_strlen( $once['seo']['title'] ) );
 	}
 

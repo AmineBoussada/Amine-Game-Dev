@@ -15,7 +15,6 @@ use DecoStore\Forms\FieldTypes;
 use DecoStore\Forms\FormRenderer;
 use DecoStore\Forms\FormRepository;
 use DecoStore\Forms\FormSchema;
-use DecoStore\Forms\Visibility;
 
 defined( 'ABSPATH' ) || exit;
 

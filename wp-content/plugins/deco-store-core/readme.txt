@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.12.2
+Stable tag: 0.12.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.12.3 =
+* Code clean-up, no behaviour change: unused import and method removed, CSS of the retired order buttons removed, the retired "sticky bar" setting is no longer stored.
 
 = 0.12.2 =
 * Fix: a sales page saved with an older template and switched to «ديكو» showed the description (and the reviews / plain specifications) twice: once in its own section and again in the details tabs. When the tabs are shown, those sections are no longer repeated; their data is kept, so switching back shows them again.
