@@ -167,7 +167,7 @@ class OrderWidget {
 			$has_qty_field = true; // Each motif line has its own quantity.
 		}
 		if ( ! $has_qty_field ) {
-			$max  = $product->managing_stock() && ! $product->backorders_allowed() && null !== $product->get_stock_quantity() ? max( 1, min( Checkout::MAX_QTY, (int) $product->get_stock_quantity() ) ) : Checkout::MAX_QTY;
+			$max  = self::max_qty( $product );
 			$top .= '<div class="ds-field ds-order__qty"><label for="' . esc_attr( $uid ) . '-qty">' . esc_html__( 'الكمية', 'deco-store-core' ) . '</label>';
 			$top .= '<input type="number" id="' . esc_attr( $uid ) . '-qty" name="ds_qty" value="1" min="1" max="' . esc_attr( (string) $max ) . '" step="1" inputmode="numeric"></div>';
 		}
@@ -286,7 +286,7 @@ class OrderWidget {
 		$line .= '<input type="number" id="' . esc_attr( $uid ) . '-motif-qty-0" name="ds_motif_qty" value="1" min="1" max="' . esc_attr( (string) $max ) . '" step="1" inputmode="numeric"></div>';
 		$line .= '<button type="button" class="ds-motif__remove" aria-label="' . esc_attr__( 'حذف هذا الموتيف', 'deco-store-core' ) . '" hidden>×</button>';
 		$line .= '</div>';
-		$html  = '<fieldset class="ds-motifs' . ( $grid ? ' ds-motifs--grid' : '' ) . '" data-ds-motifs data-max="' . esc_attr( (string) $max ) . '">';
+		$html  = '<fieldset class="ds-motifs' . ( $grid ? ' ds-motifs--grid' : '' ) . '" data-ds-motifs>';
 		$html .= '<legend>' . esc_html__( 'الموتيف', 'deco-store-core' ) . ' <span class="ds-req" aria-hidden="true">*</span></legend>';
 		$html .= '<div class="ds-motifs__lines">' . $line . '</div>';
 		$html .= '<button type="button" class="ds-motifs__add" data-ds-motif-add>' . esc_html__( '+ أضف موتيف آخر', 'deco-store-core' ) . '</button>';

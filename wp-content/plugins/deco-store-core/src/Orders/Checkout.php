@@ -462,9 +462,9 @@ class Checkout {
 			}
 		}
 
-		// 7. Quantity: the motif lines when the product has motifs, else the form's
-		// quantity field when it has one, else the widget's.
-		$motifs = Motifs::for_product( $product );
+		// 7. Quantity: the form's quantity field when it has one, else the motif lines
+		// when the product has motifs, else the widget's (same rule as OrderWidget).
+		$motifs = isset( $keys['quantity'] ) ? array( 'items' => array() ) : Motifs::for_product( $product );
 		$lines  = null;
 		if ( $motifs['items'] ) {
 			$lines = Motifs::parse( isset( $body['motifs'] ) ? $body['motifs'] : null, $motifs['items'], min( self::MAX_QTY, OfferSchema::MAX_QTY ) );

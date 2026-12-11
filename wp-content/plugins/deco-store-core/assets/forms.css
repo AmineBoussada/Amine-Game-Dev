@@ -59,7 +59,8 @@
 	padding: 0;
 }
 
-.ds-label--inside {
+.ds-label--inside,
+.ds-motif__label {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -535,7 +536,8 @@ body.ds-has-dock {
 	background: var(--tsf-tint);
 }
 
-.ds-offer-card input {
+.ds-offer-card input,
+.ds-motif__opt input {
 	position: absolute;
 	opacity: 0;
 	pointer-events: none;
@@ -765,15 +767,6 @@ body.ds-has-dock {
 	min-width: 0;
 }
 
-.ds-motif__label {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	margin: 0;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-}
 
 .ds-form-front .ds-motif select {
 	min-height: 46px;
@@ -845,12 +838,6 @@ body.ds-has-dock {
 	font-weight: 700;
 	text-align: center;
 	cursor: pointer;
-}
-
-.ds-motif__opt input {
-	position: absolute;
-	opacity: 0;
-	pointer-events: none;
 }
 
 .ds-motif__opt img {

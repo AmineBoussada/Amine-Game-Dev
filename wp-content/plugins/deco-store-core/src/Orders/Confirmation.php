@@ -117,8 +117,9 @@ class Confirmation {
 						<tr>
 							<th scope="row">
 								<?php echo esc_html( $item->get_name() ); ?> × <?php echo esc_html( (string) $item->get_quantity() ); ?>
-								<?php if ( '' !== (string) $item->get_meta( '_ds_motifs' ) ) : ?>
-									<small class="ds-confirmation__motifs"><?php echo esc_html( __( 'المراجع:', 'deco-store-core' ) . ' ' . Motifs::text( (array) json_decode( (string) $item->get_meta( '_ds_motifs' ), true ) ) ); ?></small>
+								<?php $motif_lines = json_decode( (string) $item->get_meta( '_ds_motifs' ), true ); ?>
+								<?php if ( $motif_lines ) : ?>
+									<small class="ds-confirmation__motifs"><?php echo esc_html( __( 'المراجع:', 'deco-store-core' ) . ' ' . Motifs::text( (array) $motif_lines ) ); ?></small>
 								<?php endif; ?>
 								<?php if ( $item->get_meta( '_ds_is_gift' ) ) : ?>
 									<span class="ds-confirmation__gift"><?php esc_html_e( 'هدية', 'deco-store-core' ); ?></span>

@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.13.0
+Stable tag: 0.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,10 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.13.1 =
+* Order button: it stays in its place under the form while the form is on screen (it no longer covers the fields), and is pinned to the bottom of the screen only elsewhere on the page.
+* Clean-up after review, no other behaviour change: one place reads a page's motifs, one stock limit helper, gallery images loaded in one query, no new price request when only a reference is picked, duplicated CSS merged; the order check and the form agree when a form has its own quantity field.
 
 = 0.13.0 =
 * Several motifs in one order: in the landing box, section "order form", add each motif with its image and reference number (2 or more turn it on). The customer picks the first reference, then "+" adds a line per motif, each with its own quantity; picking a reference shows that motif as the main image. Choose between a drop-down list and an image grid in the same section. Price and quantity offers count the total; the order line shows the references (e.g. 0176 × 1، 432 × 2) and so does the confirmation page.

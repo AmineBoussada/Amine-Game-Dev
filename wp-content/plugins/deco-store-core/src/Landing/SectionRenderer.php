@@ -167,7 +167,9 @@ class SectionRenderer {
 	private static function render_hero_deco( array $vm, array $d, $tid ) {
 		$p    = $vm['product'];
 		$main = $d['image']['id'] && wp_attachment_is_image( (int) $d['image']['id'] ) ? $d['image']['id'] : $p['image_id'];
-		$ids  = array_values( array_filter( array_unique( array_map( 'intval', array_merge( array( $main ), $p['gallery_ids'], self::motif_images( $vm ) ) ) ), 'wp_attachment_is_image' ) );
+		$ids  = array_unique( array_map( 'intval', array_merge( array( $main ), $p['gallery_ids'], self::motif_images( $vm ) ) ) );
+		_prime_post_caches( $ids, false, true ); // One query for all images instead of one each.
+		$ids  = array_values( array_filter( $ids, 'wp_attachment_is_image' ) );
 		$disc = 'simple' === $p['type'] ? ProductFacts::discount( $p['regular'], $p['price'] ) : null;
 		$html = '';
 		if ( $ids ) {
@@ -239,12 +241,7 @@ class SectionRenderer {
 	 * @return int[]
 	 */
 	private static function motif_images( array $vm ) {
-		foreach ( $vm['config']['sections'] as $section ) {
-			if ( 'order_form' === $section['type'] ) {
-				return array_column( Motifs::from_data( $section['data'] )['items'], 'image' );
-			}
-		}
-		return array();
+		return array_column( Motifs::from_config( $vm['config'] )['items'], 'image' );
 	}
 
 	/**

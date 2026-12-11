@@ -41,15 +41,25 @@ final class Motifs {
 			return $none;
 		}
 		$stored = Repository::published( $product );
-		if ( empty( $stored['valid'] ) ) {
-			return $none;
-		}
-		foreach ( $stored['config']['sections'] as $section ) {
+		return empty( $stored['valid'] ) ? $none : self::from_config( $stored['config'] );
+	}
+
+	/**
+	 * Motifs of a landing config: those of its order form section (pure).
+	 *
+	 * @param array $config Normalised landing config.
+	 * @return array{items: array<int,array{ref:string,image:int}>, grid: bool}
+	 */
+	public static function from_config( array $config ) {
+		foreach ( $config['sections'] as $section ) {
 			if ( 'order_form' === $section['type'] ) {
 				return self::from_data( $section['data'] );
 			}
 		}
-		return $none;
+		return array(
+			'items' => array(),
+			'grid'  => false,
+		);
 	}
 
 	/**

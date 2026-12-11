@@ -56,6 +56,7 @@
 		var busy = false;
 		var timer = null;
 		var quoteSeq = 0;
+		var lastQuote = null;
 		// Several motifs of one product: lines of reference + quantity (see OrderWidget::motif_lines).
 		var motifs = form.querySelector( '[data-ds-motifs]' );
 		var motifTpl = motifs ? motifs.querySelector( '[data-ds-motif]' ).cloneNode( true ) : null;
@@ -67,7 +68,10 @@
 
 		function motifChoice( line ) {
 			var select = line.querySelector( 'select.ds-motif__ref' );
-			var picked = select ? ( select.value ? select.options[ select.selectedIndex ] : null ) : line.querySelector( 'input[type=radio]:checked' );
+			var picked = line.querySelector( 'input[type=radio]:checked' );
+			if ( select ) {
+				picked = select.value ? select.options[ select.selectedIndex ] : null;
+			}
 			return picked ? { ref: picked.value, image: parseInt( picked.getAttribute( 'data-image' ), 10 ) || 0 } : null;
 		}
 
@@ -97,14 +101,10 @@
 		}
 
 		function selection() {
-			var qtyField = fieldValue( 'quantity' );
-			var qty = parseInt( qtyField || control( 'ds_qty' ) || '1', 10 ) || 1;
-			if ( motifs ) {
-				// Same price for every motif: offers and price count the total number of rolls.
-				qty = motifLines().reduce( function ( sum, line ) {
-					return sum + motifQty( line );
-				}, 0 );
-			}
+			// Same price for every motif: offers and price count the total number of rolls.
+			var qty = motifs ? motifLines().reduce( function ( sum, line ) {
+				return sum + motifQty( line );
+			}, 0 ) : parseInt( fieldValue( 'quantity' ) || control( 'ds_qty' ) || '1', 10 ) || 1;
 			return {
 				product_id: productId,
 				variation_id: parseInt( control( 'ds_variation' ) || '0', 10 ) || 0,
@@ -146,6 +146,7 @@
 				expected = null;
 				return;
 			}
+			lastQuote = q;
 			var list = document.createElement( 'dl' );
 			list.className = 'ds-order__lines';
 			row( list, t.unit, ( q.unit !== q.unit_final ? q.unit + ' → ' : '' ) + q.unit_final + ' × ' + q.qty );
@@ -312,6 +313,10 @@
 
 		form.addEventListener( 'change', function ( ev ) {
 			var t2 = ev.target;
+			if ( lastQuote && t2.matches( 'select.ds-motif__ref, .ds-motif__opt input' ) ) {
+				showQuote( lastQuote ); // A reference does not change the price: only the summary's list of references.
+				return;
+			}
 			if ( t2 && 'ds_offer' === t2.name && t2.getAttribute( 'data-qty' ) && ! motifs ) {
 				var need = parseInt( t2.getAttribute( 'data-qty' ), 10 );
 				var qtyInput = form.querySelector( '[name="ds_qty"]' ) || form.querySelector( '.ds-field[data-maps-to="quantity"] input' );
@@ -338,7 +343,7 @@
 				variation_id: sel.variation_id,
 				qty: sel.qty,
 				offer_id: sel.offer_id,
-				motifs: motifs ? motifList() : undefined,
+				motifs: motifList(),
 				fields: window.DecoStoreForms.getValues( form ),
 				hp: ( form.querySelector( '[name="ds_hp"]' ) || {} ).value || ''
 			};
