@@ -387,6 +387,48 @@ check( 200 === $res->get_status() && ! $has_ds( $keys ) && ! $has_ds( $item_keys
 check( '' !== (string) wc_get_order( $order->get_id() )->get_meta( '_ds_pricing_snapshot' ), 'the data itself is still stored on the order' );
 wp_set_current_user( 0 );
 
+// ---- Several motifs in one order (simple product, references listed in its landing page).
+$mp = new WC_Product_Simple();
+$mp->set_name( 'ورق ألمنيوم طلبات تجريبي' );
+$mp->set_regular_price( '1000' );
+$mid = $mp->save();
+$mconfig = \DecoStore\Landing\LandingConfig::defaults( 'deco' );
+foreach ( $mconfig['sections'] as &$msec ) {
+	if ( 'order_form' === $msec['type'] ) {
+		$msec['data']['motifs'] = array(
+			array( 'image' => array( 'id' => 0, 'alt' => '' ), 'ref' => '0176' ),
+			array( 'image' => array( 'id' => 0, 'alt' => '' ), 'ref' => '432' ),
+			array( 'image' => array( 'id' => 0, 'alt' => '' ), 'ref' => '056' ),
+		);
+	}
+}
+unset( $msec );
+\DecoStore\Landing\Repository::save_draft( wc_get_product( $mid ), 'yes', $mconfig );
+\DecoStore\Landing\Repository::publish( wc_get_product( $mid ) );
+$mbody = static function ( $motifs, array $over = array() ) use ( $mid ) {
+	return body( array_merge( array( 'token' => token_for( $mid ), 'product_id' => $mid, 'qty' => 1, 'motifs' => $motifs ), $over ), array( 'phone' => '0777' . wp_rand( 100000, 999999 ) ) );
+};
+$three = array( array( 'ref' => '0176', 'qty' => 1 ), array( 'ref' => '432', 'qty' => 2 ), array( 'ref' => '056', 'qty' => 4 ) );
+$r     = submit( $mbody( $three ) );
+$mo    = 201 === $r['status'] ? wc_get_order( $r['body']['order_id'] ) : null;
+$mline = $mo ? current( $mo->get_items() ) : null;
+check( $mline && 7 === (int) $mline->get_quantity() && 1 === count( $mo->get_items() ), 'motifs: one order line with the total quantity (1 + 2 + 4 = 7, the widget qty is ignored)' );
+check( $mline && '0176 × 1، 432 × 2، 056 × 4' === (string) $mline->get_meta( 'المراجع' ), 'motifs: breakdown visible on the order line' );
+check( $mo && Money::to_minor( (string) $mo->get_total(), $d ) === ( 7000 + 600 ) * $u, 'motifs: total = 7 x 1000 + delivery 600' );
+check( $mo && false !== strpos( Confirmation::html( $mo ), '0176 × 1' ), 'motifs: confirmation page shows the breakdown' );
+$r = submit( $mbody( null ) );
+check( 422 === $r['status'] && 'choose_motif' === $r['body']['error'], 'motifs: no lines refused (choose_motif)' );
+$r = submit( $mbody( array( array( 'ref' => '999', 'qty' => 1 ) ) ) );
+check( 422 === $r['status'] && 'choose_motif' === $r['body']['error'], 'motifs: unknown reference refused' );
+$mq = $mk( array( 'label' => 'خصم كمية موتيفات', 'type' => 'qty_discount', 'status' => 'active', 'scope' => array( 'mode' => 'products', 'product_ids' => array( $mid ) ), 'tiers' => array( array( 'min_qty' => 5, 'kind' => 'percent', 'value' => 1000 ) ) ) );
+$r  = submit( $mbody( $three ) );
+$mo = 201 === $r['status'] ? wc_get_order( $r['body']['order_id'] ) : null;
+check( $mo && Money::to_minor( (string) $mo->get_total(), $d ) === ( 6300 + 600 ) * $u, 'motifs: quantity offer counts the total (7 rolls ≥ 5: 10% off)' );
+OfferRepository::delete( $mq );
+$r = submit( body() );
+check( 201 === $r['status'] && '' === (string) current( wc_get_order( $r['body']['order_id'] )->get_items() )->get_meta( '_ds_motifs' ), 'product without motifs: unchanged' );
+wp_delete_post( $mid, true );
+
 // ---- Cleanup.
 foreach ( array_keys( $created ) as $oid ) {
 	$o = wc_get_order( $oid );

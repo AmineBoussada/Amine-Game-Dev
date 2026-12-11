@@ -729,3 +729,167 @@ body.ds-has-dock {
 	outline: 2px solid var(--tsf-brand);
 	outline-offset: -2px;
 }
+
+/* ------------------------------------------------- Several motifs in one order */
+.ds-motifs {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.ds-motifs legend {
+	margin-block-end: 8px;
+	padding: 0;
+	font-weight: 700;
+}
+
+.ds-motifs__lines {
+	display: grid;
+	gap: 10px;
+}
+
+.ds-motif {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 8px;
+	padding: 10px;
+	border: 1px solid var(--tsf-line);
+	border-radius: 14px;
+	background: #fff;
+}
+
+.ds-motif__choice {
+	min-width: 0;
+}
+
+.ds-motif__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.ds-form-front .ds-motif select {
+	min-height: 46px;
+}
+
+.ds-form-front .ds-motif__remove {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--tsf-surface);
+	color: var(--tsf-ink-2);
+	font: inherit;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.ds-form-front .ds-motifs__add {
+	justify-self: start;
+	min-height: 44px;
+	padding: 6px 18px;
+	border: 2px dashed var(--tsf-brand);
+	border-radius: 999px;
+	background: var(--tsf-tint);
+	color: var(--tsf-brand-d);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.ds-form-front .ds-motif__remove:focus-visible,
+.ds-form-front .ds-motifs__add:focus-visible,
+.ds-form-front .ds-motif__change:focus-visible,
+.ds-motif__opt:focus-within {
+	outline: 3px solid var(--tsf-brand);
+	outline-offset: 2px;
+}
+
+/* Image grid style: pick a motif by its picture; once chosen only that one stays, with "change". */
+.ds-motifs--grid .ds-motif {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.ds-motifs--grid .ds-motif__choice {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.ds-motif__grid {
+	display: grid;
+	flex: 1 1 100%;
+	grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+	gap: 8px;
+}
+
+.ds-motif__opt {
+	position: relative;
+	display: grid;
+	gap: 4px;
+	padding: 4px;
+	border: 2px solid var(--tsf-line);
+	border-radius: 12px;
+	background: #fff;
+	font-weight: 700;
+	text-align: center;
+	cursor: pointer;
+}
+
+.ds-motif__opt input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.ds-motif__opt img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: 8px;
+	object-fit: cover;
+}
+
+.ds-motif__opt.is-picked {
+	border-color: var(--tsf-brand);
+	background: var(--tsf-tint);
+}
+
+.ds-motif.is-chosen .ds-motif__grid {
+	flex: 0 0 auto;
+	grid-template-columns: 76px;
+}
+
+.ds-motif.is-chosen .ds-motif__opt:not(.is-picked) {
+	display: none;
+}
+
+.ds-form-front .ds-motif__change {
+	min-height: 40px;
+	padding: 4px 14px;
+	border: 1px solid var(--tsf-line);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--tsf-brand-d);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.ds-confirmation__motifs {
+	display: block;
+	color: var(--tsf-ink-2, #42585a);
+	font-weight: 400;
+}

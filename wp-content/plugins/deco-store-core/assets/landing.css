@@ -765,10 +765,6 @@
 	object-fit: cover;
 }
 
-.ds-lp-gal:not(.is-ready) .ds-lp-gal__slide:not(:first-child) {
-	display: none;
-}
-
 .ds-lp-gal__badge {
 	position: absolute;
 	z-index: 1;

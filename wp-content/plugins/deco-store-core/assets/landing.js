@@ -130,6 +130,31 @@
 			}
 			x0 = null;
 		}, { passive: true } );
+		// A motif chosen in the order form shows its image here.
+		document.addEventListener( 'ds:show-image', function ( ev ) {
+			var id = String( ev.detail && ev.detail.id );
+			Array.prototype.forEach.call( slides, function ( s, n ) {
+				if ( s.getAttribute( 'data-image-id' ) === id ) {
+					go( n );
+				}
+			} );
+		} );
+		// A resized copy missing on the server: fall back to the original file.
+		Array.prototype.forEach.call( gal.querySelectorAll( 'img[data-ds-full]' ), function ( im ) {
+			function full() {
+				var src = im.getAttribute( 'data-ds-full' );
+				if ( src && im.getAttribute( 'src' ) !== src ) {
+					im.removeAttribute( 'srcset' );
+					im.removeAttribute( 'sizes' );
+					im.src = src;
+				}
+			}
+			if ( im.complete && 0 === im.naturalWidth && im.getAttribute( 'src' ) ) {
+				full();
+			} else {
+				im.addEventListener( 'error', full );
+			}
+		} );
 		if ( rail ) {
 			rail.addEventListener( 'scroll', mark, { passive: true } );
 			window.addEventListener( 'resize', mark );

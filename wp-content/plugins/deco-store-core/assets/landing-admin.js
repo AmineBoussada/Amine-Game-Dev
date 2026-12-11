@@ -85,7 +85,8 @@
 	}
 
 	/* ------------------------------------------------------------ fields */
-	function imageField( holder, key, value, onChange ) {
+	function imageField( holder, key, value, onChange, def ) {
+		var altOptional = def && 'optional' === def.alt;
 		var wrap = el( 'div', { 'class': 'ds-lp-img' } );
 		var thumb = el( 'span', { 'class': 'ds-lp-img__thumb' } );
 		function paint() {
@@ -95,7 +96,7 @@
 				thumb.appendChild( img );
 			}
 			remove.hidden = ! value.id;
-			altWrap.hidden = ! value.id;
+			altWrap.hidden = ! value.id || altOptional;
 		}
 		var choose = el( 'button', { type: 'button', 'class': 'button' }, t.chooseImg );
 		var remove = el( 'button', { type: 'button', 'class': 'button-link' }, t.removeImg );
@@ -182,7 +183,7 @@
 			} else if ( 'image' === def.kind ) {
 				imageField( row, key, data[ key ], function ( v ) {
 					data[ key ] = v;
-				} );
+				}, def );
 			} else if ( 'repeater' === def.kind ) {
 				renderRepeater( row, key, def, data );
 			}
@@ -223,7 +224,7 @@
 			box.appendChild( it );
 		} );
 		var add = el( 'button', { type: 'button', 'class': 'button', 'data-act': 'add-item' }, t.addItem );
-		add.disabled = list.length >= 12;
+		add.disabled = list.length >= ( def.max_items || 12 );
 		add.addEventListener( 'click', function () {
 			var item = {};
 			Object.keys( def.fields ).forEach( function ( k ) {

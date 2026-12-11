@@ -50,6 +50,8 @@ class OrderWidget {
 			'sold_out'         => __( 'نفدت الكمية من هذا المنتج.', 'deco-store-core' ),
 			'qty_less'         => __( 'إنقاص الكمية', 'deco-store-core' ),
 			'qty_more'         => __( 'زيادة الكمية', 'deco-store-core' ),
+			'motifs'           => __( 'المراجع', 'deco-store-core' ),
+			'choose_motif'     => __( 'اختر المرجع لكل موتيف.', 'deco-store-core' ),
 			'network'          => __( 'تعذّر الاتصال. تحقق من الإنترنت ثم اضغط مرة أخرى (لن يُسجَّل الطلب مرتين).', 'deco-store-core' ),
 			'server'           => __( 'حدث خطأ أثناء تسجيل الطلب. أعد المحاولة. رقم المرجع:', 'deco-store-core' ),
 			'rejected'         => __( 'تعذّر قبول الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى.', 'deco-store-core' ),
@@ -103,7 +105,8 @@ class OrderWidget {
 	 *
 	 * @param int   $product_id Product id.
 	 * @param int   $form_id    Form id (0 = default form).
-	 * @param array $args       preselect (offer id), preview (bool: nothing is sent), cards (from DisplayProvider), product_line (bool), submit_label (string).
+	 * @param array $args       preselect (offer id), preview (bool: nothing is sent), cards (from DisplayProvider), product_line (bool), submit_label (string),
+	 *                          motifs (Motifs::from_data() result; null = the product's published motifs).
 	 * @return string
 	 */
 	public static function render( $product_id, $form_id = 0, array $args = array() ) {
@@ -114,6 +117,7 @@ class OrderWidget {
 				'cards'        => null,
 				'product_line' => false,
 				'submit_label' => '',
+				'motifs'       => null,
 			),
 			$args
 		);
@@ -156,6 +160,11 @@ class OrderWidget {
 				$top .= '<option value="' . esc_attr( (string) $v->get_id() ) . '">' . esc_html( wp_strip_all_tags( wc_get_formatted_variation( $v, true, false, false ) ) . ' — ' . html_entity_decode( wp_strip_all_tags( wc_price( (float) $v->get_price() ) ), ENT_QUOTES, 'UTF-8' ) ) . '</option>';
 			}
 			$top .= '</select></div>';
+		}
+		$motifs = null === $args['motifs'] ? Motifs::for_product( $product ) : $args['motifs'];
+		if ( $motifs['items'] && $product->is_type( 'simple' ) && ! $has_qty_field ) {
+			$top          .= self::motif_lines( $uid, $motifs, self::max_qty( $product ) );
+			$has_qty_field = true; // Each motif line has its own quantity.
 		}
 		if ( ! $has_qty_field ) {
 			$max  = $product->managing_stock() && ! $product->backorders_allowed() && null !== $product->get_stock_quantity() ? max( 1, min( Checkout::MAX_QTY, (int) $product->get_stock_quantity() ) ) : Checkout::MAX_QTY;
@@ -224,6 +233,64 @@ class OrderWidget {
 		);
 		$html .= '</div>';
 		return $html;
+	}
+
+	/**
+	 * Highest quantity one order can ask for (stock when it is managed).
+	 *
+	 * @param \WC_Product $product Product.
+	 * @return int
+	 */
+	private static function max_qty( $product ) {
+		return $product->managing_stock() && ! $product->backorders_allowed() && null !== $product->get_stock_quantity() ? max( 1, min( Checkout::MAX_QTY, (int) $product->get_stock_quantity() ) ) : Checkout::MAX_QTY;
+	}
+
+	/**
+	 * Motif lines: reference (list or image grid) and quantity, with "+ add another motif".
+	 * The first line is rendered here; order.js copies it for each new line.
+	 *
+	 * @param string $uid    Widget id.
+	 * @param array  $motifs Motifs::from_data() result.
+	 * @param int    $max    Highest quantity.
+	 * @return string
+	 */
+	private static function motif_lines( $uid, array $motifs, $max ) {
+		$grid   = $motifs['grid'];
+		$choice = '';
+		if ( $grid ) {
+			$choice .= '<div class="ds-motif__grid" role="radiogroup" aria-label="' . esc_attr__( 'المرجع', 'deco-store-core' ) . '">';
+			foreach ( $motifs['items'] as $item ) {
+				$thumb   = $item['image'] ? wp_get_attachment_image(
+					$item['image'],
+					'thumbnail',
+					false,
+					array(
+						'alt'     => '',
+						'loading' => 'lazy',
+					)
+				) : '';
+				$choice .= '<label class="ds-motif__opt"><input type="radio" name="' . esc_attr( $uid ) . '-motif-0" value="' . esc_attr( $item['ref'] ) . '" data-image="' . esc_attr( (string) $item['image'] ) . '">' . $thumb . '<span>' . esc_html( $item['ref'] ) . '</span></label>';
+			}
+			$choice .= '</div><button type="button" class="ds-motif__change" hidden>' . esc_html__( 'تغيير', 'deco-store-core' ) . '</button>';
+		} else {
+			$choice .= '<label class="ds-motif__label" for="' . esc_attr( $uid ) . '-motif-0">' . esc_html__( 'المرجع', 'deco-store-core' ) . '</label>';
+			$choice .= '<select id="' . esc_attr( $uid ) . '-motif-0" class="ds-motif__ref"><option value="">' . esc_html__( 'اختر المرجع', 'deco-store-core' ) . '</option>';
+			foreach ( $motifs['items'] as $item ) {
+				$choice .= '<option value="' . esc_attr( $item['ref'] ) . '" data-image="' . esc_attr( (string) $item['image'] ) . '">' . esc_html( $item['ref'] ) . '</option>';
+			}
+			$choice .= '</select>';
+		}
+		$line  = '<div class="ds-motif" data-ds-motif>';
+		$line .= '<div class="ds-motif__choice">' . $choice . '</div>';
+		$line .= '<div class="ds-motif__qty"><label class="ds-motif__label" for="' . esc_attr( $uid ) . '-motif-qty-0">' . esc_html__( 'الكمية', 'deco-store-core' ) . '</label>';
+		$line .= '<input type="number" id="' . esc_attr( $uid ) . '-motif-qty-0" name="ds_motif_qty" value="1" min="1" max="' . esc_attr( (string) $max ) . '" step="1" inputmode="numeric"></div>';
+		$line .= '<button type="button" class="ds-motif__remove" aria-label="' . esc_attr__( 'حذف هذا الموتيف', 'deco-store-core' ) . '" hidden>×</button>';
+		$line .= '</div>';
+		$html  = '<fieldset class="ds-motifs' . ( $grid ? ' ds-motifs--grid' : '' ) . '" data-ds-motifs data-max="' . esc_attr( (string) $max ) . '">';
+		$html .= '<legend>' . esc_html__( 'الموتيف', 'deco-store-core' ) . ' <span class="ds-req" aria-hidden="true">*</span></legend>';
+		$html .= '<div class="ds-motifs__lines">' . $line . '</div>';
+		$html .= '<button type="button" class="ds-motifs__add" data-ds-motif-add>' . esc_html__( '+ أضف موتيف آخر', 'deco-store-core' ) . '</button>';
+		return $html . '</fieldset>';
 	}
 
 	/**

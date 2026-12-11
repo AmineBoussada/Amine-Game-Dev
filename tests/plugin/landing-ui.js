@@ -82,6 +82,14 @@ const setTemplate = (pid, tpl) => execFileSync('php', ['-r', `$_SERVER["HTTP_HOS
           ok(Math.abs(g.main - g.rail) <= 1 && g.tabs === 0, `deco (${label}): thumbnails as tall as the main image (${Math.round(g.rail)}/${Math.round(g.main)}), no tabs`);
         }
       }
+      if ('deco' === tpl) {
+        // The main image never waits for JavaScript (it stayed empty when the script did not run).
+        const nojs = await (await b.newContext({ ...devices['Pixel 5'], javaScriptEnabled: false })).newPage();
+        await nojs.goto(fx.url, { waitUntil: 'load' });
+        const shown = await nojs.evaluate(() => { const s = document.querySelector('.ds-lp-gal__slide'); return !s || ('block' === getComputedStyle(s).display && s.querySelector('img').getBoundingClientRect().height > 50); });
+        ok(shown, 'deco: main image visible without JavaScript');
+        await nojs.context().close();
+      }
     }
     ok(errors.length === 0, 'no JavaScript errors: ' + (errors.join(' | ') || 'none'));
   } finally {

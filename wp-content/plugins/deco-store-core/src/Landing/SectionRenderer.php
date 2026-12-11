@@ -10,6 +10,7 @@
 
 namespace DecoStore\Landing;
 
+use DecoStore\Orders\Motifs;
 use DecoStore\Orders\OrderWidget;
 
 defined( 'ABSPATH' ) || exit;
@@ -68,15 +69,19 @@ class SectionRenderer {
 	 * @param string $alt   Alt text ('' = decorative).
 	 * @param string $size  Image size.
 	 * @param string $css   CSS class.
+	 * @param array  $extra Extra attributes.
 	 * @return string
 	 */
-	private static function img( $id, $alt, $size = 'large', $css = '' ) {
+	private static function img( $id, $alt, $size = 'large', $css = '', array $extra = array() ) {
 		if ( ! $id ) {
 			return '';
 		}
-		$attrs = array(
-			'alt'   => $alt,
-			'class' => $css,
+		$attrs = array_merge(
+			array(
+				'alt'   => $alt,
+				'class' => $css,
+			),
+			$extra
 		);
 		if ( self::$first_image ) {
 			$attrs['loading']       = 'eager';
@@ -161,7 +166,8 @@ class SectionRenderer {
 	 */
 	private static function render_hero_deco( array $vm, array $d, $tid ) {
 		$p    = $vm['product'];
-		$ids  = array_values( array_unique( array_filter( array_merge( array( $d['image']['id'] ? $d['image']['id'] : $p['image_id'] ), $p['gallery_ids'] ) ) ) );
+		$main = $d['image']['id'] && wp_attachment_is_image( (int) $d['image']['id'] ) ? $d['image']['id'] : $p['image_id'];
+		$ids  = array_values( array_filter( array_unique( array_map( 'intval', array_merge( array( $main ), $p['gallery_ids'], self::motif_images( $vm ) ) ) ), 'wp_attachment_is_image' ) );
 		$disc = 'simple' === $p['type'] ? ProductFacts::discount( $p['regular'], $p['price'] ) : null;
 		$html = '';
 		if ( $ids ) {
@@ -172,7 +178,7 @@ class SectionRenderer {
 			}
 			foreach ( $ids as $i => $id ) {
 				$alt   = 0 === $i ? $p['name'] : trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
-				$html .= '<figure class="ds-lp-gal__slide' . ( 0 === $i ? ' is-active' : '' ) . '" data-ds-gal-slide>' . self::img( $id, '' !== $alt ? $alt : $p['name'], 'large' ) . '</figure>';
+				$html .= '<figure class="ds-lp-gal__slide' . ( 0 === $i ? ' is-active' : '' ) . '" data-ds-gal-slide data-image-id="' . esc_attr( (string) $id ) . '">' . self::img( $id, '' !== $alt ? $alt : $p['name'], 'large', '', array( 'data-ds-full' => (string) wp_get_attachment_url( $id ) ) ) . '</figure>';
 			}
 			if ( count( $ids ) > 1 ) {
 				$html .= '<button type="button" class="ds-lp-gal__arrow ds-lp-gal__arrow--prev" data-ds-gal-step="-1" aria-label="' . esc_attr__( 'الصورة السابقة', 'deco-store-core' ) . '" hidden>' . self::icon( 'prev' ) . '</button>';
@@ -224,6 +230,21 @@ class SectionRenderer {
 			$html .= '</div>';
 		}
 		return $html . '</div>';
+	}
+
+	/**
+	 * Images of the order form's motifs (choosing a motif shows its image in the gallery).
+	 *
+	 * @param array $vm View model.
+	 * @return int[]
+	 */
+	private static function motif_images( array $vm ) {
+		foreach ( $vm['config']['sections'] as $section ) {
+			if ( 'order_form' === $section['type'] ) {
+				return array_column( Motifs::from_data( $section['data'] )['items'], 'image' );
+			}
+		}
+		return array();
 	}
 
 	/**
@@ -302,6 +323,7 @@ class SectionRenderer {
 				'cards'        => $vm['cards'],
 				'product_line' => true,
 				'submit_label' => $vm['cta'],
+				'motifs'       => Motifs::from_data( $d ),
 			)
 		);
 		return '<div class="ds-lp-order">' . self::title( '' !== $d['title'] ? $d['title'] : __( 'اطلب الآن والدفع عند الاستلام', 'deco-store-core' ), $tid ) . $widget . '</div>';

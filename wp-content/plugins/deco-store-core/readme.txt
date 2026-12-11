@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.12.5
+Stable tag: 0.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,10 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.13.0 =
+* Several motifs in one order: in the landing box, section "order form", add each motif with its image and reference number (2 or more turn it on). The customer picks the first reference, then "+" adds a line per motif, each with its own quantity; picking a reference shows that motif as the main image. Choose between a drop-down list and an image grid in the same section. Price and quantity offers count the total; the order line shows the references (e.g. 0176 × 1، 432 × 2) and so does the confirmation page.
+* Fix: the main product image could stay empty when the page script did not run (the discount badge made every image hide). Images that fail to load now fall back to the original file.
 
 = 0.12.5 =
 * Product page (deco): the thumbnail strip ends level with the main image and scrolls; the last visible thumbnail shows "+N" for the images still below.

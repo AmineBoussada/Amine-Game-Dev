@@ -45,6 +45,7 @@ class OrderFactory {
 	 *     @type string      $key       Idempotency key.
 	 *     @type array       $client    Client meta (ip_hash, submitted_at).
 	 *     @type array       $flags     Flags.
+	 *     @type array       $motifs    Optional motif lines [{ref, qty}] (several motifs of one product).
 	 * }
 	 * @return \WC_Order
 	 * @throws \RuntimeException When WooCommerce's total differs from the engine's.
@@ -79,6 +80,11 @@ class OrderFactory {
 				$item->add_meta_data( '_ds_unit_final_price', $money( $line['final_unit_minor'] ), true );
 				if ( $line['offer_id'] ) {
 					$item->add_meta_data( '_ds_offer_id', (int) $line['offer_id'], true );
+				}
+				if ( ! empty( $in['motifs'] ) ) {
+					// Visible on the order screen and the packing list: which motif, how many rolls.
+					$item->add_meta_data( __( 'المراجع', 'deco-store-core' ), Motifs::text( $in['motifs'] ), true );
+					$item->add_meta_data( '_ds_motifs', wp_json_encode( $in['motifs'] ), true );
 				}
 				$order->add_item( $item );
 			}

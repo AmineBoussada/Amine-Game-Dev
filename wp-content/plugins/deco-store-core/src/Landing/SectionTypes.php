@@ -27,6 +27,11 @@ class SectionTypes {
 	const MAX_ITEMS = 12;
 
 	/**
+	 * Most motifs (references) one product can list in its order form.
+	 */
+	const MAX_MOTIFS = 40;
+
+	/**
 	 * All types: id => [multiple (bool), fields].
 	 *
 	 * @return array<string,array>
@@ -58,7 +63,29 @@ class SectionTypes {
 			),
 			'order_form'    => array(
 				'multiple' => false,
-				'fields'   => array( 'title' => $title ),
+				'fields'   => array(
+					'title'      => $title,
+					// Several motifs in one order: each motif is an image with its reference.
+					'motifs'     => array(
+						'kind'      => 'repeater',
+						'fields'    => array(
+							'image' => array(
+								'kind' => 'image',
+								'alt'  => 'optional', // The reference is the image's text.
+							),
+							'ref'   => array(
+								'kind' => 'text',
+								'max'  => 20,
+							),
+						),
+						'needs'     => 'ref',
+						'max_items' => self::MAX_MOTIFS,
+					),
+					'motif_grid' => array(
+						'kind'    => 'bool',
+						'default' => false,
+					),
+				),
 			),
 			'offers'        => array(
 				'multiple' => false,

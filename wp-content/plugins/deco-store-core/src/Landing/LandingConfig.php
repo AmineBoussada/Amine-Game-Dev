@@ -312,7 +312,7 @@ class LandingConfig {
 						'id'  => self::id( isset( $img['id'] ) ? $img['id'] : 0 ),
 						'alt' => Text::line( isset( $img['alt'] ) ? $img['alt'] : '', 150 ),
 					);
-					if ( $out[ $key ]['id'] && '' === $out[ $key ]['alt'] ) {
+					if ( $out[ $key ]['id'] && '' === $out[ $key ]['alt'] && ! ( isset( $def['alt'] ) && 'optional' === $def['alt'] ) ) {
 						$errors[] = self::err( 'alt_required', $section );
 					}
 					if ( ! $out[ $key ]['id'] ) {
@@ -329,7 +329,8 @@ class LandingConfig {
 					break;
 				case 'repeater':
 					$items = array();
-					foreach ( is_array( $raw ) ? array_slice( array_values( $raw ), 0, SectionTypes::MAX_ITEMS ) : array() as $item ) {
+					$max   = isset( $def['max_items'] ) ? (int) $def['max_items'] : SectionTypes::MAX_ITEMS;
+					foreach ( is_array( $raw ) ? array_slice( array_values( $raw ), 0, $max ) : array() as $item ) {
 						$item  = self::fields( $def['fields'], is_array( $item ) ? $item : array(), $section, $errors );
 						$needs = $item[ $def['needs'] ];
 						if ( ( is_array( $needs ) && ! $needs['id'] ) || ( ! is_array( $needs ) && '' === $needs ) ) {
@@ -337,7 +338,7 @@ class LandingConfig {
 						}
 						$items[] = $item;
 					}
-					if ( is_array( $raw ) && count( $raw ) > SectionTypes::MAX_ITEMS ) {
+					if ( is_array( $raw ) && count( $raw ) > $max ) {
 						$errors[] = self::err( 'too_many_items', $section );
 					}
 					$out[ $key ] = $items;

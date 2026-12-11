@@ -56,6 +56,31 @@
 		var busy = false;
 		var timer = null;
 		var quoteSeq = 0;
+		// Several motifs of one product: lines of reference + quantity (see OrderWidget::motif_lines).
+		var motifs = form.querySelector( '[data-ds-motifs]' );
+		var motifTpl = motifs ? motifs.querySelector( '[data-ds-motif]' ).cloneNode( true ) : null;
+		var motifSeq = 0;
+
+		function motifLines() {
+			return motifs ? Array.prototype.slice.call( motifs.querySelectorAll( '[data-ds-motif]' ) ) : [];
+		}
+
+		function motifChoice( line ) {
+			var select = line.querySelector( 'select.ds-motif__ref' );
+			var picked = select ? ( select.value ? select.options[ select.selectedIndex ] : null ) : line.querySelector( 'input[type=radio]:checked' );
+			return picked ? { ref: picked.value, image: parseInt( picked.getAttribute( 'data-image' ), 10 ) || 0 } : null;
+		}
+
+		function motifQty( line ) {
+			return Math.max( 1, parseInt( line.querySelector( '[name="ds_motif_qty"]' ).value, 10 ) || 1 );
+		}
+
+		function motifList() {
+			return motifLines().map( function ( line ) {
+				var c = motifChoice( line );
+				return c ? { ref: c.ref, qty: motifQty( line ) } : null;
+			} ).filter( Boolean );
+		}
 
 		function fieldValue( map ) {
 			var wrap = form.querySelector( '.ds-field[data-maps-to="' + map + '"]' );
@@ -73,10 +98,17 @@
 
 		function selection() {
 			var qtyField = fieldValue( 'quantity' );
+			var qty = parseInt( qtyField || control( 'ds_qty' ) || '1', 10 ) || 1;
+			if ( motifs ) {
+				// Same price for every motif: offers and price count the total number of rolls.
+				qty = motifLines().reduce( function ( sum, line ) {
+					return sum + motifQty( line );
+				}, 0 );
+			}
 			return {
 				product_id: productId,
 				variation_id: parseInt( control( 'ds_variation' ) || '0', 10 ) || 0,
-				qty: parseInt( qtyField || control( 'ds_qty' ) || '1', 10 ) || 1,
+				qty: qty,
 				wilaya_id: parseInt( fieldValue( 'wilaya' ) || '0', 10 ) || 0,
 				commune_id: parseInt( fieldValue( 'commune' ) || '0', 10 ) || 0,
 				method: fieldValue( 'delivery_method' ),
@@ -117,6 +149,12 @@
 			var list = document.createElement( 'dl' );
 			list.className = 'ds-order__lines';
 			row( list, t.unit, ( q.unit !== q.unit_final ? q.unit + ' → ' : '' ) + q.unit_final + ' × ' + q.qty );
+			var chosen = motifList();
+			if ( chosen.length ) {
+				row( list, t.motifs, chosen.map( function ( m ) {
+					return m.ref + ' × ' + m.qty;
+				} ).join( '، ' ) );
+			}
 			if ( q.discount ) {
 				row( list, t.discount, '− ' + q.discount, 'ds-order__saving' );
 			}
@@ -169,7 +207,7 @@
 		}
 
 		// Quantity: − / + buttons around the number field (the field keeps working on its own).
-		Array.prototype.forEach.call( form.querySelectorAll( '[name="ds_qty"], .ds-field[data-maps-to="quantity"] input' ), function ( input ) {
+		function stepper( input ) {
 			var wrap = document.createElement( 'div' );
 			wrap.className = 'ds-qty';
 			wrap.setAttribute( 'dir', 'ltr' );
@@ -197,11 +235,84 @@
 					wrap.appendChild( btn );
 				}
 			} );
-		} );
+		}
+		Array.prototype.forEach.call( form.querySelectorAll( '[name="ds_qty"], [name="ds_motif_qty"], .ds-field[data-maps-to="quantity"] input' ), stepper );
+
+		// Motif lines: the chosen reference shows its image in the gallery; "+" adds a line, "×" removes one.
+		function showImage( id ) {
+			if ( id ) {
+				document.dispatchEvent( new CustomEvent( 'ds:show-image', { detail: { id: id } } ) );
+			}
+		}
+		function markPicked( line ) {
+			var picked = line.querySelector( 'input[type=radio]:checked' );
+			var change = line.querySelector( '.ds-motif__change' );
+			Array.prototype.forEach.call( line.querySelectorAll( '.ds-motif__opt' ), function ( opt ) {
+				opt.classList.toggle( 'is-picked', !! picked && opt.contains( picked ) );
+			} );
+			line.classList.toggle( 'is-chosen', !! picked );
+			if ( change ) {
+				change.hidden = ! picked;
+			}
+		}
+		function motifButtons() {
+			var lines = motifLines();
+			lines.forEach( function ( line ) {
+				line.querySelector( '.ds-motif__remove' ).hidden = lines.length < 2;
+			} );
+		}
+		function addMotif() {
+			var line = motifTpl.cloneNode( true );
+			var n = ++motifSeq;
+			Array.prototype.forEach.call( line.querySelectorAll( '[id], [for], input[type=radio]' ), function ( el ) {
+				[ 'id', 'for', 'name' ].forEach( function ( attr ) {
+					var v = el.getAttribute( attr );
+					if ( v && /-motif-(qty-)?0$/.test( v ) ) {
+						el.setAttribute( attr, v.replace( /0$/, String( n ) ) );
+					}
+				} );
+			} );
+			motifs.querySelector( '.ds-motifs__lines' ).appendChild( line );
+			stepper( line.querySelector( '[name="ds_motif_qty"]' ) );
+			motifButtons();
+			( line.querySelector( 'select, input[type=radio]' ) || line ).focus();
+			refresh();
+		}
+		if ( motifs ) {
+			motifs.addEventListener( 'change', function ( ev ) {
+				var line = ev.target.closest( '[data-ds-motif]' );
+				if ( line && ( ev.target.matches( 'select.ds-motif__ref' ) || 'radio' === ev.target.type ) ) {
+					markPicked( line );
+					var c = motifChoice( line );
+					showImage( c ? c.image : 0 );
+				}
+			} );
+			motifs.addEventListener( 'click', function ( ev ) {
+				var btn = ev.target.closest( 'button' );
+				var line = btn && btn.closest( '[data-ds-motif]' );
+				if ( ! btn ) {
+					return;
+				}
+				if ( btn.hasAttribute( 'data-ds-motif-add' ) ) {
+					addMotif();
+				} else if ( line && btn.classList.contains( 'ds-motif__remove' ) ) {
+					var lines = motifLines();
+					var prev = lines[ Math.max( 0, lines.indexOf( line ) - 1 ) ];
+					line.parentNode.removeChild( line );
+					motifButtons();
+					( prev === line ? motifs.querySelector( '[data-ds-motif-add]' ) : prev.querySelector( 'select, input[type=radio]:checked, input[type=radio]' ) ).focus();
+					refresh();
+				} else if ( line && btn.classList.contains( 'ds-motif__change' ) ) {
+					line.classList.remove( 'is-chosen' );
+					btn.hidden = true;
+					( line.querySelector( 'input[type=radio]:checked' ) || line.querySelector( 'input[type=radio]' ) ).focus();
+				}
+			} );
+		}
 
 		form.addEventListener( 'change', function ( ev ) {
 			var t2 = ev.target;
-			if ( t2 && 'ds_offer' === t2.name && t2.getAttribute( 'data-qty' ) ) {
+			if ( t2 && 'ds_offer' === t2.name && t2.getAttribute( 'data-qty' ) && ! motifs ) {
 				var need = parseInt( t2.getAttribute( 'data-qty' ), 10 );
 				var qtyInput = form.querySelector( '[name="ds_qty"]' ) || form.querySelector( '.ds-field[data-maps-to="quantity"] input' );
 				if ( qtyInput && ( parseInt( qtyInput.value, 10 ) || 1 ) < need ) {
@@ -212,7 +323,7 @@
 			timer = setTimeout( refresh, 250 );
 		} );
 		form.addEventListener( 'input', function ( ev ) {
-			if ( ev.target && 'ds_qty' === ev.target.name ) {
+			if ( ev.target && ( 'ds_qty' === ev.target.name || 'ds_motif_qty' === ev.target.name ) ) {
 				clearTimeout( timer );
 				timer = setTimeout( refresh, 400 );
 			}
@@ -227,6 +338,7 @@
 				variation_id: sel.variation_id,
 				qty: sel.qty,
 				offer_id: sel.offer_id,
+				motifs: motifs ? motifList() : undefined,
 				fields: window.DecoStoreForms.getValues( form ),
 				hp: ( form.querySelector( '[name="ds_hp"]' ) || {} ).value || ''
 			};
@@ -287,6 +399,8 @@
 					say( t.out_of_stock );
 				} else if ( 'choose_variation' === d.error ) {
 					say( t.choose_variation );
+				} else if ( 'choose_motif' === d.error ) {
+					say( t.choose_motif );
 				} else if ( 429 === res.status ) {
 					say( t.too_many );
 				} else if ( 500 === res.status ) {
@@ -315,6 +429,15 @@
 			if ( form.querySelector( '[name="ds_variation"]' ) && ! control( 'ds_variation' ) ) {
 				say( t.choose_variation );
 				form.querySelector( '[name="ds_variation"]' ).focus();
+				return;
+			}
+			var missing = motifLines().filter( function ( line ) {
+				return ! motifChoice( line );
+			} )[ 0 ];
+			if ( missing ) {
+				say( t.choose_motif );
+				missing.classList.remove( 'is-chosen' );
+				( missing.querySelector( 'select, input[type=radio]' ) || missing ).focus();
 				return;
 			}
 			if ( ! token ) {

@@ -462,8 +462,19 @@ class Checkout {
 			}
 		}
 
-		// 7. Quantity: the form's quantity field when it has one, else the widget's.
-		$qty = '' !== $mapped['quantity'] ? (int) $mapped['quantity'] : self::int_in( isset( $body['qty'] ) ? $body['qty'] : 1, self::MAX_QTY );
+		// 7. Quantity: the motif lines when the product has motifs, else the form's
+		// quantity field when it has one, else the widget's.
+		$motifs = Motifs::for_product( $product );
+		$lines  = null;
+		if ( $motifs['items'] ) {
+			$lines = Motifs::parse( isset( $body['motifs'] ) ? $body['motifs'] : null, $motifs['items'], min( self::MAX_QTY, OfferSchema::MAX_QTY ) );
+			if ( ! $lines ) {
+				return self::answer( 422, array( 'error' => 'choose_motif' ) );
+			}
+			$qty = $lines['total'];
+		} else {
+			$qty = '' !== $mapped['quantity'] ? (int) $mapped['quantity'] : self::int_in( isset( $body['qty'] ) ? $body['qty'] : 1, self::MAX_QTY );
+		}
 		if ( ! $qty || $qty > OfferSchema::MAX_QTY ) {
 			return self::answer( 422, array( 'error' => 'bad_quantity' ) );
 		}
@@ -548,6 +559,7 @@ class Checkout {
 					'submitted_at' => $now,
 				),
 				'flags'   => $flags,
+				'motifs'  => $lines ? $lines['lines'] : array(),
 			)
 		);
 		self::check_oversell( $order, $product );
