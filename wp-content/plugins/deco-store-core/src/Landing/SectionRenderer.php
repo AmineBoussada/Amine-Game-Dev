@@ -180,7 +180,7 @@ class SectionRenderer {
 			}
 			$html .= '</div>';
 			if ( count( $ids ) > 1 ) {
-				$html .= '<div class="ds-lp-gal__thumbs">';
+				$html .= '<div class="ds-lp-gal__rail"><div class="ds-lp-gal__thumbs" data-ds-gal-rail>';
 				foreach ( $ids as $i => $id ) {
 					/* translators: %d: image number. */
 					$html .= '<button type="button" class="ds-lp-gal__thumb' . ( 0 === $i ? ' is-active' : '' ) . '" data-ds-gal-to="' . esc_attr( (string) $i ) . '" aria-label="' . esc_attr( sprintf( __( 'الصورة %d', 'deco-store-core' ), $i + 1 ) ) . '" aria-pressed="' . ( 0 === $i ? 'true' : 'false' ) . '">' . wp_get_attachment_image(
@@ -227,7 +227,8 @@ class SectionRenderer {
 	}
 
 	/**
-	 * Description, specifications and reviews as tabs (all panels show without JavaScript).
+	 * Description, specifications and reviews, one after the other with plain headings.
+	 * The type keeps its old id ("details_tabs") so saved pages keep working.
 	 *
 	 * @param array  $vm  View model.
 	 * @param array  $d   Data.
@@ -235,37 +236,27 @@ class SectionRenderer {
 	 * @return string
 	 */
 	private static function render_details_tabs( array $vm, array $d, $tid ) {
-		$tabs = array();
-		$desc = trim( $vm['product']['description'] );
+		$blocks = array();
+		$desc   = trim( $vm['product']['description'] );
 		if ( '' !== $desc ) {
-			$tabs['desc'] = array( __( 'الوصف', 'deco-store-core' ), '<div class="ds-lp-prose">' . wpautop( wp_kses_post( $desc ) ) . '</div>' );
+			$blocks[] = array( __( 'الوصف', 'deco-store-core' ), '<div class="ds-lp-prose">' . wpautop( wp_kses_post( $desc ) ) . '</div>' );
 		}
 		if ( $vm['product']['attributes'] ) {
 			$rows = '';
 			foreach ( $vm['product']['attributes'] as $row ) {
 				$rows .= '<tr><th scope="row">' . esc_html( $row['label'] ) . '</th><td>' . esc_html( $row['value'] ) . '</td></tr>';
 			}
-			$tabs['specs'] = array( __( 'المواصفات', 'deco-store-core' ), '<table class="ds-lp-specs"><tbody>' . $rows . '</tbody></table>' );
+			$blocks[] = array( __( 'المواصفات', 'deco-store-core' ), '<table class="ds-lp-specs"><tbody>' . $rows . '</tbody></table>' );
 		}
 		$reviews = self::render_reviews( $vm, array(), $tid );
 		if ( '' !== $reviews ) {
-			$tabs['reviews'] = array( __( 'آراء العملاء', 'deco-store-core' ), $reviews );
+			$blocks[] = array( __( 'آراء العملاء', 'deco-store-core' ), $reviews );
 		}
-		if ( ! $tabs ) {
-			return '';
+		$html = '';
+		foreach ( $blocks as $block ) {
+			$html .= '<div class="ds-lp-details__block"><h2 class="ds-lp-details__heading">' . esc_html( $block[0] ) . '</h2>' . $block[1] . '</div>';
 		}
-		$html  = '<div class="ds-lp-tabs" data-ds-tabs>';
-		$html .= '<div class="ds-lp-tabs__list" role="tablist" aria-label="' . esc_attr__( 'تفاصيل المنتج', 'deco-store-core' ) . '" hidden>';
-		$first = true;
-		foreach ( $tabs as $key => $tab ) {
-			$html .= '<button type="button" role="tab" id="' . esc_attr( $tid . '-tab-' . $key ) . '" aria-controls="' . esc_attr( $tid . '-panel-' . $key ) . '" aria-selected="' . ( $first ? 'true' : 'false' ) . '"' . ( $first ? '' : ' tabindex="-1"' ) . '>' . esc_html( $tab[0] ) . '</button>';
-			$first = false;
-		}
-		$html .= '</div>';
-		foreach ( $tabs as $key => $tab ) {
-			$html .= '<div class="ds-lp-tabs__panel" role="tabpanel" id="' . esc_attr( $tid . '-panel-' . $key ) . '" aria-labelledby="' . esc_attr( $tid . '-tab-' . $key ) . '" tabindex="0"><h2 class="ds-lp-tabs__heading">' . esc_html( $tab[0] ) . '</h2>' . $tab[1] . '</div>';
-		}
-		return $html . '</div>';
+		return '' !== $html ? '<div class="ds-lp-details">' . $html . '</div>' : '';
 	}
 
 	/**

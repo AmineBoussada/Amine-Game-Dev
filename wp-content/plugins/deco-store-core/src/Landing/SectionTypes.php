@@ -263,7 +263,7 @@ class SectionTypes {
 			'trust'         => __( 'شارات الثقة (الدفع عند الاستلام، التوصيل)', 'deco-store-core' ),
 			'faq'           => __( 'الأسئلة الشائعة', 'deco-store-core' ),
 			'description'   => __( 'الوصف (من ووكومرس)', 'deco-store-core' ),
-			'details_tabs'  => __( 'تفاصيل المنتج في تبويبات (الوصف، المواصفات، الآراء)', 'deco-store-core' ),
+			'details_tabs'  => __( 'تفاصيل المنتج (الوصف، المواصفات، الآراء)', 'deco-store-core' ),
 			'gallery'       => __( 'معرض الصور (من ووكومرس)', 'deco-store-core' ),
 			'image'         => __( 'صورة كاملة العرض', 'deco-store-core' ),
 			'video'         => __( 'فيديو', 'deco-store-core' ),

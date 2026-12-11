@@ -54,7 +54,35 @@
 	Array.prototype.forEach.call( document.querySelectorAll( '[data-ds-gallery]' ), function ( gal ) {
 		var slides = gal.querySelectorAll( '[data-ds-gal-slide]' );
 		var thumbs = gal.querySelectorAll( '[data-ds-gal-to]' );
+		var rail = gal.querySelector( '[data-ds-gal-rail]' );
+		var more = null;
 		var current = 0;
+		// "+N" on the last fully visible thumbnail: how many are still below it.
+		function mark() {
+			if ( ! rail ) {
+				return;
+			}
+			var top = rail.getBoundingClientRect().top;
+			var bottom = top + rail.clientHeight;
+			var last = -1;
+			Array.prototype.forEach.call( thumbs, function ( t, n ) {
+				var r = t.getBoundingClientRect();
+				if ( r.top >= top - 1 && r.bottom <= bottom + 1 ) {
+					last = n;
+				}
+			} );
+			var rest = thumbs.length - 1 - last;
+			if ( more && more.parentNode ) {
+				more.parentNode.removeChild( more );
+			}
+			if ( last >= 0 && rest > 0 ) {
+				more = more || document.createElement( 'span' );
+				more.className = 'ds-lp-gal__more';
+				more.setAttribute( 'aria-hidden', 'true' );
+				more.textContent = '+' + rest;
+				thumbs[ last ].appendChild( more );
+			}
+		}
 		function go( i ) {
 			current = ( i + slides.length ) % slides.length;
 			Array.prototype.forEach.call( slides, function ( s, n ) {
@@ -64,10 +92,23 @@
 				t.classList.toggle( 'is-active', n === current );
 				t.setAttribute( 'aria-pressed', n === current ? 'true' : 'false' );
 			} );
+			if ( rail && thumbs[ current ] ) {
+				var r = thumbs[ current ].getBoundingClientRect();
+				var box = rail.getBoundingClientRect();
+				if ( r.top < box.top ) {
+					rail.scrollTop -= box.top - r.top;
+				} else if ( r.bottom > box.bottom ) {
+					rail.scrollTop += r.bottom - box.bottom;
+				}
+			}
 		}
 		Array.prototype.forEach.call( thumbs, function ( t ) {
 			t.addEventListener( 'click', function () {
+				var paged = more && more.parentNode === t;
 				go( parseInt( t.getAttribute( 'data-ds-gal-to' ), 10 ) );
+				if ( paged ) {
+					rail.scrollTop += t.offsetTop - rail.scrollTop; // Next page starts with this image.
+				}
 			} );
 		} );
 		Array.prototype.forEach.call( gal.querySelectorAll( '[data-ds-gal-step]' ), function ( b ) {
@@ -89,42 +130,14 @@
 			}
 			x0 = null;
 		}, { passive: true } );
-		gal.classList.add( 'is-ready' );
-	} );
-
-	// Tabs (details): without JavaScript every panel shows with its heading.
-	Array.prototype.forEach.call( document.querySelectorAll( '[data-ds-tabs]' ), function ( box ) {
-		var list = box.querySelector( '[role="tablist"]' );
-		var tabs = box.querySelectorAll( '[role="tab"]' );
-		function select( tab, focus ) {
-			Array.prototype.forEach.call( tabs, function ( t ) {
-				var on = t === tab;
-				t.setAttribute( 'aria-selected', on ? 'true' : 'false' );
-				t.tabIndex = on ? 0 : -1;
-				document.getElementById( t.getAttribute( 'aria-controls' ) ).hidden = ! on;
+		if ( rail ) {
+			rail.addEventListener( 'scroll', mark, { passive: true } );
+			window.addEventListener( 'resize', mark );
+			Array.prototype.forEach.call( gal.querySelectorAll( 'img' ), function ( im ) {
+				im.addEventListener( 'load', mark );
 			} );
-			if ( focus ) {
-				tab.focus();
-			}
 		}
-		Array.prototype.forEach.call( tabs, function ( t, i ) {
-			t.addEventListener( 'click', function () {
-				select( t, false );
-			} );
-			t.addEventListener( 'keydown', function ( ev ) {
-				var rtl = 'rtl' === getComputedStyle( box ).direction;
-				var step = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 }[ ev.key ];
-				if ( step ) {
-					ev.preventDefault();
-					select( tabs[ ( i + step + tabs.length ) % tabs.length ], true );
-				} else if ( 'Home' === ev.key || 'End' === ev.key ) {
-					ev.preventDefault();
-					select( tabs[ 'Home' === ev.key ? 0 : tabs.length - 1 ], true );
-				}
-			} );
-		} );
-		list.hidden = false;
-		box.classList.add( 'is-ready' );
-		select( tabs[ 0 ], false );
+		gal.classList.add( 'is-ready' );
+		mark();
 	} );
 }() );

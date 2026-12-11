@@ -76,6 +76,11 @@ const setTemplate = (pid, tpl) => execFileSync('php', ['-r', `$_SERVER["HTTP_HOS
         const ax = await axe(pg);
         ok(good && ax.length === 0, `${tpl} (${label}): renders, one h1, no overflow, axe ${ax.join(', ') || 'clean'}`);
         await pg.screenshot({ path: `${OUT}/lp-${tpl}-${label}.png`, fullPage: false });
+        if ('deco' === tpl && await pg.locator('.ds-lp-gal__rail').count()) {
+          // The thumbnail strip ends level with the main image; details are plain blocks, no tabs.
+          const g = await pg.evaluate(() => ({ main: document.querySelector('.ds-lp-gal__main').getBoundingClientRect().height, rail: document.querySelector('.ds-lp-gal__rail').getBoundingClientRect().height, tabs: document.querySelectorAll('[role=tab],[role=tablist]').length }));
+          ok(Math.abs(g.main - g.rail) <= 1 && g.tabs === 0, `deco (${label}): thumbnails as tall as the main image (${Math.round(g.rail)}/${Math.round(g.main)}), no tabs`);
+        }
       }
     }
     ok(errors.length === 0, 'no JavaScript errors: ' + (errors.join(' | ') || 'none'));

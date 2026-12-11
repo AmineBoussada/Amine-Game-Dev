@@ -32,7 +32,7 @@
 .ds-fields {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 16px 12px;
+	gap: 12px 10px;
 }
 
 .ds-field {
@@ -59,6 +59,16 @@
 	padding: 0;
 }
 
+.ds-label--inside {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 .ds-req {
 	color: var(--tsf-bad);
 }
@@ -70,15 +80,26 @@
 .ds-form-front textarea {
 	display: block;
 	width: 100%;
-	min-height: 52px;
-	padding: 10px 14px;
+	min-height: 50px;
+	padding: 10px 16px;
 	border: 1px solid var(--tsf-line);
-	border-radius: 10px;
-	background: #fff;
+	border-radius: 12px;
+	background: var(--ds-surface-2, #edf1f1);
 	color: var(--tsf-ink);
 	font: inherit;
 	font-size: 16px;
 	line-height: 1.5;
+}
+
+.ds-form-front input::placeholder,
+.ds-form-front textarea::placeholder {
+	color: var(--tsf-ink-2);
+	opacity: 1;
+}
+
+.ds-form-front select:invalid,
+.ds-form-front select:has(option[value=""]:checked) {
+	color: var(--tsf-ink-2);
 }
 
 .ds-form-front textarea {
@@ -95,8 +116,13 @@
 .ds-form-front select:focus,
 .ds-form-front textarea:focus {
 	border-color: var(--tsf-brand);
+	background: #fff;
 	outline: 2px solid var(--tsf-brand);
 	outline-offset: 1px;
+}
+
+.ds-form-front select option {
+	color: var(--tsf-ink);
 }
 
 .ds-form-front select:disabled {
@@ -215,6 +241,11 @@
 	margin-block-start: 20px;
 }
 
+/* Keeps the button's margin inside its place, so that place has the same height floating or not. */
+.ds-form-dock {
+	display: flow-root;
+}
+
 /*
  * The single order button. order.js pins it to the bottom of the screen
  * (.is-floating) whenever its place under the form is off screen; the dock
@@ -237,13 +268,6 @@
 	box-shadow: 0 -6px 24px rgba(1, 71, 73, 0.18);
 	text-align: center;
 	animation: ds-dock-in 0.2s ease-out;
-}
-
-.ds-form-dock.is-floating .ds-form-actions__note {
-	display: block;
-	margin-block-start: 4px;
-	color: var(--tsf-ink-2);
-	font-size: 13px;
 }
 
 body.ds-has-dock {
@@ -271,7 +295,7 @@ body.ds-has-dock {
 	min-height: 56px;
 	padding: 0 24px;
 	border: 2px solid var(--ds-accent, #f89110);
-	border-radius: 10px;
+	border-radius: 12px;
 	background: var(--ds-accent, #f89110);
 	color: var(--ds-ink, #0d2a2c);
 	font: inherit;
@@ -348,7 +372,7 @@ body.ds-has-dock {
 .ds-order__lines {
 	display: grid;
 	grid-template-columns: 1fr auto;
-	gap: 6px 12px;
+	gap: 6px 0;
 	margin: 0;
 }
 
@@ -357,9 +381,19 @@ body.ds-has-dock {
 	margin: 0;
 }
 
+.ds-order__lines dt {
+	padding-inline-end: 12px;
+	text-align: start;
+}
+
+/* Label on the right, amount on the left (Arabic), each value in its own run. */
 .ds-order__lines dd {
-	text-align: end;
+	text-align: left;
 	font-variant-numeric: tabular-nums;
+}
+
+.ds-order__lines dd bdi {
+	unicode-bidi: isolate;
 }
 
 .ds-order__saving,
@@ -618,11 +652,6 @@ body.ds-has-dock {
 .ds-form-actions .ds-submit {
 	flex: 1 1 0;
 	min-width: 0;
-}
-
-.ds-form-actions__note {
-	flex-basis: 100%;
-	order: 3;
 }
 
 .ds-form-front .ds-wa {

@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.12.4
+Stable tag: 0.12.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,12 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.12.5 =
+* Product page (deco): the thumbnail strip ends level with the main image and scrolls; the last visible thumbnail shows "+N" for the images still below.
+* Product details are no longer tabs: description, specifications and reviews follow each other with plain headings (saved pages keep working).
+* Order form: field names inside grey fields (labels kept for screen readers), the "cash on delivery" note under the button is gone, summary amounts on the left, each in its own run so Arabic reads in order.
+* Fix: near the end of a page the pinned order button could flicker between pinned and in place (and refuse taps); the page now keeps the same height either way.
 
 = 0.12.4 =
 * JavaScript clean-up, no behaviour change: ESLint (recommended rules) now reports no problem; the REST URL helper exists once (forms.js) and order.js reuses it.

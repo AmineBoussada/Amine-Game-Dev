@@ -92,8 +92,12 @@
 		function row( list, label, value, cls ) {
 			var dt = document.createElement( 'dt' );
 			var dd = document.createElement( 'dd' );
+			var run = document.createElement( 'bdi' );
 			dt.textContent = label;
-			dd.textContent = value;
+			// Each value is its own run: amounts (already isolated) read in Arabic order, a gift name keeps its direction.
+			run.dir = 'auto';
+			run.textContent = value;
+			dd.appendChild( run );
 			if ( cls ) {
 				dt.className = cls;
 				dd.className = cls;
@@ -342,19 +346,17 @@
 			return;
 		}
 		var actions = box.firstElementChild;
-		var note = box.querySelector( '.ds-form-actions__note' );
+		// The page keeps the same height whether the button floats or not: the placeholder
+		// keeps the in-place height, and the bottom padding (room for the floating bar) stays
+		// once added. Otherwise, near the end of the page, the switch moves the form and flips it back.
 		var set = function ( on ) {
-			box.classList.toggle( 'is-floating', on );
-			document.body.classList.toggle( 'ds-has-dock', on );
-			if ( note ) {
-				note.hidden = ! on;
+			if ( on && ! box.classList.contains( 'is-floating' ) ) {
+				box.style.setProperty( '--ds-dock-h', box.offsetHeight + 'px' );
 			}
+			box.classList.toggle( 'is-floating', on );
 			if ( on ) {
-				var h = actions.offsetHeight + 'px';
-				box.style.setProperty( '--ds-dock-h', h );
-				document.body.style.setProperty( '--ds-dock-h', h );
-			} else {
-				document.body.style.removeProperty( '--ds-dock-h' );
+				document.body.classList.add( 'ds-has-dock' );
+				document.body.style.setProperty( '--ds-dock-h', actions.offsetHeight + 'px' );
 			}
 		};
 		new IntersectionObserver( function ( entries ) {

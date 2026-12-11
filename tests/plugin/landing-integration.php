@@ -154,6 +154,13 @@ Repository::publish( wc_get_product( $did ) );
 list( , $dhtml ) = fetch( get_permalink( $did ) );
 $dhtml = preg_replace( '#<script\b[^>]*>.*?</script>#is', '', $dhtml ); // Structured data for search engines is not visible text.
 check( false !== strpos( $dhtml, 'ds-lp--deco' ) && 1 === substr_count( $dhtml, 'ZQX' ), 'older page switched to deco: description shown once (' . substr_count( $dhtml, 'ZQX' ) . ')' );
+
+// 9. Deco details are plain stacked blocks (no tabs); no payment note under the order button;
+// text fields carry their name as placeholder with a visually hidden label.
+check( false === strpos( $dhtml, 'role="tablist"' ) && false === strpos( $dhtml, 'role="tab"' ) && false !== strpos( $dhtml, 'ds-lp-details__heading' ), 'deco details: stacked headings, no tabs' );
+check( false === strpos( $dhtml, 'ds-form-actions__note' ), 'no payment note under the order button' );
+check( 1 === preg_match( '#<label class="ds-label ds-label--inside"[^>]*>[^<]+#u', $dhtml ) && 1 === preg_match( '#<input type="(text|tel)"[^>]*placeholder="[^"]+"#u', $dhtml ), 'form: names inside the fields, labels kept for screen readers' );
+wp_delete_post( $did, true );
 wp_delete_post( $did, true );
 
 wp_delete_post( $pid, true );

@@ -99,7 +99,7 @@ class FormRenderer {
 		$html .= $args['before_submit'];
 		$label = '' !== (string) $args['submit_label'] ? (string) $args['submit_label'] : $form['settings']['submit_label'];
 		$label = '' !== $label ? $label : __( 'اطلب الآن', 'deco-store-core' );
-		$html .= '<div class="ds-form-dock" data-ds-dock><div class="ds-form-actions">' . $args['actions_start'] . '<button type="submit" class="ds-submit">' . esc_html( $label ) . '</button><small class="ds-form-actions__note" hidden>' . esc_html__( 'الدفع عند الاستلام', 'deco-store-core' ) . '</small></div></div>' . $args['after_submit'];
+		$html .= '<div class="ds-form-dock" data-ds-dock><div class="ds-form-actions">' . $args['actions_start'] . '<button type="submit" class="ds-submit">' . esc_html( $label ) . '</button></div></div>' . $args['after_submit'];
 		$html .= '<p class="ds-preview-note" role="status" aria-live="polite" hidden></p>';
 		$html .= '</form>';
 		return $html;
@@ -183,11 +183,15 @@ class FormRenderer {
 		$aria          = ' aria-describedby="' . esc_attr( implode( ' ', $describedby ) ) . '"';
 		$required      = ! empty( $field['required'] );
 		$req_mark      = $required ? ' <span class="ds-req" aria-hidden="true">*</span><span class="screen-reader-text"> (' . esc_html__( 'إلزامي', 'deco-store-core' ) . ')</span>' : '';
-		$label         = '<label class="ds-label" for="' . esc_attr( $id ) . '">' . esc_html( $field['label'] ) . $req_mark . '</label>';
-		$err           = '<p class="ds-error" id="' . esc_attr( $id . '-err' ) . '" hidden></p>';
-		$req_attr      = $required ? ' required aria-required="true"' : '';
-		$name          = ' name="' . esc_attr( $field['key'] ) . '"';
-		$ph            = '' !== $field['placeholder'] ? ' placeholder="' . esc_attr( $field['placeholder'] ) . '"' : '';
+		// Text-like fields and selects show their name inside the field (placeholder or
+		// first option); the label stays for screen readers. Choices and quantity keep it visible.
+		$inside   = in_array( $type, array( 'text', 'textarea', 'phone', 'number', 'select', 'wilaya', 'commune', 'pickup_point' ), true );
+		$label    = '<label class="ds-label' . ( $inside ? ' ds-label--inside' : '' ) . '" for="' . esc_attr( $id ) . '">' . esc_html( $field['label'] ) . $req_mark . '</label>';
+		$err      = '<p class="ds-error" id="' . esc_attr( $id . '-err' ) . '" hidden></p>';
+		$req_attr = $required ? ' required aria-required="true"' : '';
+		$name     = ' name="' . esc_attr( $field['key'] ) . '"';
+		$ph_text  = '' !== $field['placeholder'] ? $field['placeholder'] : ( $inside ? $field['label'] : '' );
+		$ph       = '' !== $ph_text ? ' placeholder="' . esc_attr( $ph_text ) . '"' : '';
 
 		switch ( $type ) {
 			case 'text':
@@ -211,7 +215,7 @@ class FormRenderer {
 				$html .= $label . '<input type="number" inputmode="numeric" dir="ltr" step="1" id="' . esc_attr( $id ) . '"' . $name . $ph . $min . $max . $value . $req_attr . $aria . '>' . $help . $err;
 				break;
 			case 'select':
-				$html .= $label . '<select id="' . esc_attr( $id ) . '"' . $name . $req_attr . $aria . '><option value="">' . esc_html__( 'اختر', 'deco-store-core' ) . '</option>';
+				$html .= $label . '<select id="' . esc_attr( $id ) . '"' . $name . $req_attr . $aria . '><option value="">' . esc_html( $field['label'] ) . '</option>';
 				foreach ( $field['options'] as $option ) {
 					$html .= '<option value="' . esc_attr( $option['value'] ) . '">' . esc_html( $option['label'] ) . '</option>';
 				}
