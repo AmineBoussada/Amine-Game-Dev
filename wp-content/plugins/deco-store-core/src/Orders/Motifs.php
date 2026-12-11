@@ -27,6 +27,54 @@ final class Motifs {
 	const MIN = 2;
 
 	/**
+	 * Does the order form ask for the quantity itself? Then its field is used and motif lines are not.
+	 *
+	 * @param array|null $form Form definition (FormRepository::get()).
+	 * @return bool
+	 */
+	public static function form_has_qty( $form ) {
+		return is_array( $form ) && in_array( 'quantity', array_column( (array) $form['fields'], 'maps_to' ), true );
+	}
+
+	/**
+	 * Why the customer does or does not see motif lines, for the product box.
+	 *
+	 * @param \WC_Product $product Product.
+	 * @return array{code:string,count:int} code: on | not_simple | none | unpublished | disabled | form_qty.
+	 */
+	public static function status( $product ) {
+		if ( ! $product->is_type( 'simple' ) ) {
+			return array(
+				'code'  => 'not_simple',
+				'count' => 0,
+			);
+		}
+		$stored = Repository::published( $product );
+		$live   = $stored['valid'] ? self::from_config( $stored['config'] ) : array( 'items' => array() );
+		$draft  = self::from_config( Repository::draft( $product )['config'] );
+		$count  = count( $live['items'] );
+		if ( ! $count ) {
+			$count = count( $draft['items'] );
+			return array(
+				'code'  => $count ? 'unpublished' : 'none',
+				'count' => $count,
+			);
+		}
+		if ( ! Repository::enabled( $product ) ) {
+			$code = 'disabled';
+		} else {
+			$id   = (int) $stored['config']['form']['form_id'];
+			$form = $id ? \DecoStore\Forms\FormRepository::get( $id ) : null;
+			$form = $form ? $form : \DecoStore\Forms\FormRepository::get( \DecoStore\Forms\FormRepository::default_id() );
+			$code = self::form_has_qty( $form ) ? 'form_qty' : 'on';
+		}
+		return array(
+			'code'  => $code,
+			'count' => $count,
+		);
+	}
+
+	/**
 	 * Motifs of a product as the customer sees them (published landing page).
 	 *
 	 * @param \WC_Product|null $product Product.

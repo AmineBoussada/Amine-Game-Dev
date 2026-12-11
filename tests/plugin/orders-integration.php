@@ -416,6 +416,7 @@ check( $mline && 7 === (int) $mline->get_quantity() && 1 === count( $mo->get_ite
 check( $mline && '0176 × 1، 432 × 2، 056 × 4' === (string) $mline->get_meta( 'الموتيفات' ), 'motifs: breakdown visible on the order line' );
 check( $mo && Money::to_minor( (string) $mo->get_total(), $d ) === ( 7000 + 600 ) * $u, 'motifs: total = 7 x 1000 + delivery 600' );
 check( $mo && false !== strpos( Confirmation::html( $mo ), '0176 × 1' ), 'motifs: confirmation page shows the breakdown' );
+check( 'on' === \DecoStore\Orders\Motifs::status( wc_get_product( $mid ) )['code'] && 3 === \DecoStore\Orders\Motifs::status( wc_get_product( $mid ) )['count'], 'motifs: product box says they are on (3 motifs)' );
 $r = submit( $mbody( null ) );
 check( 422 === $r['status'] && 'choose_motif' === $r['body']['error'], 'motifs: no lines refused (choose_motif)' );
 $r = submit( $mbody( array( array( 'ref' => '999', 'qty' => 1 ) ) ) );

@@ -22,6 +22,7 @@ use DecoStore\Landing\Router;
 use DecoStore\Landing\SectionTypes;
 use DecoStore\Landing\TemplateRegistry;
 use DecoStore\Orders\Checkout;
+use DecoStore\Orders\Motifs;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -173,6 +174,31 @@ class ProductLandingBox {
 		} else {
 			self::notice( 'success', __( 'تم حفظ مسودة صفحة الهبوط. لم تُنشر بعد: اضغط «نشر» لتظهر للعملاء.', 'deco-store-core' ) );
 		}
+	}
+
+	/**
+	 * One sentence: are the motif lines shown to customers, and if not, what is missing.
+	 *
+	 * @param \WC_Product $product Product.
+	 * @return string
+	 */
+	private static function motif_status( $product ) {
+		$s = Motifs::status( $product );
+		switch ( $s['code'] ) {
+			case 'on':
+				/* translators: %d: number of motifs. */
+				return sprintf( __( 'مفعّلة: يختار الزبون من %d موتيف، لكل موتيف كميته.', 'deco-store-core' ), $s['count'] );
+			case 'not_simple':
+				return __( 'غير متاحة: الموتيفات تعمل مع «منتج عادي» (Simple) فقط.', 'deco-store-core' );
+			case 'unpublished':
+				/* translators: %d: number of motifs. */
+				return sprintf( __( 'غير ظاهرة بعد: في المسودة %d موتيف لم تُنشر. اضغط «نشر».', 'deco-store-core' ), $s['count'] );
+			case 'disabled':
+				return __( 'غير ظاهرة: صفحة الهبوط غير مفعّلة لهذا المنتج.', 'deco-store-core' );
+			case 'form_qty':
+				return __( 'غير ظاهرة: نموذج الطلب المختار فيه حقل «الكمية» خاص به. اختر نموذجاً بدونه.', 'deco-store-core' );
+		}
+		return __( 'غير مفعّلة: أضف موتيفين على الأقل (صورة ورقم) في قسم «نموذج الطلب» ← «الموتيفات»، ثم اضغط «نشر».', 'deco-store-core' );
 	}
 
 	/**
@@ -404,6 +430,10 @@ class ProductLandingBox {
 						</select>
 						<p class="description"><?php esc_html_e( 'مكان النموذج = مكان قسم «نموذج الطلب» في القائمة أعلاه. الأسعار تُحسب دائماً في الخادم.', 'deco-store-core' ); ?></p>
 					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'الموتيفات', 'deco-store-core' ); ?></th>
+					<td><p class="ds-lp-motif-status"><?php echo esc_html( self::motif_status( $product ) ); ?></p></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="ds-lp-cta"><?php esc_html_e( 'نص زر الطلب', 'deco-store-core' ); ?></label></th>

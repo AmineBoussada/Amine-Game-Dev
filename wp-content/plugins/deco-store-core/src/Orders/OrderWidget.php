@@ -141,14 +141,9 @@ class OrderWidget {
 			)
 		);
 
-		$has_qty_field = false;
-		foreach ( $form['fields'] as $field ) {
-			if ( 'quantity' === $field['maps_to'] ) {
-				$has_qty_field = true;
-			}
-		}
-		$uid = 'ds-order-' . $product->get_id() . '-' . $form['id'];
-		$top = '';
+		$has_qty_field = Motifs::form_has_qty( $form );
+		$uid           = 'ds-order-' . $product->get_id() . '-' . $form['id'];
+		$top           = '';
 		if ( $product->is_type( 'variable' ) ) {
 			$top .= '<div class="ds-field ds-order__variation"><label for="' . esc_attr( $uid ) . '-variation">' . esc_html__( 'النوع', 'deco-store-core' ) . ' <span class="ds-req" aria-hidden="true">*</span></label>';
 			$top .= '<select id="' . esc_attr( $uid ) . '-variation" name="ds_variation" required><option value="">' . esc_html__( 'اختر', 'deco-store-core' ) . '</option>';

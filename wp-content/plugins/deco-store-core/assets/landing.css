@@ -907,6 +907,7 @@
 	color: var(--lp-ink);
 	font-size: 24px;
 	line-height: 1.4;
+	text-align: center;
 }
 
 /* Features from the short description, separated by dots. */

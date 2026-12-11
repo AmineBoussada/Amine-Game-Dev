@@ -106,4 +106,10 @@ class MotifsTest extends TestCase {
 		$p     = Motifs::parse( array( array( 'ref' => 'ab12', 'qty' => 3 ) ), $items, 100 );
 		$this->assertSame( 'AB 12 × 3', Motifs::text( $p['lines'] ) );
 	}
+
+	public function test_form_with_its_own_quantity_field() {
+		$this->assertTrue( Motifs::form_has_qty( array( 'fields' => array( array( 'maps_to' => 'phone' ), array( 'maps_to' => 'quantity' ) ) ) ) );
+		$this->assertFalse( Motifs::form_has_qty( array( 'fields' => array( array( 'maps_to' => 'phone' ) ) ) ) );
+		$this->assertFalse( Motifs::form_has_qty( null ) );
+	}
 }

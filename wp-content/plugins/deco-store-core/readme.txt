@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.13.4
+Stable tag: 0.13.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,10 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.13.5 =
+* Product page (deco): the product title is centred.
+* Product box: a "Motifs" line under the order form settings says whether customers see the motif lines, and if not what is missing (fewer than 2 motifs, not published yet, landing page off, not a simple product, or the chosen form has its own quantity field).
 
 = 0.13.4 =
 * Product page (deco): the trust badges (cash on delivery, delivery…) now come after the product details instead of right under the price. Existing pages move them on update, unless the owner had already placed them elsewhere (database version 7). The order can still be changed with the arrows in the product box.
