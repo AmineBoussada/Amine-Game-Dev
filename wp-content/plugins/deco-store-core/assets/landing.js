@@ -55,32 +55,12 @@
 		var slides = gal.querySelectorAll( '[data-ds-gal-slide]' );
 		var thumbs = gal.querySelectorAll( '[data-ds-gal-to]' );
 		var rail = gal.querySelector( '[data-ds-gal-rail]' );
-		var more = null;
+		var down = null;
 		var current = 0;
-		// "+N" on the last fully visible thumbnail: how many are still below it.
+		// More thumbnails below: a light down arrow over a faded edge (the thumbnails stay reachable by keyboard).
 		function mark() {
-			if ( ! rail ) {
-				return;
-			}
-			var top = rail.getBoundingClientRect().top;
-			var bottom = top + rail.clientHeight;
-			var last = -1;
-			Array.prototype.forEach.call( thumbs, function ( t, n ) {
-				var r = t.getBoundingClientRect();
-				if ( r.top >= top - 1 && r.bottom <= bottom + 1 ) {
-					last = n;
-				}
-			} );
-			var rest = thumbs.length - 1 - last;
-			if ( more && more.parentNode ) {
-				more.parentNode.removeChild( more );
-			}
-			if ( last >= 0 && rest > 0 ) {
-				more = more || document.createElement( 'span' );
-				more.className = 'ds-lp-gal__more';
-				more.setAttribute( 'aria-hidden', 'true' );
-				more.textContent = '+' + rest;
-				thumbs[ last ].appendChild( more );
+			if ( down ) {
+				down.hidden = rail.scrollTop + rail.clientHeight >= rail.scrollHeight - 2;
 			}
 		}
 		function go( i ) {
@@ -104,11 +84,7 @@
 		}
 		Array.prototype.forEach.call( thumbs, function ( t ) {
 			t.addEventListener( 'click', function () {
-				var paged = more && more.parentNode === t;
 				go( parseInt( t.getAttribute( 'data-ds-gal-to' ), 10 ) );
-				if ( paged ) {
-					rail.scrollTop += t.offsetTop - rail.scrollTop; // Next page starts with this image.
-				}
 			} );
 		} );
 		Array.prototype.forEach.call( gal.querySelectorAll( '[data-ds-gal-step]' ), function ( b ) {
@@ -156,6 +132,33 @@
 			}
 		} );
 		if ( rail ) {
+			down = document.createElement( 'span' );
+			down.className = 'ds-lp-gal__down';
+			down.setAttribute( 'aria-hidden', 'true' );
+			down.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+			down.hidden = true;
+			down.addEventListener( 'click', function () {
+				rail.scrollBy( { top: rail.clientHeight * 0.75, behavior: 'smooth' } );
+			} );
+			rail.parentNode.appendChild( down );
+			// Once, when the gallery is first seen: the thumbnails slide up a little and back, to show they scroll.
+			var nudge = function () {
+				if ( ! down.hidden ) {
+					rail.classList.add( 'is-nudge' );
+					rail.addEventListener( 'animationend', function () {
+						rail.classList.remove( 'is-nudge' );
+					}, { once: true } );
+				}
+			};
+			if ( 'IntersectionObserver' in window ) {
+				var seen = new IntersectionObserver( function ( entries ) {
+					if ( entries[ 0 ].isIntersecting ) {
+						seen.disconnect();
+						setTimeout( nudge, 600 );
+					}
+				}, { threshold: 0.6 } );
+				seen.observe( rail );
+			}
 			rail.addEventListener( 'scroll', mark, { passive: true } );
 			window.addEventListener( 'resize', mark );
 			Array.prototype.forEach.call( gal.querySelectorAll( 'img' ), function ( im ) {

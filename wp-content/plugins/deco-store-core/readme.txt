@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.13.1
+Stable tag: 0.13.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.13.2 =
+* Product page (deco): the "+N" on the thumbnail strip is replaced by a light down arrow over the faded last thumbnail (tap it to scroll); when the gallery is first seen, the thumbnails slide up a little and back twice to show they scroll (off when the device asks for reduced motion).
 
 = 0.13.1 =
 * Order button: it stays in its place under the form while the form is on screen (it no longer covers the fields), and is pinned to the bottom of the screen only elsewhere on the page.

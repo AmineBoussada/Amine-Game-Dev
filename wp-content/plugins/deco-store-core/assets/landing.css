@@ -852,17 +852,48 @@
 	border-color: var(--lp-brand);
 }
 
-.ds-lp-gal__more {
+/* More thumbnails below: the last one fades out under a light down arrow. */
+.ds-lp-gal__down {
 	position: absolute;
-	inset: 0;
-	display: grid;
-	place-items: center;
-	background: rgba(13, 42, 44, 0.62);
-	color: #fff;
-	font-size: 20px;
-	font-weight: 800;
-	direction: ltr;
-	pointer-events: none;
+	inset-inline: 0;
+	inset-block-end: 0;
+	z-index: 1;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	aspect-ratio: 2 / 1;
+	padding-block-end: 4px;
+	background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.88) 72%);
+	color: var(--lp-brand);
+	cursor: pointer;
+}
+
+.ds-lp-gal__down svg {
+	width: 22px;
+	height: 22px;
+	opacity: 0.85;
+}
+
+.ds-lp-gal__thumbs.is-nudge > * {
+	animation: ds-gal-nudge 1.3s ease-in-out 0.1s 2;
+}
+
+@keyframes ds-gal-nudge {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+
+	45%,
+	60% {
+		transform: translateY(-45%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ds-lp-gal__thumbs.is-nudge > * {
+		animation: none;
+	}
 }
 
 .ds-lp-gal__arrow:focus-visible,
