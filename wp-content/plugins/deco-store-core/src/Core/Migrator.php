@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 class Migrator {
 
 	const OPTION  = 'ds_core_db_version';
-	const CURRENT = 6;
+	const CURRENT = 7;
 
 	/**
 	 * Migrations: target version => callable.
@@ -31,6 +31,7 @@ class Migrator {
 			4 => array( __CLASS__, 'migrate_4' ),
 			5 => array( __CLASS__, 'migrate_5' ),
 			6 => array( __CLASS__, 'migrate_6' ),
+			7 => array( __CLASS__, 'migrate_7' ),
 		);
 	}
 
@@ -140,6 +141,44 @@ class Migrator {
 			if ( is_array( $settings ) && isset( $settings['submit_label'] ) && 'تأكيد الطلب' === $settings['submit_label'] ) {
 				$settings['submit_label'] = 'اطلب الآن';
 				update_post_meta( $id, '_ds_settings', wp_slash( wp_json_encode( $settings ) ) );
+			}
+		}
+	}
+
+	/**
+	 * Version 7: on deco product pages the trust badges move from under the hero
+	 * to under the product details (only where the owner left them in the old place).
+	 *
+	 * @return void
+	 */
+	public static function migrate_7() {
+		$keys = array( \DecoStore\Landing\Repository::PUBLISHED, \DecoStore\Landing\Repository::DRAFT );
+		$ids  = get_posts(
+			array(
+				'post_type'   => 'product',
+				'post_status' => 'any',
+				'numberposts' => -1,
+				'fields'      => 'ids',
+				'meta_query'  => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one-off upgrade step.
+					'relation' => 'OR',
+					array(
+						'key'     => $keys[0],
+						'compare' => 'EXISTS',
+					),
+					array(
+						'key'     => $keys[1],
+						'compare' => 'EXISTS',
+					),
+				),
+			)
+		);
+		foreach ( $ids as $id ) {
+			foreach ( $keys as $key ) {
+				$raw = json_decode( (string) get_post_meta( $id, $key, true ), true );
+				$new = \DecoStore\Landing\LandingConfig::trust_after_details( $raw );
+				if ( is_array( $raw ) && $new !== $raw ) {
+					update_post_meta( $id, $key, wp_slash( wp_json_encode( $new ) ) );
+				}
 			}
 		}
 	}

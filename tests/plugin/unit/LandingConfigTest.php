@@ -181,4 +181,29 @@ class LandingConfigTest extends TestCase {
 		$this->assertSame( 'longform', $back['template'] );
 		$this->assertContains( 'description', array_column( $back['sections'], 'type' ) );
 	}
+	public function test_deco_trust_badges_move_under_the_details_once() {
+		$t   = static function ( $types ) {
+			return array_map(
+				static function ( $type ) {
+					return array( 'type' => $type );
+				},
+				$types
+			);
+		};
+		$old = array(
+			'template' => 'deco',
+			'sections' => $t( array( 'hero', 'trust', 'offers', 'order_form', 'details_tabs', 'faq' ) ),
+		);
+		$new = LandingConfig::trust_after_details( $old );
+		$this->assertSame( array( 'hero', 'offers', 'order_form', 'details_tabs', 'trust', 'faq' ), array_column( $new['sections'], 'type' ) );
+		$this->assertSame( $new, LandingConfig::trust_after_details( $new ), 'already moved: unchanged' );
+		$moved = array(
+			'template' => 'deco',
+			'sections' => $t( array( 'hero', 'offers', 'trust', 'order_form', 'details_tabs' ) ),
+		);
+		$this->assertSame( $moved, LandingConfig::trust_after_details( $moved ), 'placed by the owner: unchanged' );
+		$other = array( 'template' => 'longform' ) + $old;
+		$this->assertSame( $other, LandingConfig::trust_after_details( $other ) );
+		$this->assertNull( LandingConfig::trust_after_details( null ) );
+	}
 }

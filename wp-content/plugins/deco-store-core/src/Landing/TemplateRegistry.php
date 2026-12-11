@@ -26,7 +26,7 @@ class TemplateRegistry {
 	public static function all() {
 		return array(
 			'deco'     => array(
-				'order' => array( 'hero', 'trust', 'offers', 'order_form', 'details_tabs', 'faq', 'delivery_info' ),
+				'order' => array( 'hero', 'offers', 'order_form', 'details_tabs', 'trust', 'faq', 'delivery_info' ),
 				'class' => 'ds-lp--deco',
 			),
 			'longform' => array(

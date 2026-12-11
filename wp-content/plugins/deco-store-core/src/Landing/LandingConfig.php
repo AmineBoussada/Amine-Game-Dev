@@ -112,6 +112,36 @@ class LandingConfig {
 	}
 
 	/**
+	 * Deco pages made before 0.13.4 have the trust badges right under the hero.
+	 * When they are still there (the owner never moved them), they move under the
+	 * product details. Works on the stored (raw) config; anything else is left as is.
+	 *
+	 * @param mixed $config Stored config.
+	 * @return mixed The config, with the badges moved when that applies.
+	 */
+	public static function trust_after_details( $config ) {
+		if ( ! is_array( $config ) || 'deco' !== ( $config['template'] ?? '' ) || empty( $config['sections'] ) || ! is_array( $config['sections'] ) ) {
+			return $config;
+		}
+		$types   = array_map(
+			static function ( $s ) {
+				return is_array( $s ) && isset( $s['type'] ) ? $s['type'] : '';
+			},
+			array_values( $config['sections'] )
+		);
+		$hero    = array_search( 'hero', $types, true );
+		$details = array_search( 'details_tabs', $types, true );
+		if ( false === $hero || false === $details || ( $types[ $hero + 1 ] ?? '' ) !== 'trust' ) {
+			return $config;
+		}
+		$sections = array_values( $config['sections'] );
+		$trust    = array_splice( $sections, $hero + 1, 1 );
+		array_splice( $sections, $details, 0, $trust ); // $details shifted by one: lands right after the details.
+		$config['sections'] = $sections;
+		return $config;
+	}
+
+	/**
 	 * Switch template (keeps every section; adds the new template's missing ones).
 	 *
 	 * @param array  $config   Config.
