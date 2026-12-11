@@ -4,7 +4,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.13.5
+Stable tag: 0.13.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Elementor: the plugin does not use Elementor at all. It never requires Elementor
 Deactivating or deleting the plugin keeps your data unless "delete data on uninstall" is ticked in Déco Store > Settings > General. Orders are WooCommerce data and are never deleted by this plugin.
 
 == Changelog ==
+
+= 0.13.6 =
+* When a product cannot be ordered, customers still see «هذا المنتج غير متاح للطلب حالياً», and the store owner (logged in) also sees what to fix: not published, no price, variable product without a priced variation, product type not sold by the form, or sold out. The product box shows the same line.
 
 = 0.13.5 =
 * Product page (deco): the product title is centred.

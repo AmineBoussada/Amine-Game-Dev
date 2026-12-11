@@ -128,7 +128,9 @@ class OrderWidget {
 		}
 		if ( ! Checkout::sellable( $product ) || ! ( $product->is_type( 'simple' ) || $product->is_type( 'variable' ) ) ) {
 			$reason = 'sold_out' === Checkout::unavailable_reason( $product ) ? 'sold_out' : 'unavailable';
-			return '<div class="ds-order ds-order--unavailable"><p>' . esc_html( self::messages()[ $reason ] ) . '</p></div>';
+			$fix    = current_user_can( 'edit_post', $product->get_id() ) ? Checkout::unavailable_fix( Checkout::unavailable_detail( $product ) ) : '';
+			$owner  = '' !== $fix ? '<p class="ds-order__owner-note"><strong>' . esc_html__( 'للمدير فقط:', 'deco-store-core' ) . '</strong> ' . esc_html( $fix ) . '</p>' : '';
+			return '<div class="ds-order ds-order--unavailable"><p>' . esc_html( self::messages()[ $reason ] ) . '</p>' . $owner . '</div>';
 		}
 		wp_enqueue_script(
 			'ds-core-order',

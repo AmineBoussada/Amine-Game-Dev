@@ -183,6 +183,10 @@ class ProductLandingBox {
 	 * @return string
 	 */
 	private static function motif_status( $product ) {
+		$fix = Checkout::unavailable_fix( Checkout::unavailable_detail( $product ) );
+		if ( '' !== $fix ) {
+			return __( 'الطلب متوقف لهذا المنتج:', 'deco-store-core' ) . ' ' . $fix;
+		}
 		$s = Motifs::status( $product );
 		switch ( $s['code'] ) {
 			case 'on':

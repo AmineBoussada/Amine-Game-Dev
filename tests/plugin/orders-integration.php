@@ -21,6 +21,7 @@ use DecoStore\Offers\OfferSchema;
 use DecoStore\Orders\Checkout;
 use DecoStore\Orders\Confirmation;
 use DecoStore\Orders\Idempotency;
+use DecoStore\Orders\OrderWidget;
 use DecoStore\Orders\Token;
 
 $failed = 0;
@@ -428,6 +429,40 @@ check( $mo && Money::to_minor( (string) $mo->get_total(), $d ) === ( 6300 + 600 
 OfferRepository::delete( $mq );
 $r = submit( body() );
 check( 201 === $r['status'] && '' === (string) current( wc_get_order( $r['body']['order_id'] )->get_items() )->get_meta( '_ds_motifs' ), 'product without motifs: unchanged' );
+
+// ---- Why a product cannot be ordered (shown to the owner only).
+$up = new WC_Product_Simple();
+$up->set_name( 'unavailable test' );
+$up->set_regular_price( '500' );
+$up->set_status( 'publish' );
+$up->save();
+check( '' === Checkout::unavailable_detail( wc_get_product( $up->get_id() ) ), 'unavailable detail: a priced, published simple product is fine' );
+$up->set_regular_price( '' );
+$up->save();
+check( 'no_price' === Checkout::unavailable_detail( wc_get_product( $up->get_id() ) ), 'unavailable detail: no price' );
+$prev = get_current_user_id();
+wp_set_current_user( 0 );
+$html = OrderWidget::render( $up->get_id() );
+check( false !== strpos( $html, 'غير متاح' ) && false === strpos( $html, 'للمدير فقط' ), 'unavailable: customers see only the neutral sentence' );
+$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
+wp_set_current_user( (int) $admins[0] );
+check( false !== strpos( OrderWidget::render( $up->get_id() ), 'السعر العادي' ), 'unavailable: the owner sees what to fix (no price)' );
+wp_set_current_user( $prev );
+$up->set_regular_price( '500' );
+$up->set_status( 'draft' );
+$up->save();
+check( 'not_published' === Checkout::unavailable_detail( wc_get_product( $up->get_id() ) ), 'unavailable detail: not published' );
+$vp = new WC_Product_Variable();
+$vp->set_name( 'variable no price' );
+$vp->set_status( 'publish' );
+$vp->save();
+$vv = new WC_Product_Variation();
+$vv->set_parent_id( $vp->get_id() );
+$vv->save();
+check( 'no_variation' === Checkout::unavailable_detail( wc_get_product( $vp->get_id() ) ), 'unavailable detail: variable product without a priced variation' );
+wp_delete_post( $vv->get_id(), true );
+wp_delete_post( $vp->get_id(), true );
+wp_delete_post( $up->get_id(), true );
 wp_delete_post( $mid, true );
 
 // ---- Cleanup.

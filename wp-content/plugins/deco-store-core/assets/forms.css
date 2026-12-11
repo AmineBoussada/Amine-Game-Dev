@@ -438,6 +438,13 @@ body.ds-has-dock {
 	background: #f2f2f2;
 }
 
+.ds-order--unavailable .ds-order__owner-note {
+	margin-block-start: 8px;
+	border: 1px dashed #b3261e;
+	background: #fdf0ef;
+	color: #6b1510;
+}
+
 /* ---------------------------------------------------------------- Confirmation page */
 .ds-confirmation__box {
 	max-width: 640px;

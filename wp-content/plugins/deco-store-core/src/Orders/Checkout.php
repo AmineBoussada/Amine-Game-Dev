@@ -92,6 +92,58 @@ class Checkout {
 	}
 
 	/**
+	 * What exactly stops a product from being ordered, for the store owner ('' = nothing).
+	 *
+	 * @param \WC_Product|null|false $product Product (not a variation).
+	 * @return string not_published | not_simple | no_variation | no_price | not_purchasable | sold_out | ''.
+	 */
+	public static function unavailable_detail( $product ) {
+		if ( ! $product ) {
+			return 'not_purchasable';
+		}
+		if ( 'publish' !== get_post_status( $product->get_id() ) ) {
+			return 'not_published';
+		}
+		if ( ! $product->is_type( 'simple' ) && ! $product->is_type( 'variable' ) ) {
+			return 'not_simple';
+		}
+		if ( $product->is_type( 'variable' ) ) {
+			foreach ( $product->get_children() as $child_id ) {
+				$v = wc_get_product( $child_id );
+				if ( $v && $v->is_purchasable() && '' !== $v->get_price() && $v->is_in_stock() ) {
+					return '';
+				}
+			}
+			return 'no_variation';
+		}
+		if ( '' === $product->get_price() ) {
+			return 'no_price';
+		}
+		if ( ! $product->is_purchasable() ) {
+			return 'not_purchasable';
+		}
+		return $product->is_in_stock() ? '' : 'sold_out';
+	}
+
+	/**
+	 * Owner-facing sentence for unavailable_detail() ('' when there is nothing to fix).
+	 *
+	 * @param string $code Code.
+	 * @return string
+	 */
+	public static function unavailable_fix( $code ) {
+		$texts = array(
+			'not_published'   => __( 'المنتج غير منشور. اضغط «نشر» في صفحة المنتج.', 'deco-store-core' ),
+			'no_price'        => __( 'لا يوجد سعر. أدخل «السعر العادي» في بيانات المنتج.', 'deco-store-core' ),
+			'no_variation'    => __( 'منتج متغيّر بلا نوع له سعر ومتوفر. أدخل سعراً لكل نوع، أو أرجعه «منتجاً عادياً» (الموتيفات تعمل مع المنتج العادي فقط).', 'deco-store-core' ),
+			'not_simple'      => __( 'هذا النوع من المنتجات (مجمّع/خارجي) لا يُطلب من النموذج. اجعله «منتجاً عادياً».', 'deco-store-core' ),
+			'not_purchasable' => __( 'WooCommerce لا يسمح ببيعه حالياً. راجع السعر والحالة والمخزون.', 'deco-store-core' ),
+			'sold_out'        => __( 'المخزون نفد. غيّر «حالة المخزون» أو الكمية.', 'deco-store-core' ),
+		);
+		return isset( $texts[ $code ] ) ? $texts[ $code ] : '';
+	}
+
+	/**
 	 * Resolve the product sold: a simple product, or a variation of the product.
 	 *
 	 * @param int $product_id   Product id.
