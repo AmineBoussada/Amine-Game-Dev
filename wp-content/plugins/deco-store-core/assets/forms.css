@@ -248,7 +248,7 @@
 
 /*
  * The single order button. order.js pins it to the bottom of the screen
- * (.is-floating) whenever its place under the form is off screen; the dock
+ * (.is-floating) whenever the form is off screen; the dock
  * keeps that place so nothing jumps when it settles back.
  */
 .ds-form-dock.is-floating {

@@ -458,9 +458,9 @@
 	}
 
 	/*
-	 * The single order button stays pinned to the bottom of the screen and
-	 * settles in its place under the form when that place scrolls into view.
-	 * Only the first order form on a page floats. Without IntersectionObserver
+	 * The single order button stays in its place under the form while any part
+	 * of the form is on screen; elsewhere on the page it is pinned to the bottom
+	 * of the screen. Only the first order form on a page floats. Without IntersectionObserver
 	 * the button simply stays under the form.
 	 */
 	function dock( form ) {
@@ -484,7 +484,7 @@
 		};
 		new IntersectionObserver( function ( entries ) {
 			set( ! entries[ 0 ].isIntersecting );
-		} ).observe( box );
+		} ).observe( form );
 	}
 
 	function boot() {

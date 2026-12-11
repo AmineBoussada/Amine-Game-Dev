@@ -38,7 +38,9 @@ const setTemplate = (pid, tpl) => execFileSync('php', ['-r', `$_SERVER["HTTP_HOS
     await p.screenshot({ path: OUT + '/lp-dock-top-phone.png' });
     await dock.evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(400);
     ok(!(await dock.evaluate(e => e.classList.contains('is-floating'))), 'button settles under the form');
-    await p.locator('.ds-lp-sec--faq').scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+    await p.locator('form[data-ds-order] input').first().evaluate(e => e.scrollIntoView({ block: 'start' })); await p.waitForTimeout(400);
+    ok(!(await dock.evaluate(e => e.classList.contains('is-floating'))), 'button stays under the form while filling its first fields');
+    await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(400);
     ok(await dock.evaluate(e => e.classList.contains('is-floating')) && await inView(), 'button pinned again after the form');
     await p.screenshot({ path: OUT + '/lp-dock-after-phone.png' });
     await p.locator('.ds-submit').click(); await p.waitForTimeout(900);
