@@ -50,8 +50,8 @@ class OrderWidget {
 			'sold_out'         => __( 'نفدت الكمية من هذا المنتج.', 'deco-store-core' ),
 			'qty_less'         => __( 'إنقاص الكمية', 'deco-store-core' ),
 			'qty_more'         => __( 'زيادة الكمية', 'deco-store-core' ),
-			'motifs'           => __( 'المراجع', 'deco-store-core' ),
-			'choose_motif'     => __( 'اختر المرجع لكل موتيف.', 'deco-store-core' ),
+			'motifs'           => __( 'الموتيفات', 'deco-store-core' ),
+			'choose_motif'     => __( 'اختر الموتيف لكل سطر.', 'deco-store-core' ),
 			'network'          => __( 'تعذّر الاتصال. تحقق من الإنترنت ثم اضغط مرة أخرى (لن يُسجَّل الطلب مرتين).', 'deco-store-core' ),
 			'server'           => __( 'حدث خطأ أثناء تسجيل الطلب. أعد المحاولة. رقم المرجع:', 'deco-store-core' ),
 			'rejected'         => __( 'تعذّر قبول الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى.', 'deco-store-core' ),
@@ -258,7 +258,7 @@ class OrderWidget {
 		$grid   = $motifs['grid'];
 		$choice = '';
 		if ( $grid ) {
-			$choice .= '<div class="ds-motif__grid" role="radiogroup" aria-label="' . esc_attr__( 'المرجع', 'deco-store-core' ) . '">';
+			$choice .= '<div class="ds-motif__grid" role="radiogroup" aria-label="' . esc_attr__( 'الموتيف', 'deco-store-core' ) . '">';
 			foreach ( $motifs['items'] as $item ) {
 				$thumb   = $item['image'] ? wp_get_attachment_image(
 					$item['image'],
@@ -273,8 +273,8 @@ class OrderWidget {
 			}
 			$choice .= '</div><button type="button" class="ds-motif__change" hidden>' . esc_html__( 'تغيير', 'deco-store-core' ) . '</button>';
 		} else {
-			$choice .= '<label class="ds-motif__label" for="' . esc_attr( $uid ) . '-motif-0">' . esc_html__( 'المرجع', 'deco-store-core' ) . '</label>';
-			$choice .= '<select id="' . esc_attr( $uid ) . '-motif-0" class="ds-motif__ref"><option value="">' . esc_html__( 'اختر المرجع', 'deco-store-core' ) . '</option>';
+			$choice .= '<label class="ds-motif__label" for="' . esc_attr( $uid ) . '-motif-0">' . esc_html__( 'الموتيف', 'deco-store-core' ) . '</label>';
+			$choice .= '<select id="' . esc_attr( $uid ) . '-motif-0" class="ds-motif__ref"><option value="">' . esc_html__( 'اختر الموتيف', 'deco-store-core' ) . '</option>';
 			foreach ( $motifs['items'] as $item ) {
 				$choice .= '<option value="' . esc_attr( $item['ref'] ) . '" data-image="' . esc_attr( (string) $item['image'] ) . '">' . esc_html( $item['ref'] ) . '</option>';
 			}

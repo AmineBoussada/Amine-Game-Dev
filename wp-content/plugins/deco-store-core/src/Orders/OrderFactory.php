@@ -83,7 +83,7 @@ class OrderFactory {
 				}
 				if ( ! empty( $in['motifs'] ) ) {
 					// Visible on the order screen and the packing list: which motif, how many rolls.
-					$item->add_meta_data( __( 'المراجع', 'deco-store-core' ), Motifs::text( $in['motifs'] ), true );
+					$item->add_meta_data( __( 'الموتيفات', 'deco-store-core' ), Motifs::text( $in['motifs'] ), true );
 					$item->add_meta_data( '_ds_motifs', wp_json_encode( $in['motifs'] ), true );
 				}
 				$order->add_item( $item );

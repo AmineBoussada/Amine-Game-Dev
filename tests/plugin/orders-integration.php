@@ -413,7 +413,7 @@ $r     = submit( $mbody( $three ) );
 $mo    = 201 === $r['status'] ? wc_get_order( $r['body']['order_id'] ) : null;
 $mline = $mo ? current( $mo->get_items() ) : null;
 check( $mline && 7 === (int) $mline->get_quantity() && 1 === count( $mo->get_items() ), 'motifs: one order line with the total quantity (1 + 2 + 4 = 7, the widget qty is ignored)' );
-check( $mline && '0176 × 1، 432 × 2، 056 × 4' === (string) $mline->get_meta( 'المراجع' ), 'motifs: breakdown visible on the order line' );
+check( $mline && '0176 × 1، 432 × 2، 056 × 4' === (string) $mline->get_meta( 'الموتيفات' ), 'motifs: breakdown visible on the order line' );
 check( $mo && Money::to_minor( (string) $mo->get_total(), $d ) === ( 7000 + 600 ) * $u, 'motifs: total = 7 x 1000 + delivery 600' );
 check( $mo && false !== strpos( Confirmation::html( $mo ), '0176 × 1' ), 'motifs: confirmation page shows the breakdown' );
 $r = submit( $mbody( null ) );

@@ -62,7 +62,7 @@ async function axe(p) {
           await p.fill('[data-maps-to="address"] textarea, [data-maps-to="address"] input', 'حي تجريبي');
           await p.waitForTimeout(2300); // Past the 2-second bot check.
           await p.locator('.ds-submit').click();
-          await p.waitForFunction(() => /اختر المرجع/.test(document.querySelector('.ds-order__message').textContent), null, { timeout: 5000 });
+          await p.waitForFunction(() => /اختر الموتيف/.test(document.querySelector('.ds-order__message').textContent), null, { timeout: 5000 });
           ok(php('order-setup.php', 'count', phone) === '0', `${tag}: line without a reference: asked to choose, no order`);
           await lines.nth(3).locator('.ds-motif__remove').click();
           await p.waitForFunction(() => /×\s*7/.test(document.querySelector('.ds-order__summary').textContent) && /6[\s٬,.]?800/.test(document.querySelector(".ds-order__lines").textContent), null, { timeout: 10000 });
